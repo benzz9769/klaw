@@ -1,0 +1,5 @@
+.DS_Store
+Build/
+dist/Klaw.app
+*.swiftmodule
+*.swiftsourceinfo

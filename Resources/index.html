@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Klaw</title>
+<style>
+  @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-Medium.ttf') format('truetype'); font-weight:500; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-SemiBold.ttf') format('truetype'); font-weight:600; font-style:normal; font-display:swap; }
+  @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-Bold.ttf') format('truetype'); font-weight:700; font-style:normal; font-display:swap; }
+  :root{
+    --bg:#0A0918; --bg2:#0F0F23; --card:#15142a; --glass:rgba(24,22,48,.52);
+    --line:rgba(255,255,255,.14); --line2:rgba(255,255,255,.06);
+    --text:#F8FAFC; --muted:#98A6BC; --accent:#6D5EF6; --accent2:#7DD3FC; --warm:#F59A6A;
+    --ok:#34D399; --warn:#F97316;
+    --r:20px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--text);font-family:'Anuphan',-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit;background:none;border:none;padding:0;margin:0;cursor:pointer}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,.keycap:focus-visible,.pack-card:focus-visible{outline:2px solid #9AA0FF;outline-offset:2px}
+  .app{position:relative;width:100%;height:100%;padding:18px 28px 22px;display:flex;flex-direction:column;background:radial-gradient(1200px 800px at 18% 8%,#1a1242 0%,#0f0f23 42%,#090816 100%);overflow:hidden}
+  /* aurora */
+  .aurora{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.9;transform:translate3d(0,0,0);will-change:transform}
+  .b1{width:560px;height:560px;left:-140px;top:-140px;background:rgba(118,72,255,.34)}
+  .b2{width:460px;height:460px;right:-40px;top:-20px;background:rgba(56,160,255,.24)}
+  .b3{width:380px;height:380px;right:140px;bottom:-80px;background:rgba(249,115,22,.16)}
+  .b4{width:340px;height:340px;left:22%;bottom:-100px;background:rgba(86,52,200,.22)}
+  .grain{position:absolute;inset:-20%;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+  @media (prefers-reduced-motion:no-preference){
+    .b1{animation:dr1 14s ease-in-out infinite alternate}
+    .b2{animation:dr2 16s ease-in-out infinite alternate}
+    .b3{animation:dr3 12s ease-in-out infinite alternate}
+  }
+  @keyframes dr1{from{transform:translate(0,0)}to{transform:translate(70px,50px)}}
+  @keyframes dr2{from{transform:translate(0,0)}to{transform:translate(-60px,60px)}}
+  @keyframes dr3{from{transform:translate(0,0)}to{transform:translate(-40px,-30px)}}
+
+  .content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;min-height:0}
+  .header{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 8px 72px;-webkit-app-region:drag}
+  .header .no-drag,.header button{ -webkit-app-region:no-drag }
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#4a3bc0,#6557e6 55%,#3b8fd9);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 28px rgba(90,70,220,.35), inset 0 1px 0 rgba(255,255,255,.35)}
+  .brand h1{margin:0;font-size:30px;font-weight:700;letter-spacing:.2px}
+  .brand p{margin:2px 0 0;font-size:13px;color:var(--muted);font-weight:500}
+  .pills{display:flex;gap:10px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:var(--muted);font-size:12px;font-weight:500;white-space:nowrap;backdrop-filter:blur(10px)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px rgba(249,115,22,.8);flex-shrink:0}
+  .dot.ok{background:var(--ok);box-shadow:0 0 10px rgba(52,211,153,.8)}
+  .pill strong{color:var(--text);font-weight:600}
+
+  .tabbar{margin-top:10px;position:relative;display:flex;gap:6px;padding:6px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);width:fit-content;max-width:100%;backdrop-filter:blur(14px)}
+  .tab-indicator{position:absolute;top:6px;left:6px;height:calc(100% - 12px);border-radius:14px;background:linear-gradient(135deg,rgba(109,94,246,.95),rgba(72,61,170,.95));border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(90,70,220,.28);transition:transform 320ms cubic-bezier(.2,.9,.2,1), width 320ms cubic-bezier(.2,.9,.2,1);z-index:0}
+  .tab{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:10px 16px;min-width:165px;border-radius:14px;color:var(--muted);transition:color 180ms ease, transform 160ms ease;text-align:left}
+  .tab:hover{color:var(--text)}
+  .tab.active{color:#fff}
+  .tab:active{transform:scale(.985)}
+  .tab .ticon{width:18px;height:18px;display:grid;place-items:center;flex-shrink:0}
+  .tab .tlabel{font-size:13px;font-weight:600;line-height:1.2}
+  .tab .tsub{font-size:10px;opacity:.85;margin-top:2px}
+  .tab:not(.active) .tsub{color:var(--muted)}
+
+  .page-wrap{margin-top:16px;flex:1;min-height:0;position:relative;overflow:hidden}
+  .page{display:none;height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:4px}
+  .page.active{display:block}
+  .page::-webkit-scrollbar{width:8px}
+  .page::-webkit-scrollbar-track{background:rgba(255,255,255,.03);border-radius:999px}
+  .page::-webkit-scrollbar-thumb{background:rgba(120,100,220,.35);border-radius:999px;border:1px solid rgba(255,255,255,.06)}
+  .page::-webkit-scrollbar-thumb:hover{background:rgba(120,100,220,.55)}
+  @media (prefers-reduced-motion:no-preference){
+    .page.enter{animation:pageIn 260ms cubic-bezier(.2,.8,.2,1)}
+  }
+  @keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03)),var(--glass);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:var(--r);padding:18px}
+  .card h2{margin:0;font-size:18px;font-weight:650;color:var(--text)}
+  .card h3{margin:0;font-size:16px;font-weight:650;color:var(--text)}
+  .sub{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+  .row{display:flex;align-items:center;gap:10px}
+  .space{flex:1}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:var(--text);transition:transform 160ms ease, background 160ms ease, box-shadow 160ms ease;white-space:nowrap}
+  .btn:hover{background:rgba(255,255,255,.12);transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn.primary{background:rgba(109,94,246,.58);border-color:rgba(140,130,255,.8)}
+  .btn.primary:hover{background:rgba(109,94,246,.78)}
+  .btn.ghost{background:transparent;border-color:rgba(255,255,255,.10);color:var(--muted)}
+  .btn.ghost:hover{color:var(--text);background:rgba(255,255,255,.06)}
+
+  .play-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;min-height:100%;align-items:stretch}
+  .left-col,.right-col{display:flex;flex-direction:column;gap:16px;min-height:0}
+  .textarea-wrap{margin-top:12px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.10);position:relative;transition:border-color 160ms ease, box-shadow 160ms ease}
+  .textarea-wrap.focused{border-color:rgba(130,120,255,.9);box-shadow:0 0 0 3px rgba(109,94,246,.2)}
+  textarea{width:100%;min-height:130px;max-height:170px;resize:none;padding:14px;background:transparent;border:none;color:var(--text);font-size:15px;line-height:1.6;font-family:'Anuphan',-apple-system,sans-serif;outline:none}
+  textarea::placeholder{color:rgba(152,166,188,.7)}
+  .hint{margin-top:10px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .kbd{margin-top:12px;padding:10px;border-radius:16px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.06)}
+  .kbd-row{display:flex;gap:6px;margin-bottom:6px}.kbd-row:last-child{margin-bottom:0}
+  .keycap{height:40px;min-width:34px;flex:1;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.10);color:rgba(248,250,252,.92);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;transition:transform 120ms ease, background 120ms ease, box-shadow 120ms ease;user-select:none;-webkit-user-select:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+  .keycap:hover{background:rgba(255,255,255,.14)}
+  .keycap:active,.keycap.pressed{background:rgba(109,94,246,.55);border-color:rgba(140,130,255,.9);transform:translateY(1px) scale(.97);box-shadow:0 0 0 2px rgba(109,94,246,.18)}
+  .keycap.wide{flex:1.4;font-size:12px}.keycap.space{flex:4}.keycap.wider{flex:1.6;font-size:12px}
+
+  .viz-wrap{margin-top:12px;border-radius:14px;overflow:hidden;height:170px;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(30,27,75,.25));border:1px solid rgba(255,255,255,.06);position:relative}
+  #viz{width:100%;height:100%;display:block}
+  .last-key{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(109,94,246,.25);border:1px solid rgba(130,120,255,.5);color:var(--text);min-width:54px;text-align:center}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .stat{padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+  .stat .k{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .stat .v{margin-top:8px;font-size:20px;font-weight:700;color:var(--text);line-height:1.2;word-break:break-word;font-variant-numeric:tabular-nums}
+  .note{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:var(--muted);line-height:1.6;display:flex;gap:10px}
+
+  .packs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .pack-card{padding:18px;border-radius:20px;cursor:pointer;transition:transform 200ms ease, box-shadow 220ms ease, border-color 220ms ease;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03)),rgba(27,27,48,.45);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.2);min-height:220px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .pack-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.28)}
+  .pack-card.selected{border-color:rgba(150,135,255,.9);box-shadow:0 0 0 1px rgba(150,135,255,.45),0 14px 34px rgba(90,70,220,.25)}
+  .pack-card .glow{position:absolute;inset:-40%;background:radial-gradient(circle at 30% 20%, rgba(140,120,255,.25), transparent 45%);opacity:0;transition:opacity 250ms ease;pointer-events:none}
+  .pack-card.selected .glow{opacity:1}
+  .pack-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .pack-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;color:#34D399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35)}
+  .pack-name{margin-top:14px;font-size:22px;font-weight:750;letter-spacing:.2px}
+  .pack-mood{margin-top:4px;font-size:12px;color:var(--muted)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .tag{font-size:10px;color:var(--muted);padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06)}
+  .pack-actions{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:10px}
+  .mini-switch{position:absolute;right:16px;top:78px;opacity:.55}
+
+  .settings-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;min-height:100%;align-items:start}
+  .settings-col{display:flex;flex-direction:column;gap:16px;min-height:0}
+  .perm-row{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:12px;background:rgba(255,255,255,.04);margin-top:10px}
+  .perm-icon{width:24px;font-size:18px;line-height:1;margin-top:2px;color:var(--muted)}
+  .perm-row .pt{font-size:13px;font-weight:600}.perm-row .pd{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .perm-state{margin-left:auto;font-size:11px;font-weight:600;white-space:nowrap}.perm-state.ok{color:#34D399}.perm-state.no{color:var(--muted)}
+  .status-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);font-size:12px;font-weight:600}
+  .how{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)} .how .ht{font-size:12px;font-weight:600;margin-bottom:6px} .how p{margin:0;font-size:12px;color:var(--muted);line-height:1.7;white-space:pre-line}
+  .ok-note{margin-top:14px;padding:12px;border-radius:12px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);color:var(--text);font-size:12px;line-height:1.6;display:flex;gap:10px}
+  .toggle-row{display:flex;align-items:flex-start;gap:12px;padding:10px;border-radius:12px;background:rgba(255,255,255,.04);margin-top:10px}
+  .toggle-icon{width:22px;font-size:16px;margin-top:2px;color:var(--muted);transition:color 180ms ease, transform 180ms ease}
+  .toggle-icon.on{color:#A89BFF;transform:scale(1.05)}
+  .toggle-text{flex:1;min-width:0}.toggle-text .tt{font-size:13px;font-weight:600;color:var(--text)}.toggle-text .td{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
+  .switch{position:relative;width:44px;height:26px;flex-shrink:0;margin-left:8px}
+  .switch input{position:absolute;opacity:0;width:0;height:0}
+  .slider{position:absolute;inset:0;border-radius:999px;background:rgba(148,163,184,.35);transition:all 200ms cubic-bezier(.2,.9,.2,1);cursor:pointer}
+  .slider::after{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:white;transition:all 220ms cubic-bezier(.2,.9,.2,1);box-shadow:0 2px 5px rgba(0,0,0,.35)}
+  .switch input:checked + .slider{background:#6D5EF6}
+  .switch input:checked + .slider::after{transform:translateX(18px)}
+  .switch input:focus-visible + .slider{outline:2px solid #9AA0FF;outline-offset:2px}
+  .vol-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+  input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:linear-gradient(90deg,#7C6CF8 0%,#7DD3FC var(--pct,72%), rgba(148,163,184,.25) var(--pct,72%), rgba(148,163,184,.25) 100%);outline:none}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#F8FAFC;border:2px solid #7C6CF8;box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:pointer}
+  .vol-pct{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:13px;color:var(--muted);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+  .about-line{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
+  .about-line .aicon{width:18px;text-align:center;flex-shrink:0}
+  .mt12{margin-top:12px}.mt16{margin-top:16px}
+
+  /* launch overlay */
+  .launch{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(800px 500px at 50% 40%, rgba(60,40,120,.55), rgba(10,9,24,.96));transition:opacity 450ms ease, visibility 450ms ease}
+  .launch.hide{opacity:0;visibility:hidden;pointer-events:none}
+  .launch-inner{text-align:center;transform:translateY(0);transition:transform 600ms cubic-bezier(.2,.8,.2,1), opacity 600ms ease}
+  .launch.hide .launch-inner{transform:translateY(-8px) scale(.98);opacity:0}
+  .launch-mark{width:96px;height:96px;margin:0 auto 18px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(135deg,#5a48d8,#7c6cf8 45%,#4fb6e8);box-shadow:0 20px 60px rgba(100,80,255,.45), 0 0 0 1px rgba(255,255,255,.18), inset 0 1px 0 rgba(255,255,255,.35);position:relative}
+  .launch-mark::after{content:"";position:absolute;inset:-30px;border-radius:40px;background:radial-gradient(circle, rgba(125,211,252,.35), transparent 60%);filter:blur(10px);z-index:-1}
+  .launch h2{margin:0;font-size:34px;letter-spacing:.4px}
+  .launch p{margin:8px 0 0;color:#B9C6DA;font-size:13px}
+  @media (prefers-reduced-motion:reduce){
+    .launch,.launch-inner,.tab-indicator,.page.enter,.pack-card,.btn,.keycap,.toggle-icon,.slider,.slider::after{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+
+<body>
+<div class="app">
+  <div class="aurora" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="grain"></div>
+  </div>
+
+  <div class="launch" id="launchOverlay" aria-hidden="true">
+    <div class="launch-inner">
+      <div class="launch-mark">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="5.5" width="19" height="13" rx="3"/>
+          <path d="M7 14h10"/><path d="M8 8.5h.01M12 8.5h.01M16 8.5h.01"/>
+        </svg>
+      </div>
+      <h2>Klaw</h2>
+      <p>ASMR Switch Edition</p>
+    </div>
+  </div>
+
+  <div class="content">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M7 14h10"/><path d="M7.5 9h.01M10.5 9h.01M13.5 9h.01M16.5 9h.01"/></svg>
+        </div>
+        <div>
+          <h1>Klaw</h1>
+          <p>เสียงคีย์บอร์ดเชิงกลแบบ ASMR นุ่ม ลึก และสมูททุกจังหวะ</p>
+        </div>
+      </div>
+      <div class="pills no-drag">
+        <div class="pill" id="permPill" aria-live="polite"><span class="dot" id="permDot"></span><span id="permPillText">กำลังตรวจสิทธิ์...</span></div>
+        <div class="pill"><span aria-hidden="true" style="display:grid;place-items:center;color:#C4B5FD"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="7" cy="18" r="2"/><circle cx="19" cy="16" r="2"/></svg></span><span>ชุดเสียง: <strong id="currentPackPill">Creamy Thock</strong></span></div>
+      </div>
+    </header>
+
+    <nav class="tabbar no-drag" aria-label="แท็บหลัก" id="tabbar">
+      <div class="tab-indicator" id="tabIndicator"></div>
+      <button class="tab active" data-tab="play" aria-label="แท็บ เล่นเสียง ทดสอบพิมพ์" aria-selected="true">
+        <span class="ticon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-5 4 10 4-10 2 5h4"/></svg></span>
+        <span><div class="tlabel">เล่นเสียง</div><div class="tsub">ทดสอบพิมพ์</div></span>
+      </button>
+      <button class="tab" data-tab="packs" aria-label="แท็บ ชุดเสียง เลือกโทนเสียง" aria-selected="false">
+        <span class="ticon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+        <span><div class="tlabel">ชุดเสียง</div><div class="tsub">เลือกสวิตช์</div></span>
+      </button>
+      <button class="tab" data-tab="settings" aria-label="แท็บ ตั้งค่า สิทธิ์และการทำงาน" aria-selected="false">
+        <span class="ticon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"/></svg></span>
+        <span><div class="tlabel">ตั้งค่า</div><div class="tsub">สิทธิ์และการทำงาน</div></span>
+      </button>
+    </nav>
+
+    <div class="page-wrap">
+      <section class="page active" id="page-play">
+        <div class="play-grid">
+          <div class="left-col">
+            <div class="card">
+              <div class="row">
+                <div>
+                  <h2>ลองพิมพ์ที่นี่</h2>
+                  <p class="sub">พิมพ์แล้วได้ยินเสียงสวิตช์ทันที (ทั้งกดลงและปล่อย) แม้ยังไม่อนุญาตฟังทั่วเครื่อง</p>
+                </div>
+                <div class="space"></div>
+                <button class="btn ghost no-drag" id="clearTextBtn" aria-label="ล้างข้อความทดสอบ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M7 6l1 13h8l1-13"/></svg> ล้าง</button>
+              </div>
+              <div class="textarea-wrap" id="taWrap">
+                <textarea id="testInput" class="no-drag" placeholder="พิมพ์อะไรสักหน่อย... แล้วฟังเสียงสวิตช์" aria-label="ช่องพิมพ์ทดสอบเสียงคีย์บอร์ด"></textarea>
+              </div>
+              <div class="hint">
+                <span aria-hidden="true" style="color:var(--muted);display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg></span>
+                <span>โฟกัสช่องพิมพ์แล้วกดคีย์ได้เลย</span>
+                <div class="space"></div>
+                <button class="btn primary no-drag" id="focusBtn" aria-label="โฟกัสช่องพิมพ์ทดสอบ">โฟกัสช่องพิมพ์</button>
+              </div>
+            </div>
+
+            <div class="card" style="flex:1;min-height:0;">
+              <div class="row"><div><h3>แป้นพิมพ์จำลอง</h3><p class="sub">กดปุ่มเพื่อเล่นเสียงสวิตช์แต่ละชนิดได้ทันที</p></div></div>
+              <div class="kbd no-drag" id="simKeyboard" aria-label="แป้นพิมพ์จำลอง">
+                <div class="kbd-row">
+                  <button class="keycap" data-kind="letter" data-label="Q">Q</button><button class="keycap" data-kind="letter" data-label="W">W</button><button class="keycap" data-kind="letter" data-label="E">E</button><button class="keycap" data-kind="letter" data-label="R">R</button><button class="keycap" data-kind="letter" data-label="T">T</button><button class="keycap" data-kind="letter" data-label="Y">Y</button><button class="keycap" data-kind="letter" data-label="U">U</button><button class="keycap" data-kind="letter" data-label="I">I</button><button class="keycap" data-kind="letter" data-label="O">O</button><button class="keycap" data-kind="letter" data-label="P">P</button>
+                </div>
+                <div class="kbd-row">
+                  <button class="keycap" data-kind="letter" data-label="A">A</button><button class="keycap" data-kind="letter" data-label="S">S</button><button class="keycap" data-kind="letter" data-label="D">D</button><button class="keycap" data-kind="letter" data-label="F">F</button><button class="keycap" data-kind="letter" data-label="G">G</button><button class="keycap" data-kind="letter" data-label="H">H</button><button class="keycap" data-kind="letter" data-label="J">J</button><button class="keycap" data-kind="letter" data-label="K">K</button><button class="keycap" data-kind="letter" data-label="L">L</button><button class="keycap" data-kind="punct" data-label=";">;</button>
+                </div>
+                <div class="kbd-row">
+                  <button class="keycap" data-kind="letter" data-label="Z">Z</button><button class="keycap" data-kind="letter" data-label="X">X</button><button class="keycap" data-kind="letter" data-label="C">C</button><button class="keycap" data-kind="letter" data-label="V">V</button><button class="keycap" data-kind="letter" data-label="B">B</button><button class="keycap" data-kind="letter" data-label="N">N</button><button class="keycap" data-kind="letter" data-label="M">M</button><button class="keycap" data-kind="punct" data-label=",">,</button><button class="keycap" data-kind="punct" data-label=".">.</button><button class="keycap" data-kind="punct" data-label="/">/</button>
+                </div>
+                <div class="kbd-row">
+                  <button class="keycap wide" data-kind="modifier" data-label="Shift">⇧ Shift</button><button class="keycap space" data-kind="space" data-label="Space">Space</button><button class="keycap wide" data-kind="backspace" data-label="Delete">⌫ Delete</button><button class="keycap wider" data-kind="enter" data-label="Return">Return ⏎</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="right-col">
+            <div class="card">
+              <div class="row">
+                <div><h3>การตอบสนองเสียง</h3><p class="sub">ขยับตามทุกคีย์ที่กดและปล่อย</p></div>
+                <div class="space"></div>
+                <div class="last-key" id="lastKey" aria-label="คีย์ล่าสุด">-</div>
+              </div>
+              <div class="viz-wrap"><canvas id="viz"></canvas></div>
+            </div>
+
+            <div class="card" style="flex:1;min-height:0;">
+              <h3>สถานะตอนนี้</h3>
+              <div class="stats">
+                <div class="stat"><div class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="7" cy="18" r="2"/><circle cx="19" cy="16" r="2"/></svg> ชุดเสียง</div><div class="v" id="statPack">Creamy Thock</div></div>
+                <div class="stat"><div class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg> จำนวนเสียง</div><div class="v" id="statCount">0</div></div>
+                <div class="stat"><div class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 1 1 4 0v6"/><path d="M13 11V7a2 2 0 1 1 4 0v7a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2l-2-3a2 2 0 0 1 3-2l1 1V9a2 2 0 1 1 4 0v2"/></svg> กดแล้ว</div><div class="v" id="statTotal">0</div></div>
+                <div class="stat"><div class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 3-1.5 4.5-3 6s-1.5 3-3 3a2 2 0 0 1-2-2"/></svg> โหมดฟัง</div><div class="v" id="statMode">ทั่วเครื่อง</div></div>
+              </div>
+              <div class="note">
+                <span aria-hidden="true" style="color:var(--muted);display:grid;place-items:start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
+                <span id="permNote">ปิดหน้าต่างได้เลย Klaw จะยังทำงานอยู่ในเมนูบาร์ และเล่นเสียงต่อ (ถ้าเปิดโหมดฟังทั่วเครื่องและให้สิทธิ์แล้ว)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-packs">
+        <div class="card">
+          <div class="row">
+            <div><h2>ชุดเสียงสวิตช์</h2><p class="sub">เลือกสวิตช์ที่ใช่ เสียงเปลี่ยนทันทีและจดจำไว้ (กดลง + ปล่อย)</p></div>
+            <div class="space"></div>
+            <button class="btn primary no-drag" id="previewBtn" aria-label="พรีวิวชุดเสียงปัจจุบัน"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg> พรีวิวชุดปัจจุบัน</button>
+          </div>
+        </div>
+        <div class="packs-grid" id="packsGrid" aria-label="รายการชุดเสียง"></div>
+        <div class="card mt16">
+          <div class="row" style="align-items:flex-start;">
+            <span aria-hidden="true" style="color:var(--muted);display:grid;place-items:start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
+            <p class="sub" style="margin:0;">เสียงมาจากแหล่ง open-source (CC0 / CC BY) ที่ตัดและปรับระดับในเครื่อง ดูเครดิตเต็มใน <code>Resources/Sounds/CREDITS.md</code> แอปทำงานออฟไลน์ 100%</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="settings-grid">
+          <div class="settings-col">
+            <div class="card">
+              <div class="row" style="align-items:flex-start;">
+                <div><h2>สิทธิ์การฟังคีย์บอร์ด</h2><p class="sub">เพื่อให้ได้ยินเสียงเวลาพิมพ์นอกแอป Klaw ต้องได้รับสิทธิ์จาก macOS</p></div>
+                <div class="space"></div>
+                <div class="status-badge" id="permBadge" aria-live="polite"><span class="dot" id="permBadgeDot"></span><span id="permBadgeText">ยังไม่อนุญาต</span></div>
+              </div>
+              <div class="perm-row"><div class="perm-icon" id="axIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3Z"/></svg></div><div><div class="pt">Accessibility</div><div class="pd">จำเป็นสำหรับฟังคีย์ทั่วเครื่อง (Global key monitor)</div></div><div class="perm-state no" id="axState">ต้องอนุญาต</div></div>
+              <div class="perm-row"><div class="perm-icon" id="imIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg></div><div><div class="pt">Input Monitoring</div><div class="pd">บางเครื่องอาจขอเพิ่มในหมวด Input Monitoring</div></div><div class="perm-state no" id="imState">ตรวจ/อนุญาตเพิ่ม</div></div>
+              <div class="row mt16" style="flex-wrap:wrap;">
+                <button class="btn primary no-drag" id="openAxBtn" aria-label="เปิดการตั้งค่า Accessibility">เปิดการตั้งค่า Accessibility</button>
+                <button class="btn no-drag" id="openImBtn" aria-label="เปิดการตั้งค่า Input Monitoring">เปิด Input Monitoring</button>
+                <button class="btn no-drag" id="recheckBtn" aria-label="ตรวจสถานะสิทธิ์ใหม่">ตรวจสถานะใหม่</button>
+              </div>
+              <div class="how"><div class="ht">วิธีอนุญาตแบบสั้น</div><p>1) กดปุ่มเปิดการตั้งค่า Accessibility ด้านบน (ระบบจะถามสิทธิ์)
+2) ใน System Settings > Privacy & Security > Accessibility ให้เปิดสวิตช์ให้ Klaw
+3) ถ้า macOS ถามเพิ่มใน Input Monitoring ให้เปิดด้วย
+4) กลับมาแล้วกด "ตรวจสถานะใหม่"</p></div>
+              <div class="ok-note" id="noPermNote"><span aria-hidden="true" style="color:#34D399;display:grid;place-items:start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>ตอนนี้ยังไม่อนุญาตก็ใช้งานได้: แท็บ "เล่นเสียง" ยังพิมพ์และได้ยินเสียงในแอปได้ตามปกติ</span></div>
+            </div>
+
+            <div class="card">
+              <h2>พฤติกรรมเสียง</h2>
+              <div class="toggle-row"><div class="toggle-icon on" id="iconGlobal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 3-1.5 4.5-3 6s-1.5 3-3 3a2 2 0 0 1-2-2"/></svg></div><div class="toggle-text"><div class="tt">ฟังการกดคีย์ทั่วเครื่อง</div><div class="td">เล่นเสียงแม้พิมพ์ในแอปอื่น (ต้องให้สิทธิ์ Accessibility)</div></div><label class="switch" aria-label="ฟังการกดคีย์ทั่วเครื่อง"><input type="checkbox" id="toggleGlobal" checked /><span class="slider"></span></label></div>
+              <div class="toggle-row"><div class="toggle-icon" id="iconRepeat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><div class="toggle-text"><div class="tt">เล่นเสียงเมื่อกดค้าง</div><div class="td">ถ้าปิด จะเล่นครั้งเดียวต่อการกดหนึ่งครั้ง</div></div><label class="switch" aria-label="เล่นเสียงเมื่อกดค้าง"><input type="checkbox" id="toggleRepeat" /><span class="slider"></span></label></div>
+              <div class="toggle-row"><div class="toggle-icon on" id="iconSpecial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 0 0 0-6Z"/></svg></div><div class="toggle-text"><div class="tt">เล่นเสียงปุ่มพิเศษ</div><div class="td">เช่น Shift, Command, Option, Control</div></div><label class="switch" aria-label="เล่นเสียงปุ่มพิเศษ"><input type="checkbox" id="toggleSpecial" checked /><span class="slider"></span></label></div>
+              <div class="toggle-row"><div class="toggle-icon on" id="iconRelease"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></div><div class="toggle-text"><div class="tt">เล่นเสียงปล่อยปุ่ม (Release)</div><div class="td">เพิ่มความสมจริงแบบสวิตช์กลไก (ทั้งกดลงและปล่อย)</div></div><label class="switch" aria-label="เล่นเสียงปล่อยปุ่ม"><input type="checkbox" id="toggleRelease" checked /><span class="slider"></span></label></div>
+            </div>
+          </div>
+
+          <div class="settings-col">
+            <div class="card">
+              <div class="row"><h2>ความดัง</h2><div class="space"></div><div class="vol-pct" id="volPct">72%</div></div>
+              <div class="vol-row">
+                <span aria-hidden="true" style="color:var(--muted);display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/></svg></span>
+                <input type="range" id="volume" min="0" max="100" value="72" aria-label="ความดังเสียงคีย์บอร์ด" />
+                <span aria-hidden="true" style="color:var(--muted);display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6M18.5 5.5a8 8 0 0 1 0 13"/></svg></span>
+              </div>
+              <p class="sub mt12">ปรับได้ทันทีและบันทึกค่าไว้ให้ครั้งหน้า</p>
+            </div>
+
+            <div class="card">
+              <h3>ทำงานเบื้องหลัง</h3>
+              <div class="about-line"><span class="aicon" style="color:#A89BFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span>ปิดหน้าต่างได้ Klaw จะยังทำงานในแถบเมนูบาร์ (ไอคอน keycap) และเล่นเสียงต่อ</span></div>
+              <div class="about-line"><span class="aicon" style="color:#A89BFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>ตั้งค่า "เริ่มเมื่อเปิดเครื่อง" ได้จากเมนูบาร์ (ค่าเริ่มต้นปิด)</span></div>
+              <div class="about-line"><span class="aicon" style="color:#A89BFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/></svg></span><span>ทำงาน local 100% ไม่มีการส่งข้อมูลออก</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const state = { selectedPackId:'creamy_thock', volume:0.72, globalListenEnabled:true, playRepeatOnHold:false, playSpecialKeys:true, playReleaseSounds:true, muted:false, totalKeyCount:0, currentPackKeyCount:0, accessibilityTrusted:false, packs:[], lastKey:'-' };
+  const pulses = [];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function send(msg){ try{ window.webkit.messageHandlers.klaw.postMessage(msg); }catch(e){ console.log('bridge unavailable',e);} }
+
+  // tabs
+  const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
+  const pages = {play:document.getElementById('page-play'), packs:document.getElementById('page-packs'), settings:document.getElementById('page-settings')};
+  const indicator = document.getElementById('tabIndicator');
+  function positionIndicator(animate=true){
+    const active = document.querySelector('.tab.active');
+    if(!active) return;
+    const r = active.getBoundingClientRect();
+    const pr = active.parentElement.getBoundingClientRect();
+    if(!animate) indicator.style.transition='none';
+    indicator.style.width = r.width+'px';
+    indicator.style.transform = `translateX(${r.left-pr.left-6}px)`;
+    if(!animate) { indicator.offsetHeight; indicator.style.transition=''; }
+  }
+  function switchTab(name){
+    tabs.forEach(t=>{ const on=t.dataset.tab===name; t.classList.toggle('active',on); t.setAttribute('aria-selected', on?'true':'false'); });
+    Object.keys(pages).forEach(k=>{ const on=k===name; pages[k].classList.toggle('active',on); if(on){ pages[k].classList.remove('enter'); void pages[k].offsetWidth; pages[k].classList.add('enter'); }});
+    positionIndicator(true);
+  }
+  tabs.forEach(t=>t.addEventListener('click', ()=>switchTab(t.dataset.tab)));
+  window.addEventListener('resize', ()=>positionIndicator(false));
+  setTimeout(()=>positionIndicator(false), 50);
+
+  // typing area
+  const ta=document.getElementById('testInput'); const taWrap=document.getElementById('taWrap');
+  ta.addEventListener('focus', ()=>taWrap.classList.add('focused'));
+  ta.addEventListener('blur', ()=>taWrap.classList.remove('focused'));
+  document.getElementById('focusBtn').addEventListener('click', ()=>ta.focus());
+  document.getElementById('clearTextBtn').addEventListener('click', ()=>{ ta.value=''; ta.focus(); });
+
+  // simulated keyboard
+  function flashKey(btn){ btn.classList.add('pressed'); setTimeout(()=>btn.classList.remove('pressed'), 140); }
+  document.querySelectorAll('.keycap[data-kind]').forEach(btn=>{
+    btn.addEventListener('pointerdown', (e)=>{ e.preventDefault(); const kind=btn.dataset.kind; const label=btn.dataset.label||btn.textContent.trim(); flashKey(btn); send({type:'play',kind,label,action:'press'}); });
+    btn.addEventListener('pointerup', ()=>{ const kind=btn.dataset.kind; const label=btn.dataset.label||btn.textContent.trim(); send({type:'play',kind,label,action:'release'}); });
+    btn.addEventListener('pointerleave', ()=>{ /* no-op */ });
+  });
+
+  // packs
+  const packsGrid=document.getElementById('packsGrid');
+  function iconFor(pack){
+    const common='width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+    const icons={
+      thock:`<svg ${common}><ellipse cx="12" cy="9" rx="6.5" ry="4"/><path d="M5.5 9v3c0 2.2 2.9 4 6.5 4s6.5-1.8 6.5-4V9"/><path d="M9 8.5h6"/></svg>`,
+      clicky:`<svg ${common}><path d="M7 7l10 10M17 7 7 17"/><rect x="5" y="5" width="14" height="14" rx="3"/></svg>`,
+      tactile:`<svg ${common}><path d="M4 12h3l2-5 6 10 2-5h3"/><circle cx="12" cy="12" r="8"/></svg>`,
+      topre:`<svg ${common}><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg>`,
+      silent:`<svg ${common}><path d="M12 3s-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-6-10-6-10Z"/><path d="M9 14c1.5 1 4.5 1 6 0"/></svg>`
+    };
+    return icons[pack.icon] || icons.thock;
+  }
+  function switchMotif(color, accent){
+    return `<svg class="mini-switch" width="72" height="44" viewBox="0 0 72 44" fill="none" aria-hidden="true">
+      <defs><linearGradient id="g${color.replace('#','')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${accent}" stop-opacity=".9"/><stop offset="100%" stop-color="${color}" stop-opacity=".9"/></linearGradient></defs>
+      <rect x="10" y="20" width="52" height="14" rx="4" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)"/>
+      <path d="M24 20v-6l12-6 12 6v6" fill="url(#g${color.replace('#','')})" fill-opacity=".35" stroke="rgba(255,255,255,.35)"/>
+      <rect x="30" y="10" width="12" height="10" rx="3" fill="url(#g${color.replace('#','')})" stroke="rgba(255,255,255,.45)"/>
+    </svg>`;
+  }
+  function renderPacks(){
+    packsGrid.innerHTML='';
+    state.packs.forEach(pack=>{
+      const selected=pack.id===state.selectedPackId;
+      const card=document.createElement('div');
+      card.className='pack-card'+(selected?' selected':'');
+      card.tabIndex=0; card.setAttribute('role','button');
+      card.setAttribute('aria-label',`ชุดเสียง ${pack.name} ${pack.mood} ${selected?'กำลังใช้งาน':''}`);
+      card.innerHTML=`
+        <div class="glow"></div>
+        ${switchMotif(pack.color, pack.accent)}
+        <div class="pack-top">
+          <div class="pack-icon" style="background:linear-gradient(135deg, ${pack.color}cc, ${pack.accent}88);">${iconFor(pack)}</div>
+          ${selected?'<div class="badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M20 6 9 17l-5-5"/></svg> กำลังใช้</div>':'<div></div>'}
+        </div>
+        <div class="pack-name">${pack.name}</div>
+        <div class="pack-mood">${pack.mood}</div>
+        <div class="tags"><span class="tag">${pack.tag||'Switch'}</span><span class="tag">Press + Release</span><span class="tag">ASMR</span></div>
+        <div class="pack-actions">
+          <button class="btn no-drag" data-action="preview" data-id="${pack.id}" aria-label="ลองฟังชุดเสียง ${pack.name}">ลองฟัง</button>
+          <div class="space"></div>
+          <button class="btn ${selected?'primary':''} no-drag" data-action="select" data-id="${pack.id}" aria-label="${selected?'กำลังใช้ชุดเสียง '+pack.name:'ใช้ชุดเสียง '+pack.name}">${selected?'เลือกอยู่':'ใช้ชุดนี้'}</button>
+        </div>`;
+      card.addEventListener('click',(e)=>{ const btn=e.target.closest('button[data-action]'); if(btn){ e.stopPropagation(); const id=btn.dataset.id; if(btn.dataset.action==='preview'){ selectPack(id,true);} else { selectPack(id,false);} return; } selectPack(pack.id,false); });
+      card.addEventListener('keydown',(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selectPack(pack.id,false);} });
+      packsGrid.appendChild(card);
+    });
+  }
+  function selectPack(id, preview){ state.selectedPackId=id; send({type:'setPack', id}); if(preview) send({type:'preview'}); renderPacks(); syncUI(); }
+  document.getElementById('previewBtn').addEventListener('click', ()=>send({type:'preview'}));
+
+  // settings
+  const toggleGlobal=document.getElementById('toggleGlobal');
+  const toggleRepeat=document.getElementById('toggleRepeat');
+  const toggleSpecial=document.getElementById('toggleSpecial');
+  const toggleRelease=document.getElementById('toggleRelease');
+  const volume=document.getElementById('volume');
+  toggleGlobal.addEventListener('change', ()=>{ state.globalListenEnabled=toggleGlobal.checked; send({type:'setSetting',key:'globalListenEnabled',value:toggleGlobal.checked}); syncUI(); });
+  toggleRepeat.addEventListener('change', ()=>{ state.playRepeatOnHold=toggleRepeat.checked; send({type:'setSetting',key:'playRepeatOnHold',value:toggleRepeat.checked}); syncUI(); });
+  toggleSpecial.addEventListener('change', ()=>{ state.playSpecialKeys=toggleSpecial.checked; send({type:'setSetting',key:'playSpecialKeys',value:toggleSpecial.checked}); syncUI(); });
+  toggleRelease.addEventListener('change', ()=>{ state.playReleaseSounds=toggleRelease.checked; send({type:'setSetting',key:'playReleaseSounds',value:toggleRelease.checked}); syncUI(); });
+  volume.addEventListener('input', ()=>{ const v=Number(volume.value)/100; state.volume=v; volume.style.setProperty('--pct', volume.value+'%'); document.getElementById('volPct').textContent=volume.value+'%'; send({type:'setSetting',key:'volume',value:v}); });
+  document.getElementById('openAxBtn').addEventListener('click', ()=>send({type:'openAccessibility'}));
+  document.getElementById('openImBtn').addEventListener('click', ()=>send({type:'openInputMonitoring'}));
+  document.getElementById('recheckBtn').addEventListener('click', ()=>send({type:'recheck'}));
+
+  // visualizer
+  const canvas=document.getElementById('viz'); const ctx=canvas.getContext('2d');
+  function resizeCanvas(){ const r=canvas.getBoundingClientRect(); const dpr=window.devicePixelRatio||1; canvas.width=Math.floor(r.width*dpr); canvas.height=Math.floor(r.height*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); }
+  window.addEventListener('resize', resizeCanvas);
+  function pushPulseLocal(label){ state.lastKey=label; pulses.push({t:performance.now(), intensity:0.7+Math.random()*0.3}); if(pulses.length>60) pulses.shift(); document.getElementById('lastKey').textContent=label; }
+  function drawViz(now){
+    const r=canvas.getBoundingClientRect(); const w=r.width,h=r.height; ctx.clearRect(0,0,w,h);
+    const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(0,0,0,.2)'); g.addColorStop(1,'rgba(30,27,75,.15)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
+    const bars=44, gap=3, barW=(w-gap*(bars-1))/bars, mid=h/2;
+    let energy=0; for(let i=pulses.length-1,rank=0;i>=0&&rank<22;i--,rank++){ const age=(now-pulses[i].t)/850; const decay=Math.max(0,1-age); energy+=decay*pulses[i].intensity*(1-rank*0.04); }
+    const boost=Math.min(1, energy*0.35);
+    for(let i=0;i<bars;i++){
+      const x=i*(barW+gap); const centerDist=Math.abs(i-bars/2)/(bars/2);
+      const base=0.08+(1-centerDist)*0.12; const wave=reduceMotion?0:Math.sin(now*0.0028+i*0.35)*0.06;
+      const pulseWave=Math.sin(i*0.55+now*0.002)*0.04*boost; const hh=Math.max(6,(base+boost*(0.75-centerDist*0.35)+wave+pulseWave)*h); const y=mid-hh/2;
+      const t=i/(bars-1); let c; if(t<0.5) c=blend([109,94,246],[125,211,252],t*2); else c=blend([125,211,252],[249,154,106],(t-0.5)*2);
+      ctx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${0.35+boost*0.55})`; roundRect(ctx,x,y,barW,hh,barW/2); ctx.fill();
+    }
+    ctx.fillStyle=`rgba(255,255,255,${0.06+boost*0.15})`; roundRect(ctx,0,mid-1,w,2,1); ctx.fill();
+    requestAnimationFrame(drawViz);
+  }
+  function roundRect(ctx,x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+  function blend(a,b,t){ return [Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)]; }
+
+  function syncUI(){
+    const pack = state.packs.find(p=>p.id===state.selectedPackId) || {name: state.selectedPackId};
+    document.getElementById('currentPackPill').textContent = pack.name;
+    document.getElementById('statPack').textContent = pack.name;
+    document.getElementById('statCount').textContent = String(state.currentPackKeyCount);
+    document.getElementById('statTotal').textContent = String(state.totalKeyCount);
+    document.getElementById('statMode').textContent = state.muted ? 'ปิดเสียงชั่วคราว' : (state.globalListenEnabled ? 'ทั่วเครื่อง' : 'ในแอป');
+    document.getElementById('lastKey').textContent = state.lastKey || '-';
+    const ok = !!state.accessibilityTrusted;
+    document.getElementById('permDot').className = 'dot' + (ok?' ok':'');
+    document.getElementById('permPillText').textContent = ok ? 'ฟังทั่วเครื่องพร้อม' : 'รอสิทธิ์ Accessibility';
+    document.getElementById('permBadgeDot').className = 'dot' + (ok?' ok':'');
+    document.getElementById('permBadgeText').textContent = ok ? 'อนุญาตแล้ว' : 'ยังไม่อนุญาต';
+    document.getElementById('permBadgeText').style.color = ok ? '#34D399' : '#F97316';
+    document.getElementById('axState').textContent = ok ? 'พร้อม' : 'ต้องอนุญาต';
+    document.getElementById('axState').className = 'perm-state ' + (ok?'ok':'no');
+    document.getElementById('imState').textContent = ok ? 'พร้อม' : 'ตรวจ/อนุญาตเพิ่ม';
+    document.getElementById('imState').className = 'perm-state ' + (ok?'ok':'no');
+    document.getElementById('axIcon').innerHTML = ok ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-5"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3Z"/><path d="M12 8v4M12 15h.01"/></svg>';
+    document.getElementById('imIcon').innerHTML = ok ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="m8 12 2 2 5-5"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>';
+    document.getElementById('permNote').textContent = ok ? 'ฟังทั่วเครื่องพร้อมใช้งาน (ปิดหน้าต่างแอปได้ Klaw จะยังทำงานในเมนูบาร์)' : 'ถ้ายังไม่ได้ให้สิทธิ์ แอปยังเล่นเสียงในช่องทดสอบนี้ได้ แต่ยังฟังคีย์นอกแอปไม่ได้ (ปิดหน้าต่างได้ Klaw ยังอยู่ในเมนูบาร์)';
+    document.getElementById('noPermNote').style.display = ok ? 'none' : 'flex';
+    toggleGlobal.checked=!!state.globalListenEnabled; toggleRepeat.checked=!!state.playRepeatOnHold; toggleSpecial.checked=!!state.playSpecialKeys; toggleRelease.checked=!!state.playReleaseSounds;
+    document.getElementById('iconGlobal').className='toggle-icon'+(state.globalListenEnabled?' on':'');
+    document.getElementById('iconRepeat').className='toggle-icon'+(state.playRepeatOnHold?' on':'');
+    document.getElementById('iconSpecial').className='toggle-icon'+(state.playSpecialKeys?' on':'');
+    document.getElementById('iconRelease').className='toggle-icon'+(state.playReleaseSounds?' on':'');
+    const pct=Math.round(state.volume*100); volume.value=pct; volume.style.setProperty('--pct',pct+'%'); document.getElementById('volPct').textContent=pct+'%';
+  }
+
+  window.klaw = {
+    receive(msg){
+      if(!msg||!msg.type) return;
+      if(msg.type==='state'){
+        state.selectedPackId=msg.selectedPackId||state.selectedPackId;
+        state.volume=typeof msg.volume==='number'?msg.volume:state.volume;
+        state.globalListenEnabled=!!msg.globalListenEnabled; state.playRepeatOnHold=!!msg.playRepeatOnHold; state.playSpecialKeys=!!msg.playSpecialKeys; state.playReleaseSounds=!!msg.playReleaseSounds; state.muted=!!msg.muted;
+        state.totalKeyCount=msg.totalKeyCount||0; state.currentPackKeyCount=msg.currentPackKeyCount||0; state.accessibilityTrusted=!!msg.accessibilityTrusted;
+        if(Array.isArray(msg.packs)) state.packs=msg.packs;
+        renderPacks(); syncUI();
+      } else if(msg.type==='pulse'){
+        state.totalKeyCount=msg.totalKeyCount||(state.totalKeyCount+(msg.action==='press'?1:0));
+        state.lastKey=msg.label||'-'; pushPulseLocal(msg.label||'-');
+        document.getElementById('statTotal').textContent=String(state.totalKeyCount);
+      }
+    }
+  };
+
+  // launch overlay
+  const overlay=document.getElementById('launchOverlay');
+  if(reduceMotion){ overlay.classList.add('hide'); }
+  else { setTimeout(()=>overlay.classList.add('hide'), 850); }
+
+  resizeCanvas(); renderPacks(); syncUI(); requestAnimationFrame(drawViz); send({type:'ready'});
+  setInterval(()=>send({type:'recheck'}), 5000);
+})();
+</script>
+</body>
+</html>

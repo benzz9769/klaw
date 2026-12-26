@@ -1,0 +1,242 @@
+{
+  "creamy_thock": {
+    "letter_press": [
+      "letter_press_1.wav",
+      "letter_press_2.wav",
+      "letter_press_3.wav",
+      "letter_press_4.wav",
+      "letter_press_5.wav",
+      "letter_press_6.wav"
+    ],
+    "letter_release": [
+      "letter_release_1.wav",
+      "letter_release_2.wav",
+      "letter_release_3.wav",
+      "letter_release_4.wav",
+      "letter_release_5.wav",
+      "letter_release_6.wav"
+    ],
+    "space_press": [
+      "space_press.wav"
+    ],
+    "space_release": [
+      "space_release.wav"
+    ],
+    "enter_press": [
+      "enter_press.wav"
+    ],
+    "enter_release": [
+      "enter_release.wav"
+    ],
+    "backspace_press": [
+      "backspace_press.wav"
+    ],
+    "backspace_release": [
+      "backspace_release.wav"
+    ],
+    "modifier_press": [
+      "modifier_press.wav"
+    ],
+    "modifier_release": [
+      "modifier_release.wav"
+    ],
+    "punct_press": [
+      "punct_press.wav"
+    ],
+    "punct_release": [
+      "punct_release.wav"
+    ]
+  },
+  "cherry_blue": {
+    "letter_press": [
+      "letter_press_1.wav",
+      "letter_press_2.wav",
+      "letter_press_3.wav",
+      "letter_press_4.wav",
+      "letter_press_5.wav",
+      "letter_press_6.wav"
+    ],
+    "letter_release": [
+      "letter_release_1.wav",
+      "letter_release_2.wav",
+      "letter_release_3.wav",
+      "letter_release_4.wav",
+      "letter_release_5.wav",
+      "letter_release_6.wav"
+    ],
+    "space_press": [
+      "space_press.wav"
+    ],
+    "space_release": [
+      "space_release.wav"
+    ],
+    "enter_press": [
+      "enter_press.wav"
+    ],
+    "enter_release": [
+      "enter_release.wav"
+    ],
+    "backspace_press": [
+      "backspace_press.wav"
+    ],
+    "backspace_release": [
+      "backspace_release.wav"
+    ],
+    "modifier_press": [
+      "modifier_press.wav"
+    ],
+    "modifier_release": [
+      "modifier_release.wav"
+    ],
+    "punct_press": [
+      "punct_press.wav"
+    ],
+    "punct_release": [
+      "punct_release.wav"
+    ]
+  },
+  "brown_tactile": {
+    "letter_press": [
+      "letter_press_1.wav",
+      "letter_press_2.wav",
+      "letter_press_3.wav",
+      "letter_press_4.wav",
+      "letter_press_5.wav",
+      "letter_press_6.wav"
+    ],
+    "letter_release": [
+      "letter_release_1.wav",
+      "letter_release_2.wav",
+      "letter_release_3.wav",
+      "letter_release_4.wav",
+      "letter_release_5.wav",
+      "letter_release_6.wav"
+    ],
+    "space_press": [
+      "space_press.wav"
+    ],
+    "space_release": [
+      "space_release.wav"
+    ],
+    "enter_press": [
+      "enter_press.wav"
+    ],
+    "enter_release": [
+      "enter_release.wav"
+    ],
+    "backspace_press": [
+      "backspace_press.wav"
+    ],
+    "backspace_release": [
+      "backspace_release.wav"
+    ],
+    "modifier_press": [
+      "modifier_press.wav"
+    ],
+    "modifier_release": [
+      "modifier_release.wav"
+    ],
+    "punct_press": [
+      "punct_press.wav"
+    ],
+    "punct_release": [
+      "punct_release.wav"
+    ]
+  },
+  "topre_depth": {
+    "letter_press": [
+      "letter_press_1.wav",
+      "letter_press_2.wav",
+      "letter_press_3.wav",
+      "letter_press_4.wav",
+      "letter_press_5.wav",
+      "letter_press_6.wav"
+    ],
+    "letter_release": [
+      "letter_release_1.wav",
+      "letter_release_2.wav",
+      "letter_release_3.wav",
+      "letter_release_4.wav",
+      "letter_release_5.wav",
+      "letter_release_6.wav"
+    ],
+    "space_press": [
+      "space_press.wav"
+    ],
+    "space_release": [
+      "space_release.wav"
+    ],
+    "enter_press": [
+      "enter_press.wav"
+    ],
+    "enter_release": [
+      "enter_release.wav"
+    ],
+    "backspace_press": [
+      "backspace_press.wav"
+    ],
+    "backspace_release": [
+      "backspace_release.wav"
+    ],
+    "modifier_press": [
+      "modifier_press.wav"
+    ],
+    "modifier_release": [
+      "modifier_release.wav"
+    ],
+    "punct_press": [
+      "punct_press.wav"
+    ],
+    "punct_release": [
+      "punct_release.wav"
+    ]
+  },
+  "silent_cream": {
+    "letter_press": [
+      "letter_press_1.wav",
+      "letter_press_2.wav",
+      "letter_press_3.wav",
+      "letter_press_4.wav",
+      "letter_press_5.wav",
+      "letter_press_6.wav"
+    ],
+    "letter_release": [
+      "letter_release_1.wav",
+      "letter_release_2.wav",
+      "letter_release_3.wav",
+      "letter_release_4.wav",
+      "letter_release_5.wav",
+      "letter_release_6.wav"
+    ],
+    "space_press": [
+      "space_press.wav"
+    ],
+    "space_release": [
+      "space_release.wav"
+    ],
+    "enter_press": [
+      "enter_press.wav"
+    ],
+    "enter_release": [
+      "enter_release.wav"
+    ],
+    "backspace_press": [
+      "backspace_press.wav"
+    ],
+    "backspace_release": [
+      "backspace_release.wav"
+    ],
+    "modifier_press": [
+      "modifier_press.wav"
+    ],
+    "modifier_release": [
+      "modifier_release.wav"
+    ],
+    "punct_press": [
+      "punct_press.wav"
+    ],
+    "punct_release": [
+      "punct_release.wav"
+    ]
+  }
+}
