@@ -80,7 +80,7 @@
     .hero-meta svg{flex:0 0 auto;color:#c4b5fd}
     /* product stage */
     .stage{margin-top:42px;width:min(1120px, 100%);position:relative;}
-    .stage-glow{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(980px,120%);height:78%;background:
+    .stage-glow{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(980px,calc(100% + 40px));max-width:calc(100vw - 32px);height:78%;background:
       radial-gradient(ellipse 55% 55% at 50% 55%, rgba(124,92,252,.42), transparent 70%),
       radial-gradient(ellipse 35% 40% at 30% 60%, rgba(56,189,248,.20), transparent 70%),
       radial-gradient(ellipse 28% 35% at 72% 65%, rgba(249,115,22,.18), transparent 72%);
@@ -93,13 +93,13 @@
     .device-screen{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0f1024;position:relative;}
     .device-screen img{width:100%;height:auto;display:block;}
     .reflection{margin:0 5%;height:70px;border-radius:0 0 24px 24px;background:linear-gradient(180deg, rgba(165,145,255,.18), rgba(165,145,255,0));filter:blur(2px);transform:scaleY(-1) translateY(-8px);opacity:.22;mask-image:linear-gradient(180deg, rgba(0,0,0,.6), transparent);-webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.6), transparent);pointer-events:none;}
-    .float-chip{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(20,18,42,.62);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:0 18px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.18);color:#f1f2f8;font-size:14px;font-weight:600;white-space:nowrap;}
+    .float-chip{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(20,18,42,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:0 18px 40px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.2);color:#f1f2f8;font-size:14px;font-weight:600;white-space:nowrap;}
     .float-chip .chip-icon{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#8b6cff,#56b8f5);color:white;flex:0 0 auto}
-    .chip-a{left:-2%;top:18%}
-    .chip-b{right:-1%;top:34%}
-    .chip-c{left:6%;bottom:12%}
-    @media (max-width:1100px){.chip-a{left:0}.chip-b{right:0}.chip-c{left:2%}}
-    @media (max-width:900px){.float-chip{display:none}}
+    .chip-a{left:0;top:2%}
+    .chip-b{right:0;top:10%}
+    .chip-c{right:2%;bottom:14%}
+    @media (max-width:1180px){.chip-a{left:0;top:0}.chip-b{right:0;top:8%}.chip-c{right:0;bottom:16%}}
+    @media (max-width:980px){.float-chip{display:none}}
 
     /* section base */
     section{padding:96px 0;position:relative}
@@ -197,6 +197,17 @@
     .reveal{opacity:1;transform:none}
     .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
     .js .reveal.visible{opacity:1;transform:translateY(0)}
+    /* hero: visible on first paint/load (no scroll, no reduced-motion dependency) */
+    @keyframes heroRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    .js .hero .reveal{opacity:0;transform:translateY(28px);transition:none;animation:heroRise .85s cubic-bezier(.22,1,.36,1) forwards}
+    .js .hero .eyebrow.reveal{animation-delay:.02s}
+    .js .hero .wordmark.reveal{animation-delay:.10s}
+    .js .hero h1.reveal{animation-delay:.18s}
+    .js .hero .hero-lead.reveal{animation-delay:.28s}
+    .js .hero .hero-actions.reveal{animation-delay:.36s}
+    .js .hero .hero-meta.reveal{animation-delay:.44s}
+    .js .hero .stage.reveal{animation-delay:.18s;animation-duration:.95s;transform:translateY(36px)}
+    .js .hero .reveal.visible{transition:none}
     /* responsive */
     @media (max-width:1180px){
       .packs{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -213,9 +224,11 @@
     @media (max-width:720px){
       .wrap{width:min(var(--max), calc(100% - 32px))}
       .nav-links .hide-m{display:none}
+      .nav-links{gap:10px;flex-wrap:nowrap}
+      .nav .btn{width:auto;max-width:100%}
       .packs{grid-template-columns:repeat(2,minmax(0,1fr))}
       .hero-actions{flex-direction:column;align-items:stretch}
-      .btn{width:100%}
+      .hero-actions .btn{width:100%}
       .icon-card{flex-direction:column;align-items:flex-start}
       .foot{flex-direction:column}
       .hero-lead{font-size:17px}
@@ -628,8 +641,12 @@
       document.documentElement.classList.add('js');
       var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // scroll reveal
       var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      // Hero reveals must be visible on load (no scroll dependency).
+      items.forEach(function (el) {
+        if (el.closest('.hero')) el.classList.add('visible');
+      });
+
       if (!reduce && 'IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
@@ -638,10 +655,18 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        }, { threshold: 0.01, rootMargin: '0px 0px -10% 0px' });
+
         items.forEach(function (el, i) {
+          if (el.classList.contains('visible')) return;
           el.style.transitionDelay = (Math.min(i % 6, 5) * 0.04) + 's';
           io.observe(el);
+          // If already in viewport on load, reveal immediately.
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > 0) {
+            el.classList.add('visible');
+            io.unobserve(el);
+          }
         });
       } else {
         items.forEach(function (el) { el.classList.add('visible'); });
