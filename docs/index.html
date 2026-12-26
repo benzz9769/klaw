@@ -24,151 +24,224 @@
     @font-face{font-family:'Anuphan';src:url('fonts/Anuphan-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap;}
     @font-face{font-family:'Anuphan';src:url('fonts/Anuphan-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap;}
     :root{
-      --bg:#0F0F23; --bg2:#1a1638; --ink:#F8FAFC; --muted:#B8C0D8; --muted2:#8E96B5;
-      --violet:#7C5CFC; --indigo:#5B6EF7; --cyan:#7DD3FC; --amber:#F97316; --amber2:#FDBA74;
-      --glass:rgba(255,255,255,0.06); --glass2:rgba(255,255,255,0.10); --stroke:rgba(255,255,255,0.12);
-      --stroke2:rgba(255,255,255,0.22); --radius:24px;
+      --bg:#05050c; --bg2:#0d0d1a; --ink:#f5f6fb; --muted:#b7bdd3; --muted2:#8a91aa;
+      --violet:#8b6cff; --indigo:#6d7cff; --cyan:#7dd3fc; --amber:#f97316; --amber2:#ffb46a;
+      --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
+      --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
+      --max:1180px; --radius:28px;
     }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:'Anuphan',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;}
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;overflow-x:hidden}
+    body{margin:0;font-family:'Anuphan',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+    img{max-width:100%;height:auto;display:block}
     a{color:var(--cyan);text-decoration:none}
     a:hover{text-decoration:underline}
-    img{max-width:100%;display:block}
-    .wrap{width:min(1120px, calc(100% - 48px));margin:0 auto;}
-    /* background aurora */
-    .aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;background:
-      radial-gradient(ellipse 900px 500px at 15% 10%, rgba(124,92,252,.35), transparent 60%),
-      radial-gradient(ellipse 700px 500px at 80% 20%, rgba(56,189,248,.22), transparent 60%),
-      radial-gradient(ellipse 600px 400px at 60% 80%, rgba(249,115,22,.14), transparent 60%),
-      linear-gradient(180deg, #0d0d20 0%, #171433 45%, #100f24 100%);}
-    .aurora::before,.aurora::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:float 18s ease-in-out infinite alternate;}
-    .aurora::before{width:520px;height:520px;left:-100px;top:120px;background:radial-gradient(circle,#8B6CFF,transparent 70%);}
-    .aurora::after{width:460px;height:460px;right:-60px;top:300px;background:radial-gradient(circle,#38BDF8,transparent 70%);animation-duration:22s;animation-delay:-5s;}
-    @keyframes float{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(40px,30px,0) scale(1.08)}}
-    .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+    button{font:inherit}
+    .wrap{width:min(var(--max), calc(100% - 48px));margin:0 auto;}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    /* ambient background */
+    .ambient{position:fixed;inset:0;z-index:-3;pointer-events:none;background:
+      radial-gradient(ellipse 900px 520px at 50% -5%, rgba(124,92,252,.28), transparent 62%),
+      radial-gradient(ellipse 700px 420px at 15% 20%, rgba(56,189,248,.12), transparent 60%),
+      radial-gradient(ellipse 700px 420px at 85% 25%, rgba(249,115,22,.10), transparent 60%),
+      linear-gradient(180deg,#05050c 0%,#0a0918 35%,#070711 100%);}
+    .ambient::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.028;mix-blend-mode:overlay;}
     /* nav */
-    .nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);background:rgba(15,15,35,.55);border-bottom:1px solid rgba(255,255,255,.06);}
-    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;min-height:68px;}
-    .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:20px;}
-    .brand img{width:36px;height:36px;border-radius:10px;}
-    .nav-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap;}
-    .nav-links a{color:var(--muted);font-size:15px;font-weight:500;}
-    .nav-links a:hover{color:var(--ink);text-decoration:none}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:14px;border:1px solid var(--stroke2);font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;text-decoration:none;white-space:nowrap;}
+    .nav{position:sticky;top:0;z-index:100;backdrop-filter:saturate(140%) blur(22px);-webkit-backdrop-filter:saturate(140%) blur(22px);background:rgba(5,5,12,.62);border-bottom:1px solid rgba(255,255,255,.06);}
+    .nav-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 0;}
+    .brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em;flex:0 0 auto;}
+    .brand img{width:34px;height:34px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+    .nav-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+    .nav-links a{color:#cfd4e6;font-size:14px;font-weight:500;text-decoration:none;transition:color .2s ease}
+    .nav-links a:hover{color:#fff}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;white-space:nowrap;min-width:0;}
     .btn:hover{transform:translateY(-2px);text-decoration:none}
-    .btn:focus-visible,.ghost-link:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
-    .btn-primary{background:linear-gradient(135deg, #F97316 0%, #FB923C 45%, #FDBA74 100%);color:#1a1208;border-color:rgba(255,200,120,.5);box-shadow:0 8px 28px rgba(249,115,22,.28), inset 0 1px 0 rgba(255,255,255,.45);}
-    .btn-primary:hover{box-shadow:0 12px 36px rgba(249,115,22,.36), inset 0 1px 0 rgba(255,255,255,.5);}
-    .btn-ghost{background:rgba(255,255,255,.06);color:var(--ink);backdrop-filter:blur(10px);}
-    .btn-ghost:hover{background:rgba(255,255,255,.1)}
-    .btn-sm{padding:10px 16px;font-size:14px;border-radius:12px;}
+    .btn:focus-visible,a:focus-visible{outline:2px solid #9fdcff;outline-offset:3px}
+    .btn-primary{background:linear-gradient(180deg,#ffb067 0%, #f97316 100%);color:#1a1008;box-shadow:0 10px 30px rgba(249,115,22,.28), inset 0 1px 0 rgba(255,255,255,.55);}
+    .btn-primary:hover{box-shadow:0 14px 38px rgba(249,115,22,.36), inset 0 1px 0 rgba(255,255,255,.6)}
+    .btn-secondary{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.14);backdrop-filter:blur(10px);}
+    .btn-secondary:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24)}
+    .btn-sm{padding:10px 18px;font-size:14px}
     /* hero */
-    .hero{padding:72px 0 40px;}
-    .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:end;}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(124,92,252,.16);border:1px solid rgba(124,92,252,.28);color:#D7CCFF;font-size:14px;font-weight:500;margin-bottom:20px;}
-    .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.12);}
-    h1{font-size:clamp(36px,5.2vw,62px);line-height:1.12;margin:0 0 20px;letter-spacing:-0.01em;}
-    h1 .grad{background:linear-gradient(135deg,#E9E2FF 0%, #A78BFA 35%, #7DD3FC 70%, #FDBA74 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
-    .lead{font-size:20px;color:var(--muted);max-width:620px;margin:0 0 28px;}
-    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:18px;}
-    .meta-line{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted2);font-size:14px;}
-    .meta-line span{display:inline-flex;align-items:center;gap:8px;}
-    .hero-visual{position:relative;}
-    .glass-frame{background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04));padding:10px;border-radius:28px;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 80px rgba(0,0,0,.35), 0 0 0 1px rgba(124,92,252,.12), inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(10px);}
-    .glass-frame img{border-radius:18px;width:100%;}
-    .float-badge{position:absolute;left:-18px;bottom:28px;background:rgba(25,22,55,.72);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);padding:14px 18px;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.28);display:flex;align-items:center;gap:12px;}
-    .float-badge .icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#7C5CFC,#38BDF8);display:flex;align-items:center;justify-content:center;}
-    .float-badge .t1{font-size:14px;font-weight:700;color:var(--ink);display:block;}
-    .float-badge .t2{font-size:12px;color:var(--muted);}
+    .hero{position:relative;padding:72px 0 28px;overflow:clip;}
+    .hero-inner{display:flex;flex-direction:column;align-items:center;text-align:center;}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#d9d0ff;font-size:14px;font-weight:500;backdrop-filter:blur(10px);margin-bottom:22px;}
+    .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 5px rgba(74,222,128,.12);flex:0 0 auto}
+    .wordmark{font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.02em;color:#f3f1ff;margin:0 0 10px;display:flex;align-items:center;gap:10px;}
+    .wordmark::before,.wordmark::after{content:"";height:1px;width:28px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.7));display:inline-block}
+    .wordmark::after{background:linear-gradient(90deg,rgba(125,211,252,.7),transparent)}
+    .hero h1{margin:0;max-width:980px;font-size:clamp(40px,6.2vw,84px);line-height:1.04;letter-spacing:-.035em;font-weight:700;text-wrap:balance;}
+    .hero h1 .line{display:block}
+    .hero h1 .grad{background:linear-gradient(135deg,#ffffff 0%, #d7cbff 28%, #9ec5ff 58%, #ffcc9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .hero-lead{margin:24px 0 0;max-width:760px;font-size:clamp(17px,2vw,22px);line-height:1.75;color:#c7cede;}
+    .hero-actions{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;}
+    .hero-meta{margin-top:20px;display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:center;color:#aeb6ce;font-size:14px;}
+    .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+    .hero-meta svg{flex:0 0 auto;color:#c4b5fd}
+    /* product stage */
+    .stage{margin-top:42px;width:min(1120px, 100%);position:relative;}
+    .stage-glow{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(980px,120%);height:78%;background:
+      radial-gradient(ellipse 55% 55% at 50% 55%, rgba(124,92,252,.42), transparent 70%),
+      radial-gradient(ellipse 35% 40% at 30% 60%, rgba(56,189,248,.20), transparent 70%),
+      radial-gradient(ellipse 28% 35% at 72% 65%, rgba(249,115,22,.18), transparent 72%);
+      filter:blur(18px);pointer-events:none;}
+    .stage-floor{position:absolute;left:8%;right:8%;bottom:2%;height:120px;background:radial-gradient(ellipse 50% 70% at 50% 50%, rgba(140,110,255,.35), rgba(140,110,255,0) 72%);filter:blur(18px);opacity:.9;pointer-events:none;}
+    .device-wrap{position:relative;perspective:1600px;transform-style:preserve-3d;padding:10px 10px 0;}
+    .device{position:relative;border-radius:26px;padding:10px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.20);box-shadow:0 40px 100px rgba(0,0,0,.55), 0 0 0 1px rgba(124,92,252,.12), inset 0 1px 0 rgba(255,255,255,.45);transform:rotateX(7deg) rotateY(-6deg) translateY(0);transform-origin:center bottom;transition:transform .5s ease, box-shadow .5s ease;backdrop-filter:blur(8px);}
+    .stage:hover .device{transform:rotateX(4deg) rotateY(-3deg) translateY(-6px);box-shadow:0 55px 120px rgba(0,0,0,.6), 0 0 0 1px rgba(124,92,252,.18), inset 0 1px 0 rgba(255,255,255,.5);}
+    .device::after{content:"";position:absolute;inset:0;border-radius:26px;background:linear-gradient(120deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, rgba(255,255,255,.06) 100%);pointer-events:none;}
+    .device-screen{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0f1024;position:relative;}
+    .device-screen img{width:100%;height:auto;display:block;}
+    .reflection{margin:0 5%;height:70px;border-radius:0 0 24px 24px;background:linear-gradient(180deg, rgba(165,145,255,.18), rgba(165,145,255,0));filter:blur(2px);transform:scaleY(-1) translateY(-8px);opacity:.22;mask-image:linear-gradient(180deg, rgba(0,0,0,.6), transparent);-webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.6), transparent);pointer-events:none;}
+    .float-chip{position:absolute;display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(20,18,42,.62);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:0 18px 40px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.18);color:#f1f2f8;font-size:14px;font-weight:600;white-space:nowrap;}
+    .float-chip .chip-icon{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#8b6cff,#56b8f5);color:white;flex:0 0 auto}
+    .chip-a{left:-2%;top:18%}
+    .chip-b{right:-1%;top:34%}
+    .chip-c{left:6%;bottom:12%}
+    @media (max-width:1100px){.chip-a{left:0}.chip-b{right:0}.chip-c{left:2%}}
+    @media (max-width:900px){.float-chip{display:none}}
 
-    /* sections */
-    section{padding:56px 0;}
-    .section-head{margin-bottom:28px;}
-    .section-head .kicker{color:#C4B5FD;font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px;}
-    .section-head .kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:linear-gradient(90deg,#A78BFA,#7DD3FC);}
-    h2{font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 12px;}
-    .section-head p{color:var(--muted);font-size:18px;max-width:700px;margin:0;}
-    .glass{background:var(--glass);border:1px solid var(--stroke);backdrop-filter:blur(16px) saturate(120%);-webkit-backdrop-filter:blur(16px) saturate(120%);border-radius:var(--radius);box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 20px 50px rgba(0,0,0,.18);}
-    /* packs */
-    .packs-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
-    .pack{padding:22px 18px;position:relative;overflow:hidden;transition:transform .2s ease, border-color .2s ease;}
-    .pack:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22);}
-    .pack .glow{position:absolute;top:-30px;right:-20px;width:120px;height:120px;border-radius:50%;filter:blur(28px);opacity:.55;pointer-events:none;}
-    .pack-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);}
-    .pack h3{font-size:18px;margin:0 0 6px;}
-    .pack p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;}
-    .tag{display:inline-flex;margin-top:12px;padding:5px 10px;border-radius:999px;font-size:12px;color:#DCE4F7;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);}
-    /* features */
-    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-    .feature{padding:26px;}
-    .feature .ficon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg, rgba(124,92,252,.35), rgba(56,189,248,.2));border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;margin-bottom:16px;color:#D8CCFF;}
-    .feature h3{margin:0 0 8px;font-size:20px;}
-    .feature p{margin:0;color:var(--muted);font-size:15px;}
+    /* section base */
+    section{padding:96px 0;position:relative}
+    .eyebrow-sm{display:inline-flex;align-items:center;gap:10px;color:#c4b5fd;font-size:14px;font-weight:600;letter-spacing:.02em;margin-bottom:14px;}
+    .eyebrow-sm::before{content:"";width:18px;height:1px;background:linear-gradient(90deg,#a78bfa,#7dd3fc)}
+    .section-title{margin:0;font-size:clamp(34px,5vw,62px);line-height:1.08;letter-spacing:-.03em;font-weight:700;max-width:860px;text-wrap:balance;}
+    .section-title.center{margin-left:auto;margin-right:auto;text-align:center}
+    .section-lead{margin:20px 0 0;max-width:720px;font-size:19px;line-height:1.8;color:#bfc6da;}
+    .section-lead.center{margin-left:auto;margin-right:auto;text-align:center}
+    .section-head{margin-bottom:44px}
+    .section-head.center{text-align:center}
+    .section-head.center .eyebrow-sm{justify-content:center}
+    .section-head.center .eyebrow-sm::after{content:"";width:18px;height:1px;background:linear-gradient(90deg,#7dd3fc,#a78bfa)}
+    /* feature bento */
+    .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;}
+    .card{min-width:0;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.10);border-radius:30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 24px 60px rgba(0,0,0,.22);backdrop-filter:blur(10px);overflow:hidden;position:relative;}
+    .card-pad{padding:30px}
+    .bento .span-7{grid-column:span 7}
+    .bento .span-5{grid-column:span 5}
+    .bento .span-4{grid-column:span 4}
+    .bento .span-6{grid-column:span 6}
+    .feature-card{min-height:100%;display:flex;flex-direction:column;justify-content:space-between}
+    .feature-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;background:linear-gradient(135deg,rgba(139,108,255,.35),rgba(86,184,245,.18));border:1px solid rgba(255,255,255,.12);color:#ddd6ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+    .feature-card h3{margin:0 0 10px;font-size:28px;line-height:1.2;letter-spacing:-.02em}
+    .feature-card p{margin:0;color:#bcc4d8;font-size:17px;line-height:1.75}
+    .visual-panel{margin-top:24px;border-radius:20px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);padding:18px;min-height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .visual-panel::before{content:"";position:absolute;inset:auto -10% -30% -10%;height:70%;background:radial-gradient(ellipse 50% 60% at 50% 50%, rgba(124,92,252,.25), transparent 70%);pointer-events:none}
+    /* waveform */
+    .wave{display:flex;align-items:flex-end;gap:7px;height:96px}
+    .wave span{width:10px;border-radius:999px;background:linear-gradient(180deg,#d8d0ff,#8b6cff 55%,#5bbdf5);box-shadow:0 0 18px rgba(139,108,255,.35);height:20px;transform-origin:bottom;animation:wave 1.8s ease-in-out infinite}
+    .wave span:nth-child(2){animation-delay:.1s}.wave span:nth-child(3){animation-delay:.2s}.wave span:nth-child(4){animation-delay:.3s}.wave span:nth-child(5){animation-delay:.4s}.wave span:nth-child(6){animation-delay:.5s}.wave span:nth-child(7){animation-delay:.6s}.wave span:nth-child(8){animation-delay:.7s}.wave span:nth-child(9){animation-delay:.8s}
+    @keyframes wave{0%,100%{height:18px;opacity:.55}50%{height:92px;opacity:1}}
+    .mini-ui{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .mini-pill{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#eef1f8;font-size:13px;font-weight:500}
+    .mini-pill.active{background:rgba(139,108,255,.2);border-color:rgba(167,139,250,.35);color:#e9e2ff}
+    /* sound packs */
+    .packs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;}
+    .pack{min-width:0;padding:24px 20px;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);position:relative;overflow:hidden;transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
+    .pack:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 24px 50px rgba(0,0,0,.24)}
+    .pack-glow{position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;filter:blur(30px);opacity:.6;pointer-events:none}
+    .pack-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+    .pack-icon{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:white;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+    .keycap{width:44px;height:38px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 0 rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.25);position:relative;flex:0 0 auto}
+    .keycap::after{content:"";position:absolute;left:7px;right:7px;top:6px;bottom:10px;border-radius:6px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+    .pack h3{margin:0 0 6px;font-size:22px;line-height:1.2;letter-spacing:-.02em}
+    .pack p{margin:0;color:#bfc7da;font-size:15px;line-height:1.7;min-height:48px}
+    .pack .tag{display:inline-flex;margin-top:16px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#dce3f5;font-size:12px;font-weight:500}
     /* showcase */
-    .showcase-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;}
-    .shot{padding:10px;}
-    .shot img{border-radius:16px;width:100%;border:1px solid rgba(255,255,255,.06);}
-    .shot figcaption{padding:12px 6px 4px;color:var(--muted);font-size:14px;}
-    .shot-stack{display:flex;flex-direction:column;gap:18px;}
+    .showcase{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;align-items:stretch}
+    .shot-card{padding:12px}
+    .shot-frame{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0f1024}
+    .shot-frame img{width:100%;height:auto;display:block}
+    .shot-meta{padding:16px 8px 6px}
+    .shot-meta h3{margin:0 0 4px;font-size:20px;letter-spacing:-.01em}
+    .shot-meta p{margin:0;color:#b9c2d7;font-size:15px}
+    .stack{display:grid;gap:20px;min-width:0}
+    .icon-card{display:flex;align-items:center;gap:22px;padding:28px}
+    .icon-card img{width:104px;height:104px;border-radius:26px;flex:0 0 auto;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+    .icon-card h3{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
+    .icon-card p{margin:0;color:#bcc4d8;font-size:16px;line-height:1.75}
     /* install */
-    .install-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-    .steps{padding:28px;}
-    .step{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07);}
-    .step:last-child{border-bottom:none;padding-bottom:0}
+    .install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+    .steps{padding:32px}
+    .step{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08);min-width:0}
+    .step:last-of-type{border-bottom:none;padding-bottom:0}
     .step:first-of-type{padding-top:0}
-    .step-num{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:linear-gradient(135deg,rgba(124,92,252,.5),rgba(56,189,248,.25));border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#F3EEFF;}
-    .step h3{margin:0 0 4px;font-size:17px;}
-    .step p{margin:0;color:var(--muted);font-size:15px;}
-    .note{margin-top:18px;padding:16px 18px;border-radius:16px;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.22);color:#FBD7B8;font-size:14px;}
-    .note strong{color:#FFD7A8;}
-    .req-card{padding:28px;}
-    .req-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;}
-    .req-list li{display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:15px;}
-    .req-list .ok{color:#86EFAC;flex:0 0 20px;margin-top:2px;}
-    .req-list .no{color:#FCA5A5;flex:0 0 20px;margin-top:2px;}
-    .req-list strong{color:var(--ink);}
+    .num{width:36px;height:36px;border-radius:12px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#f2eeff;background:linear-gradient(135deg,rgba(139,108,255,.55),rgba(86,184,245,.25));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+    .step h3{margin:0 0 5px;font-size:19px;letter-spacing:-.01em}
+    .step p{margin:0;color:#bcc4d8;font-size:16px;line-height:1.75}
+    .step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px}
+    .note{margin-top:22px;padding:16px 18px;border-radius:18px;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.22);color:#f7d7ba;font-size:15px;line-height:1.75}
+    .note strong{color:#ffd8a8}
+    .req{padding:32px}
+    .req h3{margin:0 0 20px;font-size:28px;letter-spacing:-.02em}
+    .req-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+    .req-list li{display:flex;gap:12px;align-items:flex-start;color:#c2cada;font-size:16px;line-height:1.7}
+    .req-list .ic{flex:0 0 20px;margin-top:2px}
+    .req-list .ok{color:#86efac}.req-list .no{color:#fca5a5}
+    .req-list strong{color:#f4f6fb}
+    .divider{height:1px;background:rgba(255,255,255,.08);margin:24px 0}
     /* faq */
-    .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
-    .faq{padding:24px;}
-    .faq h3{margin:0 0 8px;font-size:18px;}
-    .faq p{margin:0;color:var(--muted);font-size:15px;}
+    .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .faq-item{padding:28px}
+    .faq-item h3{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}
+    .faq-item p{margin:0;color:#bcc4d8;font-size:16px;line-height:1.8}
     /* footer */
-    footer{padding:40px 0 56px;color:var(--muted2);font-size:14px;}
-    .footer-inner{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;border-top:1px solid rgba(255,255,255,.08);padding-top:28px;flex-wrap:wrap;}
-    .footer-links{display:flex;gap:18px;flex-wrap:wrap;}
-    .footer-links a{color:var(--muted);}
-    .footer-links a:hover{color:var(--ink);}
+    footer{padding:44px 0 64px;color:#9aa3b9;font-size:14px}
+    .foot{display:flex;justify-content:space-between;gap:28px;align-items:flex-start;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:28px}
+    .foot-brand{display:flex;align-items:center;gap:10px;color:#f3f4f8;font-weight:700;font-size:18px;margin-bottom:10px}
+    .foot-brand img{width:30px;height:30px;border-radius:8px}
+    .foot-links{display:flex;gap:10px 20px;flex-wrap:wrap}
+    .foot-links a{color:#b7bfd3}
+    .foot-links a:hover{color:#fff}
+    /* reveal */
+    .reveal{opacity:1;transform:none}
+    .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
+    .js .reveal.visible{opacity:1;transform:translateY(0)}
     /* responsive */
-    @media (max-width: 1000px){
-      .hero-grid,.showcase-grid,.install-grid,.faq-grid{grid-template-columns:1fr;}
-      .packs-grid{grid-template-columns:repeat(3,1fr);}
-      .features-grid{grid-template-columns:1fr;}
-      .float-badge{position:relative;left:auto;bottom:auto;margin-top:14px;width:fit-content;}
+    @media (max-width:1180px){
+      .packs{grid-template-columns:repeat(3,minmax(0,1fr))}
     }
-    @media (max-width: 700px){
-      .wrap{width:min(1120px, calc(100% - 32px));}
-      .hero{padding:44px 0 24px;}
-      .nav-links .hide-m{display:none;}
-      .packs-grid{grid-template-columns:1fr 1fr;}
-      .lead{font-size:17px;}
-      .btn{width:100%;justify-content:center;}
-      .hero-actions{flex-direction:column;align-items:stretch;}
+    @media (max-width:980px){
+      section{padding:72px 0}
+      .bento .span-7,.bento .span-5,.bento .span-4,.bento .span-6{grid-column:span 12}
+      .showcase{grid-template-columns:minmax(0,1fr)}
+      .install{grid-template-columns:minmax(0,1fr)}
+      .faq{grid-template-columns:minmax(0,1fr)}
+      .hero{padding-top:52px}
+      .device{transform:rotateX(4deg) rotateY(-3deg)}
     }
-    @media (max-width: 460px){ .packs-grid{grid-template-columns:1fr;} }
+    @media (max-width:720px){
+      .wrap{width:min(var(--max), calc(100% - 32px))}
+      .nav-links .hide-m{display:none}
+      .packs{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .hero-actions{flex-direction:column;align-items:stretch}
+      .btn{width:100%}
+      .icon-card{flex-direction:column;align-items:flex-start}
+      .foot{flex-direction:column}
+      .hero-lead{font-size:17px}
+      .section-lead{font-size:17px}
+    }
+    @media (max-width:480px){
+      .packs{grid-template-columns:1fr}
+      .hero h1{font-size:42px}
+      .nav-inner{min-height:62px}
+    }
     @media (prefers-reduced-motion: reduce){
-      *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation:none !important;transition:none !important}
+      .js .reveal{opacity:1 !important;transform:none !important}
+      .stage:hover .device{transform:rotateX(7deg) rotateY(-6deg)}
     }
   </style>
 </head>
 <body>
-  <div class="aurora" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true"></div>
+  <a class="sr-only" href="#main">ข้ามไปเนื้อหา</a>
 
   <nav class="nav" aria-label="เมนูหลัก">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top">
-        <img src="images/icon-256.png" alt="" width="36" height="36">
+      <a class="brand" href="#top" aria-label="Klaw หน้าแรก">
+        <img src="images/icon-256.png" alt="" width="34" height="34" decoding="async">
         <span>Klaw</span>
       </a>
       <div class="nav-links">
@@ -183,98 +256,202 @@
     </div>
   </nav>
 
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>เวอร์ชัน 2.0.0 · ฟรีสำหรับ macOS</div>
-          <h1><span class="grad">Klaw</span><br>เสียงสวิตช์คีย์บอร์ดเชิงกล<br>ASMR สำหรับคนทำงานบน Mac</h1>
-          <p class="lead">ให้ทุกจังหวะการพิมพ์มีเสียงที่น่าพอใจ เลือกได้ 5 ชุดสวิตช์เชิงกลจริงแบบ ASMR ทำงานเงียบ ๆ เบื้องหลัง และออฟไลน์ 100%</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
-              ดาวน์โหลดฟรีสำหรับ macOS
-            </a>
-            <a class="btn btn-ghost" href="https://github.com/benzz9769/klaw">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.54.12-3.21 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.67.25 2.9.12 3.21.77.84 1.23 1.92 1.23 3.23 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5Z"/></svg>
-              ดูซอร์สโค้ดบน GitHub
-            </a>
-          </div>
-          <div class="meta-line" aria-label="ข้อมูลสั้น">
-            <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              100% ออฟไลน์ · ไม่เก็บข้อมูลผู้ใช้
-            </span>
-            <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v6c0 5 3.5 7.5 9 9 5.5-1.5 9-4 9-9V7l-9-5Z"/><path d="m9 12 2 2 4-5"/></svg>
-              macOS 14+ · Apple silicon
-            </span>
-          </div>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div class="eyebrow reveal">
+          <span class="dot" aria-hidden="true"></span>
+          <span>เวอร์ชัน 2.0.0 · ฟรีสำหรับ macOS</span>
         </div>
-        <div class="hero-visual">
-          <div class="glass-frame">
-            <img src="images/01-play.jpg" alt="หน้าจอ Klaw แท็บเล่นเสียง แสดงช่องทดสอบพิมพ์ คลื่นเสียง และสถิติการกดปุ่ม" width="1400" height="1050" fetchpriority="high" decoding="async">
+        <p class="wordmark reveal">Klaw</p>
+        <h1 class="reveal">
+          <span class="line">ทุกการพิมพ์</span>
+          <span class="line grad">ควรรู้สึกดีแค่นี้</span>
+        </h1>
+        <p class="hero-lead reveal">เสียงสวิตช์คีย์บอร์ดเชิงกลแบบ ASMR สำหรับคนทำงานบน Mac เลือกได้ 5 ชุดเสียง CC0 ทำงานเบื้องหลังได้ และออฟไลน์ 100%</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
+            ดาวน์โหลดฟรีสำหรับ macOS
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/benzz9769/klaw">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.54.12-3.21 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.67.25 2.9.12 3.21.77.84 1.23 1.92 1.23 3.23 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5Z"/></svg>
+            ดูซอร์สโค้ดบน GitHub
+          </a>
+        </div>
+        <div class="hero-meta reveal" aria-label="ข้อมูลสำคัญ">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>100% ออฟไลน์ · ไม่เก็บข้อมูลผู้ใช้</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v6c0 5 3.5 7.5 9 9 5.5-1.5 9-4 9-9V7l-9-5Z"/><path d="m9 12 2 2 4-5"/></svg>macOS 14+ · Apple silicon</span>
+        </div>
+
+        <div class="stage reveal" aria-label="ภาพตัวอย่างแอป Klaw">
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="float-chip chip-a" aria-hidden="true">
+            <span class="chip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h4l3 8 4-16 3 8h4"/></svg></span>
+            <span>Press + Release</span>
           </div>
-          <div class="float-badge" aria-hidden="true">
-            <div class="icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h4l3 8 4-16 3 8h4"/></svg>
-            </div>
-            <div>
-              <span class="t1">Press + Release</span>
-              <span class="t2">เสียงกดลงและปล่อยแยกกัน</span>
-            </div>
+          <div class="float-chip chip-b" aria-hidden="true">
+            <span class="chip-icon" style="background:linear-gradient(135deg,#f97316,#ffb067)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+            <span>5 ชุดเสียง</span>
           </div>
+          <div class="float-chip chip-c" aria-hidden="true">
+            <span class="chip-icon" style="background:linear-gradient(135deg,#34d399,#38bdf8)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/></svg></span>
+            <span>100% ออฟไลน์</span>
+          </div>
+          <div class="device-wrap">
+            <div class="device" id="device">
+              <div class="device-screen">
+                <img src="images/01-play.jpg" alt="หน้าจอแอป Klaw แสดงช่องทดสอบพิมพ์ คลื่นเสียงตอบสนอง และสถิติการกดแป้นพิมพ์" width="1400" height="1053" fetchpriority="high" decoding="async">
+              </div>
+            </div>
+            <div class="reflection" aria-hidden="true"></div>
+          </div>
+          <div class="stage-floor" aria-hidden="true"></div>
         </div>
       </div>
     </section>
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow-sm">ออกแบบมาให้รู้สึกดี</div>
+          <h2 class="section-title">เล็ก เบา<br>แต่มีมิติลึกกว่าที่คิด</h2>
+          <p class="section-lead">Klaw ไม่ใช่แค่เสียงคลิก แต่มันคือบรรยากาศการพิมพ์ที่ตั้งใจออกแบบให้ลื่น มือ และไม่รบกวนสมาธิ</p>
+        </div>
+
+        <div class="bento">
+          <article class="card card-pad span-7 feature-card reveal">
+            <div>
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h4l3 8 4-16 3 8h4"/></svg>
+              </div>
+              <h3>เสียงกดลงและปล่อยจริง</h3>
+              <p>ทุกชุดเสียงมีทั้งจังหวะ <strong>press</strong> และ <strong>release</strong> แยกกัน พร้อมความต่างของปุ่ม Space, Enter, Backspace และปุ่มพิเศษ ให้จังหวะการพิมพ์ฟังเป็นธรรมชาติ</p>
+            </div>
+            <div class="visual-panel" aria-hidden="true">
+              <div class="wave">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card-pad span-5 feature-card reveal">
+            <div>
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 20h8"/></svg>
+              </div>
+              <h3>อยู่เบื้องหลังได้เงียบ ๆ</h3>
+              <p>ปิดหน้าต่างได้ แต่ Klaw ยังทำงานต่อ มีไอคอน keycap ที่เมนูบาร์ให้เปิด/ปิดเสียง เลือกแพ็ก หรือออกจากแอปได้ทันที</p>
+            </div>
+            <div class="visual-panel" aria-hidden="true">
+              <div class="mini-ui">
+                <span class="mini-pill active">เปิดเสียง</span>
+                <span class="mini-pill">Creamy Thock</span>
+                <span class="mini-pill">ออกจาก Klaw</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card-pad span-4 feature-card reveal">
+            <div>
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.5 7.5 9 9 5.5-1.5 9-4 9-9V7l-9-5Z"/><path d="m9 12 2 2 4-5"/></svg>
+              </div>
+              <h3>ออฟไลน์ 100%</h3>
+              <p>ทำงานในเครื่องทั้งหมด ไม่ส่งข้อมูลออกเน็ต ไม่เก็บประวัติการพิมพ์ เก็บแค่ค่าตั้งค่าที่คุณเลือก</p>
+            </div>
+          </article>
+
+          <article class="card card-pad span-4 feature-card reveal">
+            <div>
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              </div>
+              <h3>ปรับได้ตามใจ</h3>
+              <p>เปิด/ปิดการฟังทั่วเครื่อง เสียงปล่อยปุ่ม และความดังได้จากหน้าตั้งค่าที่เรียบง่าย</p>
+            </div>
+          </article>
+
+          <article class="card card-pad span-4 feature-card reveal">
+            <div>
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+              </div>
+              <h3>ฟรี และโปร่งใส</h3>
+              <p>ซอร์สโค้ดเปิดบน GitHub ใช้เสียง CC0 และฟอนต์ Anuphan (OFL) ดาวน์โหลดได้ทันที</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="sounds">
       <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">5 ชุดเสียง</div>
-          <h2>เลือกสวิตช์ที่ใช่กับมือคุณ</h2>
-          <p>เสียงจากแหล่ง open-source (CC0) ครบทั้งจังหวะกดลงและปล่อย ให้ความรู้สึกเหมือนคีย์บอร์ดเชิงกลจริง</p>
+        <div class="section-head center reveal">
+          <div class="eyebrow-sm">5 ชุดเสียง</div>
+          <h2 class="section-title center">เลือกสวิตช์ที่ใช่<br>กับมือคุณ</h2>
+          <p class="section-lead center">เสียงจากแหล่ง open-source (CC0) ครบทั้งจังหวะกดลงและปล่อย ให้ความรู้สึกเหมือนคีย์บอร์ดเชิงกลจริง</p>
         </div>
-        <div class="packs-grid">
-          <article class="pack glass">
-            <div class="glow" style="background:#8B6CFF" aria-hidden="true"></div>
-            <div class="pack-icon" style="background:linear-gradient(135deg,#8B6CFF,#5B4BC4);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9" rx="6.5" ry="4"/><path d="M5.5 9v3c0 2.2 2.9 4 6.5 4s6.5-1.8 6.5-4V9"/></svg>
+
+        <div class="packs">
+          <article class="pack reveal">
+            <div class="pack-glow" style="background:#8B6CFF" aria-hidden="true"></div>
+            <div class="pack-top">
+              <div class="pack-icon" style="background:linear-gradient(135deg,#8B6CFF,#5B4BC4);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9" rx="6.5" ry="4"/><path d="M5.5 9v3c0 2.2 2.9 4 6.5 4s6.5-1.8 6.5-4V9"/></svg>
+              </div>
+              <div class="keycap" aria-hidden="true"></div>
             </div>
             <h3>Creamy Thock</h3>
             <p>ทุ้มนุ่ม ลื่น ๆ แบบ ASMR</p>
             <span class="tag">Linear / Thock</span>
           </article>
-          <article class="pack glass">
-            <div class="glow" style="background:#4FC3F7" aria-hidden="true"></div>
-            <div class="pack-icon" style="background:linear-gradient(135deg,#4FC3F7,#2A8FC0);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
+
+          <article class="pack reveal">
+            <div class="pack-glow" style="background:#4FC3F7" aria-hidden="true"></div>
+            <div class="pack-top">
+              <div class="pack-icon" style="background:linear-gradient(135deg,#4FC3F7,#2A8FC0);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
+              </div>
+              <div class="keycap" aria-hidden="true"></div>
             </div>
             <h3>Cherry MX Blue</h3>
             <p>คลิกชัด คม สดใส</p>
             <span class="tag">Clicky</span>
           </article>
-          <article class="pack glass">
-            <div class="glow" style="background:#C08457" aria-hidden="true"></div>
-            <div class="pack-icon" style="background:linear-gradient(135deg,#C08457,#8B5A3C);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h3l2-5 6 10 2-5h3"/><circle cx="12" cy="12" r="8"/></svg>
+
+          <article class="pack reveal">
+            <div class="pack-glow" style="background:#C08457" aria-hidden="true"></div>
+            <div class="pack-top">
+              <div class="pack-icon" style="background:linear-gradient(135deg,#C08457,#8B5A3C);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h3l2-5 6 10 2-5h3"/><circle cx="12" cy="12" r="8"/></svg>
+              </div>
+              <div class="keycap" aria-hidden="true"></div>
             </div>
             <h3>MX Brown Tactile</h3>
             <p>Tactile กำลังดี นุ่มมือ</p>
             <span class="tag">Tactile</span>
           </article>
-          <article class="pack glass">
-            <div class="glow" style="background:#7C6AE6" aria-hidden="true"></div>
-            <div class="pack-icon" style="background:linear-gradient(135deg,#7C6AE6,#5547B8);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg>
+
+          <article class="pack reveal">
+            <div class="pack-glow" style="background:#7C6AE6" aria-hidden="true"></div>
+            <div class="pack-top">
+              <div class="pack-icon" style="background:linear-gradient(135deg,#7C6AE6,#5547B8);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg>
+              </div>
+              <div class="keycap" aria-hidden="true"></div>
             </div>
             <h3>Topre Deep</h3>
             <p>ทุ้มลึก แน่น เงียบหรู</p>
             <span class="tag">Thock / Deep</span>
           </article>
-          <article class="pack glass">
-            <div class="glow" style="background:#94A3B8" aria-hidden="true"></div>
-            <div class="pack-icon" style="background:linear-gradient(135deg,#94A3B8,#64748B);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-6-10-6-10Z"/><path d="M9 14c1.5 1 4.5 1 6 0"/></svg>
+
+          <article class="pack reveal">
+            <div class="pack-glow" style="background:#94A3B8" aria-hidden="true"></div>
+            <div class="pack-top">
+              <div class="pack-icon" style="background:linear-gradient(135deg,#94A3B8,#64748B);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-6-10-6-10Z"/><path d="M9 14c1.5 1 4.5 1 6 0"/></svg>
+              </div>
+              <div class="keycap" aria-hidden="true"></div>
             </div>
             <h3>Silent ASMR</h3>
             <p>เบา นุ่ม เงียบละมุน</p>
@@ -283,57 +460,43 @@
         </div>
       </div>
     </section>
-
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">ฟีเจอร์</div>
-          <h2>เล็ก เบา แต่ใส่ใจรายละเอียด</h2>
-          <p>ออกแบบมาให้ใช้ง่าย เปิดแล้วได้ยินทันที ไม่รก และไม่แตะข้อมูลของคุณ</p>
-        </div>
-        <div class="features-grid">
-          <article class="feature glass">
-            <div class="ficon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h4l3 8 4-16 3 8h4"/></svg></div>
-            <h3>เสียงกดลง + ปล่อยจริง</h3>
-            <p>ทุกแพ็กมีเสียง press และ release แยกกัน พร้อมความต่างของปุ่ม Space, Enter, Backspace และปุ่มพิเศษ</p>
-          </article>
-          <article class="feature glass">
-            <div class="ficon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 20h8"/></svg></div>
-            <h3>อยู่เบื้องหลังได้</h3>
-            <p>ปิดหน้าต่างแอปได้ Klaw ยังทำงานต่อ มีไอคอน keycap ที่เมนูบาร์ให้เปิด/ปิดเสียง เลือกแพ็ก หรือออกจากแอป</p>
-          </article>
-          <article class="feature glass">
-            <div class="ficon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7v5c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4Z"/></svg></div>
-            <h3>ออฟไลน์ 100%</h3>
-            <p>ทำงานในเครื่องทั้งหมด ไม่ส่งข้อมูลออกเน็ต ไม่เก็บประวัติการพิมพ์ เก็บแค่ค่าตั้งค่าที่คุณเลือกไว้</p>
-          </article>
-        </div>
-      </div>
-    </section>
     <section id="showcase">
       <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">หน้าตาแอป</div>
-          <h2>กระจกใส ออโรรา และคีย์แคป</h2>
-          <p>หน้าจอจริงจาก Klaw v2.0.0 บน macOS</p>
+        <div class="section-head reveal">
+          <div class="eyebrow-sm">หน้าตาแอป</div>
+          <h2 class="section-title">กระจกใส ออโรรา<br>และคีย์แคป</h2>
+          <p class="section-lead">ภาพหน้าจอจริงจาก Klaw v2.0.0 บน macOS</p>
         </div>
-        <div class="showcase-grid">
-          <figure class="shot glass">
-            <img src="images/02-packs.jpg" alt="หน้าจอเลือกชุดเสียงสวิตช์ 5 ชุด พร้อมการ์ด Creamy Thock, Cherry MX Blue, MX Brown Tactile, Topre Deep และ Silent ASMR" loading="lazy" decoding="async" width="1400" height="1050">
-            <figcaption>เลือกชุดเสียงสวิตช์ 5 แบบ กดลองฟังแล้วใช้ได้ทันที</figcaption>
-          </figure>
-          <div class="shot-stack">
-            <figure class="shot glass">
-              <img src="images/03-settings.jpg" alt="หน้าจอตั้งค่า Klaw แสดงสวิตช์เปิดฟังทั่วเครื่อง เสียงปล่อยปุ่ม และแถบปรับความดัง" loading="lazy" decoding="async" width="1400" height="1050">
-              <figcaption>ตั้งค่าชัดเจน ปรับได้ตามใจ</figcaption>
-            </figure>
-            <figure class="shot glass" style="padding:22px;display:flex;gap:18px;align-items:center;">
-              <img src="images/icon-256.png" alt="ไอคอน Klaw รูปคีย์แคปตัว K" width="96" height="96" style="width:96px;height:96px;border-radius:22px;flex:0 0 auto;">
-              <div>
-                <h3 style="margin:0 0 6px;font-size:20px;">ไอคอน keycap ใหม่</h3>
-                <p style="margin:0;color:var(--muted);font-size:15px;">ออกแบบเป็นปุ่มคีย์แคป 3D พร้อมตัว K และคลื่นเสียง ให้เข้ากับตัวแอปและเมนูบาร์</p>
+
+        <div class="showcase">
+          <article class="card shot-card reveal">
+            <div class="shot-frame">
+              <img src="images/02-packs.jpg" alt="หน้าจอเลือกชุดเสียงสวิตช์ 5 ชุด ในแอป Klaw" loading="lazy" decoding="async" width="1400" height="1053">
+            </div>
+            <div class="shot-meta">
+              <h3>เลือกเสียงที่ใช่ในคลิกเดียว</h3>
+              <p>การ์ดชุดเสียงชัดเจน สลับได้ทันที พร้อมลองฟังก่อนเลือก</p>
+            </div>
+          </article>
+
+          <div class="stack">
+            <article class="card shot-card reveal">
+              <div class="shot-frame">
+                <img src="images/03-settings.jpg" alt="หน้าจอตั้งค่า Klaw สำหรับเปิดการฟังทั่วเครื่อง เสียงปล่อยปุ่ม และความดัง" loading="lazy" decoding="async" width="1400" height="1053">
               </div>
-            </figure>
+              <div class="shot-meta">
+                <h3>ตั้งค่าง่าย ไม่รก</h3>
+                <p>ทุกอย่างอยู่ในที่เดียว ปรับแล้วเห็นผลทันที</p>
+              </div>
+            </article>
+
+            <article class="card icon-card reveal">
+              <img src="images/icon-512.png" alt="ไอคอน Klaw รูปคีย์แคปตัว K" width="104" height="104" loading="lazy" decoding="async">
+              <div>
+                <h3>ไอคอนใหม่แบบ keycap</h3>
+                <p>ออกแบบเป็นปุ่มคีย์แคป 3D พร้อมตัว K และคลื่นเสียง ให้เข้ากับตัวแอปและเมนูบาร์</p>
+              </div>
+            </article>
           </div>
         </div>
       </div>
@@ -341,36 +504,37 @@
 
     <section id="install">
       <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">เริ่มใช้งาน</div>
-          <h2>ติดตั้งในไม่กี่ขั้นตอน</h2>
-          <p>ดาวน์โหลด แตกไฟล์ แล้วลากไปใส่ Applications ได้เลย</p>
+        <div class="section-head reveal">
+          <div class="eyebrow-sm">เริ่มใช้งาน</div>
+          <h2 class="section-title">ติดตั้งในไม่กี่ขั้นตอน</h2>
+          <p class="section-lead">ดาวน์โหลด แตกไฟล์ แล้วลากไปใส่ Applications ได้เลย</p>
         </div>
-        <div class="install-grid">
-          <div class="steps glass">
+
+        <div class="install">
+          <div class="card steps reveal">
             <div class="step">
-              <div class="step-num">1</div>
+              <div class="num">1</div>
               <div>
                 <h3>ดาวน์โหลดไฟล์</h3>
                 <p>กดปุ่ม <a href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip">ดาวน์โหลดฟรีสำหรับ macOS</a> เพื่อรับไฟล์ <code>Klaw.app.zip</code></p>
               </div>
             </div>
             <div class="step">
-              <div class="step-num">2</div>
+              <div class="num">2</div>
               <div>
                 <h3>แตกไฟล์แล้วลากไป Applications</h3>
                 <p>ดับเบิลคลิกไฟล์ zip เพื่อแตก แล้วลาก <strong>Klaw.app</strong> ไปไว้ในโฟลเดอร์ <strong>Applications</strong> (ถ้ามีตัวเดิมอยู่ให้เลือก Replace)</p>
               </div>
             </div>
             <div class="step">
-              <div class="step-num">3</div>
+              <div class="num">3</div>
               <div>
                 <h3>เปิดครั้งแรก</h3>
                 <p>เพราะแอปยังไม่ได้ notarize (ad-hoc signed) ให้ <strong>คลิกขวา &gt; Open</strong> แล้วกด Open อีกครั้ง หรือไปที่ <strong>System Settings &gt; Privacy &amp; Security</strong> แล้วกด <strong>Open Anyway</strong></p>
               </div>
             </div>
             <div class="step">
-              <div class="step-num">4</div>
+              <div class="num">4</div>
               <div>
                 <h3>อนุญาตเพื่อให้ฟังเสียงนอกแอป</h3>
                 <p>ไปที่ <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong> และ <strong>Input Monitoring</strong> แล้วเปิดให้ <strong>Klaw</strong> จากนั้นกลับมาแอปกด “ตรวจสถานะสิทธิ์ใหม่”</p>
@@ -380,45 +544,58 @@
               <strong>หมายเหตุ:</strong> ถ้ายังไม่อนุญาตสิทธิ์ แอปยังเล่นเสียงในแท็บ “เล่นเสียง” (ในแอป) ได้ตามปกติ แต่จะยังไม่ได้ยินเสียงตอนพิมพ์นอกแอป
             </div>
           </div>
-          <div class="req-card glass">
-            <h3 style="margin:0 0 18px;font-size:22px;">ความต้องการระบบ</h3>
+
+          <div class="card req reveal">
+            <h3>ความต้องการระบบ</h3>
             <ul class="req-list">
-              <li><span class="ok" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>macOS 14 (Sonoma)</strong> หรือใหม่กว่า</span></li>
-              <li><span class="ok" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Apple silicon</strong> (M1, M2, M3, M4 หรือใหม่กว่า)</span></li>
-              <li><span class="ok" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>ทำงาน <strong>ออฟไลน์ 100%</strong> ไม่ต้องเชื่อมต่ออินเทอร์เน็ต</span></li>
-              <li><span class="no" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span><strong>Windows ยังไม่พร้อมให้ดาวน์โหลด</strong> ในเวอร์ชันนี้ (รองรับเฉพาะ macOS)</span></li>
+              <li>
+                <span class="ic ok" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span><strong>macOS 14 (Sonoma)</strong> หรือใหม่กว่า</span>
+              </li>
+              <li>
+                <span class="ic ok" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span><strong>Apple silicon</strong> (M1, M2, M3, M4 หรือใหม่กว่า)</span>
+              </li>
+              <li>
+                <span class="ic ok" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <span>ทำงาน <strong>ออฟไลน์ 100%</strong> ไม่ต้องเชื่อมต่ออินเทอร์เน็ต</span>
+              </li>
+              <li>
+                <span class="ic no" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                <span><strong>Windows ยังไม่พร้อมให้ดาวน์โหลด</strong> ในเวอร์ชันนี้ (รองรับเฉพาะ macOS)</span>
+              </li>
             </ul>
-            <div style="margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);">
-              <p style="margin:0 0 14px;color:var(--muted);font-size:15px;">ต้องการดูซอร์สโค้ดหรือ build เอง?</p>
-              <a class="btn btn-ghost" href="https://github.com/benzz9769/klaw" style="width:100%;justify-content:center;">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.54.12-3.21 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.67.25 2.9.12 3.21.77.84 1.23 1.92 1.23 3.23 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5Z"/></svg>
-                เปิดดูที่ GitHub
-              </a>
-            </div>
+            <div class="divider"></div>
+            <p style="margin:0 0 16px;color:#bcc4d8;font-size:16px;line-height:1.75">ต้องการดูซอร์สโค้ดหรือ build เอง?</p>
+            <a class="btn btn-secondary" href="https://github.com/benzz9769/klaw" style="width:100%;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.54.12-3.21 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.67.25 2.9.12 3.21.77.84 1.23 1.92 1.23 3.23 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5Z"/></svg>
+              เปิดดูที่ GitHub
+            </a>
           </div>
         </div>
       </div>
     </section>
+
     <section id="faq">
       <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">คำถามที่พบบ่อย</div>
-          <h2>เรื่องที่อยากรู้</h2>
+        <div class="section-head reveal">
+          <div class="eyebrow-sm">คำถามที่พบบ่อย</div>
+          <h2 class="section-title">เรื่องที่อยากรู้</h2>
         </div>
-        <div class="faq-grid">
-          <article class="faq glass">
+        <div class="faq">
+          <article class="card faq-item reveal">
             <h3>Klaw เก็บข้อมูลการพิมพ์ไหม?</h3>
             <p>ไม่เก็บ Klaw ทำงานในเครื่อง 100% และไม่ส่งข้อมูลออกอินเทอร์เน็ต สิ่งที่บันทึกไว้มีแค่ค่าตั้งค่าของคุณ (เช่น ชุดเสียงและความดัง)</p>
           </article>
-          <article class="faq glass">
+          <article class="card faq-item reveal">
             <h3>ทำไมต้องให้สิทธิ์ Accessibility / Input Monitoring?</h3>
             <p>เพราะ macOS ต้องการสิทธิ์นี้เพื่อให้แอปรับรู้การกดปุ่มจากแอปอื่นได้ ถ้าไม่ให้สิทธิ์ Klaw จะยังเล่นเสียงในช่องทดสอบในแอปได้ตามปกติ</p>
           </article>
-          <article class="faq glass">
+          <article class="card faq-item reveal">
             <h3>ปิดหน้าต่างแล้วเสียงหายไหม?</h3>
             <p>ไม่หาย Klaw จะยังทำงานอยู่ที่เมนูบาร์ (ไอคอน keycap) ถ้าต้องการปิดแอปจริง ๆ ให้กด “ออกจาก Klaw” จากเมนูบาร์</p>
           </article>
-          <article class="faq glass">
+          <article class="card faq-item reveal">
             <h3>เสียงและฟอนต์มาจากไหน?</h3>
             <p>เสียงสวิตช์เป็นทรัพยากร CC0 จาก ArahKarya/thock, keyslam-packs และ clatterbox (ดูรายละเอียดใน <a href="https://github.com/benzz9769/klaw/blob/main/Resources/Sounds/CREDITS.md">CREDITS.md</a>) ฟอนต์ Anuphan ใช้สัญญาอนุญาต SIL OFL 1.1</p>
           </article>
@@ -428,16 +605,16 @@
   </main>
 
   <footer>
-    <div class="wrap footer-inner">
+    <div class="wrap foot">
       <div>
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;color:var(--ink);font-weight:700;">
-          <img src="images/icon-256.png" alt="" width="28" height="28" style="border-radius:8px;">
+        <div class="foot-brand">
+          <img src="images/icon-256.png" alt="" width="30" height="30" loading="lazy" decoding="async">
           <span>Klaw</span>
         </div>
         <div>ASMR mechanical keyboard sounds for macOS</div>
-        <div style="margin-top:6px;">© 2026 benzz9769 · โค้ด MIT · เสียง CC0 · ฟอนต์ Anuphan (OFL)</div>
+        <div style="margin-top:8px;">© 2026 benzz9769 · โค้ด MIT · เสียง CC0 · ฟอนต์ Anuphan (OFL)</div>
       </div>
-      <div class="footer-links" aria-label="ลิงก์ท้ายหน้า">
+      <div class="foot-links" aria-label="ลิงก์ท้ายหน้า">
         <a href="https://github.com/benzz9769/klaw">GitHub</a>
         <a href="https://github.com/benzz9769/klaw/releases/latest">Releases</a>
         <a href="https://github.com/benzz9769/klaw/issues">Issues</a>
@@ -446,20 +623,45 @@
       </div>
     </div>
   </footer>
-
   <script>
-    // Small progressive enhancement: smooth in-page anchor focus (no-op if unsupported)
-    document.querySelectorAll('a[href^="#"]').forEach(function(a){
-      a.addEventListener('click', function(e){
-        var id = a.getAttribute('href');
-        if(!id || id === '#') return;
-        var el = document.querySelector(id);
-        if(!el) return;
-        e.preventDefault();
-        el.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
-        history.pushState(null, '', id);
-      });
-    });
+    (function () {
+      document.documentElement.classList.add('js');
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // scroll reveal
+      var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+      if (!reduce && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        items.forEach(function (el, i) {
+          el.style.transitionDelay = (Math.min(i % 6, 5) * 0.04) + 's';
+          io.observe(el);
+        });
+      } else {
+        items.forEach(function (el) { el.classList.add('visible'); });
+      }
+
+      // subtle pointer tilt for device on desktop
+      var stage = document.querySelector('.stage');
+      var device = document.getElementById('device');
+      if (stage && device && !reduce && window.matchMedia('(pointer:fine)').matches) {
+        stage.addEventListener('mousemove', function (e) {
+          var r = stage.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          device.style.transform = 'rotateX(' + (7 - y * 6).toFixed(2) + 'deg) rotateY(' + (-6 + x * 8).toFixed(2) + 'deg) translateY(-4px)';
+        });
+        stage.addEventListener('mouseleave', function () {
+          device.style.transform = '';
+        });
+      }
+    })();
   </script>
 </body>
 </html>
