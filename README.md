@@ -67,21 +67,27 @@ Version 3 uses fresh preference keys, so the redesigned interface starts with it
 
 ## Website
 
-The GitHub Pages site at **https://benzz9769.github.io/klaw/** has been rebuilt for v3.0.0:
+The GitHub Pages site at **https://benzz9769.github.io/klaw/** is a Japanese-minimal scrollytelling experience built around a live WebGL 3D MacBook Pro 14-inch M5:
 
-- Japanese-minimal dark design (`#09090b`, jade and vermilion accents, Koke artwork, Japanese typographic details).
-- **English by default** on first visit, with instant switching to **ไทย / 日本語 / 中文**. The chosen language is remembered locally.
-- Apple-style scrollytelling: a hero MacBook Pro 14" rendered in **Ultramock** on a dark emerald studio gradient, then a pinned MacBook whose screen crossfades through three rendered Klaw scenes (Sound library, Tune, Quiet settings) while feature cards slide in from the sides, followed by a free-download CTA and a short install guide.
-- The four MacBook images are WebP files in `docs/images/ultramock/`, exported from the Ultramock editor using Klaw's own interface screens. They are **Ultramock Free-plan exports**, so the visible “Made with ultramock.io” watermark is kept in the images. See [`docs/images/ultramock/CREDITS.md`](docs/images/ultramock/CREDITS.md) for the license note.
-- Built with semantic HTML, **Tailwind CSS 3.4**, **GSAP 3.15 + ScrollTrigger**, self-hosted Inter and Anuphan fonts, and local assets only. No CDN or tracking scripts.
-- Responsive layouts tested for desktop, tablet and mobile. `prefers-reduced-motion` shows a static, fully readable version with all three feature descriptions.
+- **Live 3D hero:** a real Sketchfab model rendered locally with **Three.js r188**, studio lighting and pointer-reactive parallax. No Ultramock watermark or flat device images are used on the page.
+- **Scroll to turn:** once the story pins, scrolling rotates the laptop through its three feature acts. It starts on the left three-quarter angle with the Sound library on screen, swings right for the dark Tune studio, then makes a full turntable turn and comes back around to Quiet settings. The feature cards and progress rail move with the same scrubbed timeline.
+- **Live UI screen:** a custom screen shader crossfades four original Klaw interface textures (Play, Sound library, Tune, Quiet) while the model is moving. The hero has a gentle idle float and pointer parallax.
+- **English by default** on first visit, with instant switching to **ไทย / 日本語 / 中文**; the in-model screens remain English product shots. The chosen site language is remembered locally.
+- **Built with semantic HTML, Tailwind CSS 3.4, GSAP 3.15 + ScrollTrigger, and Three.js r188**, with self-hosted Inter and Anuphan fonts and local assets only. No CDN or tracking scripts.
+- **Resilient:** static transparent WebP posters appear instantly while WebGL loads and stay visible for reduced-motion, no-JavaScript, unsupported-WebGL or model-load-error cases. The scrollytelling cards remain fully readable in those modes.
+- Responsive layouts are tested for desktop, tablet and mobile without horizontal overflow.
 
-Site files live in [`docs/`](docs/). The Tailwind source is [`site-src/site.css`](site-src/site.css); copy lives in [`docs/assets/i18n.js`](docs/assets/i18n.js).
+**3D model:** [MacBook Pro 14-inch M5](https://sketchfab.com/3d-models/macbook-pro-14-inch-m5-652a992f4f244122ae251f9cbb81da1e) by **Apple User (@apple-user)** on Sketchfab, downloaded through the signed-in Sketchfab session. The original 10.7 MB GLB was optimized for the web to a 1.59 MB GLB using WebP textures, quantization and Meshopt compression. Model attribution and licence notes are in [`docs/assets/models/CREDITS.md`](docs/assets/models/CREDITS.md).
+
+Site files live in [`docs/`](docs/). Tailwind source: [`site-src/site.css`](site-src/site.css); 3D stage source: [`site-src/macbook3d.js`](site-src/macbook3d.js); four-language copy: [`docs/assets/i18n.js`](docs/assets/i18n.js).
 
 ```bash
-# rebuild the Tailwind stylesheet after editing docs/ or site-src/site.css
-bash scripts/build-site.sh
-# or run a local preview
+# rebuild both the Tailwind stylesheet and bundled Three.js stage
+npm install
+npm run build:css
+npm run build:js
+# or: bash scripts/build-site.sh
+# local preview
 python3 -m http.server 8765 --directory docs
 ```
 
@@ -112,8 +118,9 @@ Optional asset tools:
 | `Resources/Sounds/` | 20 voice folders, `ambience/`, generated `manifest.json`, `CREDITS.md` |
 | `Resources/AppIcon.icns`, `Resources/IconSources/` | Koke app icon and master artwork |
 | `docs/` | Published GitHub Pages site (the only folder served publicly) |
-| `docs/images/ultramock/` | Four 1920×1440 WebP MacBook renders exported from Ultramock (free plan, watermark retained) |
+| `docs/assets/models/` | Optimized MacBook Pro 14-inch M5 GLB, screen textures, transparent posters and credits |
 | `site-src/site.css` | Tailwind input and custom v3 landing-page design system |
+| `site-src/macbook3d.js`, `scripts/build_3d.mjs` | Three.js stage source and esbuild bundler |
 | `scripts/` | App build, sound generation, icon pipeline and site build |
 | `screenshots/` | Current v3 screenshots used in this README |
 | `dist/Klaw.app.zip` | Release archive matching the v3.0.0 release |
@@ -123,7 +130,8 @@ Optional asset tools:
 - Klaw code, original UI and Koke artwork: [MIT License](LICENSE) © 2026 benzz9769.
 - Sounds: CC0 / original synthesis. Sources, transformations and licenses are documented in [Resources/Sounds/CREDITS.md](Resources/Sounds/CREDITS.md).
 - In-app Anuphan font and website Inter font: SIL Open Font License 1.1 (`Resources/Fonts/OFL.txt`, `docs/fonts/Inter-OFL.txt`).
-- MacBook renders: exported from [Ultramock](https://www.ultramock.io/editor) on the Free plan (watermark retained); see `docs/images/ultramock/CREDITS.md`. Ultramock and its device renders remain subject to Ultramock’s terms.
+- MacBook Pro 14-inch M5 3D model: by **Apple User (@apple-user)** on [Sketchfab](https://sketchfab.com/3d-models/macbook-pro-14-inch-m5-652a992f4f244122ae251f9cbb81da1e), used and adapted (WebP textures, quantization, Meshopt compression, custom Klaw screen shader) under the model page’s Free Standard licence. See `docs/assets/models/CREDITS.md`.
+- Three.js r188 and Meshopt decoder are bundled locally under the MIT Licence (`docs/assets/vendor/THREE-LICENSE.txt`, `docs/assets/vendor/MESHOPT-LICENSE.md`).
 - GSAP and ScrollTrigger are bundled locally under GreenSock’s standard “no charge” license; see `docs/assets/vendor/GSAP-README.md` and https://gsap.com/standard-license.
 - Tailwind CSS is used as a build tool under the MIT License.
 

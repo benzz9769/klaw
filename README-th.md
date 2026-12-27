@@ -61,20 +61,25 @@
 
 ## หน้าเว็บ GitHub Pages
 
-เว็บ **https://benzz9769.github.io/klaw/** อัปเดตเป็นดีไซน์ v3 แล้ว:
+เว็บ **https://benzz9769.github.io/klaw/** เป็นหน้าเล่าเรื่องมินิมอลญี่ปุ่นที่ขับเคลื่อนด้วยโมเดล **MacBook Pro 14 นิ้ว M5 แบบ 3D จริง** ในเบราว์เซอร์:
 
-- ธีมญี่ปุ่นมินิมอลโหมดมืด พื้นหลัง `#09090b` เน้นเขียวหยกและแดงชูโดริ มี Koke ประจำแบรนด์และรายละเอียดตัวอักษรญี่ปุ่น
-- **เปิดมาเป็นภาษาอังกฤษ** ครั้งแรก และสลับได้ทันทีเป็น **ไทย / 日本語 / 中文** โดยจำภาษาที่เลือกไว้ในเครื่อง
-- เล่าเรื่องแบบ Apple: MacBook Pro 14 นิ้วเรนเดอร์ 3D ด้วย **Ultramock** บนฉากสีเขียวมรกตเข้ม แล้วปักไว้ขณะเลื่อนผ่าน 3 ช่วง โดยหน้าจอในเครื่องเปลี่ยนเป็นภาพ Sound library, Tune และ Quiet settings พร้อมการ์ดคำอธิบายเลื่อนเข้าจากด้านข้าง ก่อนเข้าสู่ส่วนดาวน์โหลดฟรีและวิธีติดตั้ง
-- ภาพ MacBook ทั้งสี่เป็นไฟล์ WebP ใน `docs/images/ultramock/` export จาก Ultramock โดยใช้หน้าจอ Klaw ของเราเอง เป็นผลงานจาก **Ultramock แผนฟรี** จึงคงลายน้ำ “Made with ultramock.io” ไว้ในภาพตามเงื่อนไข ดูรายละเอียดใน [`docs/images/ultramock/CREDITS.md`](docs/images/ultramock/CREDITS.md)
-- สร้างด้วย HTML, **Tailwind CSS 3.4**, **GSAP 3.15 + ScrollTrigger**, ฟอนต์ Inter และ Anuphan ที่โฮสต์เอง ไม่พึ่ง CDN และไม่มีสคริปต์ติดตาม
-- รองรับเดสก์ท็อป แท็บเล็ต และมือถือ รวมถึงโหมดลดการเคลื่อนไหวที่จะแสดงเนื้อหาทั้งสามช่วงแบบอ่านได้ครบ
+- **Hero แบบ 3D มีชีวิต:** เรนเดอร์โมเดลจริงด้วย **Three.js r188** พร้อมแสงสตูดิโอและตอบสนองการขยับเมาส์ ไม่มีลายน้ำ Ultramock หรือภาพแมคแบบแบนแล้ว
+- **เลื่อนแล้วแมคหมุน:** เมื่อเข้าสู่ช่วง Story ที่ปักหน้าจอไว้ การเลื่อนจะหมุน MacBook ผ่าน 3 ฟีเจอร์ เริ่มจากมุมซ้ายสามส่วน กับหน้าจอ Sound library แล้วหันขวาเป็น Tune studio โทนเข้ม ก่อนหมุนรอบตัวเต็มรอบกลับมาที่ Quiet settings โดยการ์ดคำอธิบายและแถบความคืบหน้าเคลื่อนไปพร้อมกัน
+- **หน้าจอเปลี่ยนสด:** shader ของหน้าจอ crossfade ภาพ UI ต้นฉบับของ Klaw 4 ภาพ (Play, Sound library, Tune, Quiet) ระหว่างหมุน ส่วนหน้า Hero จะลอยเบา ๆ และขยับตามเมาส์
+- **เปิดมาเป็นภาษาอังกฤษ** ครั้งแรก และสลับได้ทันทีเป็น **ไทย / 日本語 / 中文** โดยจำภาษาไว้ในเครื่อง (ภาพหน้าจอภายในโมเดลเป็นภาษาอังกฤษ)
+- สร้างด้วย HTML, **Tailwind CSS 3.4**, **GSAP 3.15 + ScrollTrigger**, **Three.js r188**, ฟอนต์ Inter และ Anuphan ที่โฮสต์เอง ไม่พึ่ง CDN และไม่มีสคริปต์ติดตาม
+- **มี fallback ครบ:** ภาพ poster WebP แบบโปร่งใสแสดงทันทีระหว่างโหลด และคงอยู่เมื่อเปิดโหมดลดการเคลื่อนไหว ปิด JavaScript เครื่องไม่รองรับ WebGL หรือโหลดโมเดลไม่สำเร็จ การ์ดฟีเจอร์ยังอ่านได้ครบ
 
-ไฟล์เว็บอยู่ใน [`docs/`](docs/) ซอร์ส CSS อยู่ที่ [`site-src/site.css`](site-src/site.css) และข้อความสี่ภาษาอยู่ที่ [`docs/assets/i18n.js`](docs/assets/i18n.js)
+**โมเดล 3D:** [MacBook Pro 14-inch M5](https://sketchfab.com/3d-models/macbook-pro-14-inch-m5-652a992f4f244122ae251f9cbb81da1e) โดย **Apple User (@apple-user)** บน Sketchfab ดาวน์โหลดผ่านบัญชีที่ล็อกอินไว้ ไฟล์ต้นฉบับ 10.7 MB ถูกบีบอัดเป็น GLB 1.59 MB ด้วยพื้นผิว WebP, quantization และ Meshopt ดูเครดิตและเงื่อนไขใน [`docs/assets/models/CREDITS.md`](docs/assets/models/CREDITS.md)
+
+ไฟล์เว็บอยู่ใน [`docs/`](docs/) ซอร์ส CSS อยู่ที่ [`site-src/site.css`](site-src/site.css) ซอร์สฉาก 3D อยู่ที่ [`site-src/macbook3d.js`](site-src/macbook3d.js) และข้อความสี่ภาษาอยู่ที่ [`docs/assets/i18n.js`](docs/assets/i18n.js)
 
 ```bash
-# สร้าง CSS ใหม่หลังแก้ docs/ หรือ site-src/site.css
-bash scripts/build-site.sh
+# สร้างทั้ง CSS และสคริปต์ Three.js ใหม่
+npm install
+npm run build:css
+npm run build:js
+# หรือ bash scripts/build-site.sh
 # เปิดเซิร์ฟเวอร์ทดสอบในเครื่อง
 python3 -m http.server 8765 --directory docs
 ```
@@ -105,8 +110,9 @@ open dist/Klaw.app
 | `Resources/index.html` | UI ในแอป, Koke SVG, 20 ธีม, สี่ภาษา, สะพาน WebKit |
 | `Resources/Sounds/` | 20 ชุดเสียง, `ambience/`, `manifest.json`, `CREDITS.md` |
 | `docs/` | หน้าเว็บ GitHub Pages ที่เผยแพร่จริง |
-| `docs/images/ultramock/` | ภาพ MacBook 3D จาก Ultramock 4 ภาพ ขนาด 1920×1440 (แผนฟรี คงลายน้ำ) |
+| `docs/assets/models/` | โมเดล MacBook Pro 14 นิ้ว M5 แบบบีบอัด ภาพหน้าจอ 4 ภาพ, poster โปร่งใส และเครดิต |
 | `site-src/site.css` | ซอร์ส Tailwind และระบบดีไซน์ของหน้าเว็บ v3 |
+| `site-src/macbook3d.js`, `scripts/build_3d.mjs` | ซอร์สฉาก Three.js และตัว bundle ด้วย esbuild |
 | `scripts/` | build แอป, สร้างเสียง, สร้างไอคอน, build เว็บ |
 | `screenshots/` | ภาพหน้าจอ v3 ที่ใช้ใน README |
 | `dist/Klaw.app.zip` | ไฟล์ติดตั้งที่ตรงกับ release v3.0.0 |
@@ -115,7 +121,8 @@ open dist/Klaw.app
 
 - โค้ด Klaw, UI ต้นฉบับ และ artwork ของ Koke: [MIT License](LICENSE) © 2026 benzz9769
 - เสียง: CC0 และการสังเคราะห์ต้นฉบับ ดูแหล่งที่มาและการดัดแปลงใน [Resources/Sounds/CREDITS.md](Resources/Sounds/CREDITS.md)
-- ภาพ MacBook 3D: export จาก [Ultramock](https://www.ultramock.io/editor) แผนฟรีเมื่อ 27 ธ.ค. 2026 (คงลายน้ำ) ดู `docs/images/ultramock/CREDITS.md` และข้อกำหนดการใช้งานของ Ultramock
+- โมเดล MacBook Pro 14 นิ้ว M5: โดย **Apple User (@apple-user)** บน [Sketchfab](https://sketchfab.com/3d-models/macbook-pro-14-inch-m5-652a992f4f244122ae251f9cbb81da1e) ปรับเป็น WebP/quantize/Meshopt และเปลี่ยน shader หน้าจอเป็น UI ของ Klaw ภายใต้ลิขสิทธิ์ Free Standard ของหน้าโมเดล ดู `docs/assets/models/CREDITS.md`
+- Three.js r188 และ Meshopt decoder รวมมาในโปรเจกต์ภายใต้ MIT (`docs/assets/vendor/THREE-LICENSE.txt`, `docs/assets/vendor/MESHOPT-LICENSE.md`)
 - ฟอนต์ Anuphan ในแอป และ Inter บนเว็บ: SIL Open Font License 1.1 (`Resources/Fonts/OFL.txt`, `docs/fonts/Inter-OFL.txt`)
 - GSAP และ ScrollTrigger รวมมาในโปรเจกต์ภายใต้ลิขสิทธิ์มาตรฐานของ GreenSock ดู `docs/assets/vendor/GSAP-README.md` และ https://gsap.com/standard-license
 - Tailwind CSS ใช้เป็นเครื่องมือ build ภายใต้ MIT License

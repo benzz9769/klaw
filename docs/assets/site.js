@@ -130,6 +130,18 @@
   try {
     gsap.registerPlugin(ScrollTrigger);
 
+    // Live 3D MacBook stages. Posters stay visible until WebGL is ready and
+    // remain as a graceful no-WebGL / load-error fallback.
+    var model3d = window.Klaw3D || null;
+    if (model3d && typeof model3d.init === 'function') {
+      model3d.init().catch(function (error) {
+        doc.classList.add('model-fallback');
+        if (window.console && console.warn) console.warn('Klaw 3D fallback:', error);
+      });
+    } else {
+      doc.classList.add('model-fallback');
+    }
+
     // Hero appears immediately with a short, finished-by-default entrance.
     var heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
     heroTl
@@ -138,7 +150,7 @@
       .from('.hero-lead', { autoAlpha: 0, y: 17, duration: 0.66 }, '-=0.52')
       .from('.hero-actions', { autoAlpha: 0, y: 15, duration: 0.62 }, '-=0.44')
       .from('.hero-meta', { autoAlpha: 0, y: 11, duration: 0.52 }, '-=0.46')
-      .from('.ultramock-hero', { autoAlpha: 0, y: 42, scale: 0.972, duration: 1.02 }, '-=0.52')
+      .from('.model-hero', { autoAlpha: 0, y: 42, scale: 0.972, duration: 1.02 }, '-=0.52')
       .from('.hero-scroll', { autoAlpha: 0, y: 9, duration: 0.42 }, '-=0.55');
 
     // Soft reveals for sections below the pinned story.
@@ -152,24 +164,28 @@
       );
     });
 
-    // Pinned Ultramock MacBook: 3 rendered screens + 3 descriptions over one scrubbed timeline.
+    // Pinned live 3D MacBook: three descriptions + one rotating model.
     var story = document.getElementById('story');
     var pin = story.querySelector('.story-pin');
     var cards = Array.prototype.slice.call(story.querySelectorAll('.feature-card'));
-    var slides = Array.prototype.slice.call(story.querySelectorAll('.story-mac .story-shot'));
     var steps = Array.prototype.slice.call(story.querySelectorAll('.progress-step'));
-    var mac = story.querySelector('.story-mac');
     var activeAct = 0;
+    var latestStoryProgress = 0;
 
-    if (cards.length === 3 && slides.length === 3) {
+    function pushStoryProgress(progress) {
+      latestStoryProgress = progress;
+      if (model3d && typeof model3d.setStoryProgress === 'function') {
+        model3d.setStoryProgress(progress);
+      }
+    }
+    pushStoryProgress(latestStoryProgress);
+
+    if (cards.length === 3) {
       function sideSign(card) { return card.getAttribute('data-side') === 'left' ? -1 : 1; }
 
       gsap.set(cards[0], { autoAlpha: 1, x: 0 });
       gsap.set(cards[1], { autoAlpha: 0, x: sideSign(cards[1]) * 112 });
       gsap.set(cards[2], { autoAlpha: 0, x: sideSign(cards[2]) * 112 });
-      gsap.set(slides[0], { autoAlpha: 1, yPercent: 0, scale: 1, filter: 'blur(0px)' });
-      gsap.set(slides[1], { autoAlpha: 0, yPercent: 5, scale: 1.035, filter: 'blur(10px)' });
-      gsap.set(slides[2], { autoAlpha: 0, yPercent: 5, scale: 1.035, filter: 'blur(10px)' });
 
       function updateAct(progress) {
         var act = progress < 0.3 ? 0 : (progress < 0.65 ? 1 : 2);
@@ -194,25 +210,25 @@
           scrub: 0.75,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onUpdate: function (self) { updateAct(self.progress); },
-          onRefresh: function (self) { updateAct(self.progress); }
+          onUpdate: function (self) {
+            updateAct(self.progress);
+            pushStoryProgress(self.progress);
+          },
+          onRefresh: function (self) {
+            updateAct(self.progress);
+            pushStoryProgress(self.progress);
+          }
         }
       });
 
-      // Slight zoom into the rendered MacBook while the three acts unfold.
-      tl.to(mac, { scale: 1.026, duration: 3.6 }, 0)
-
+      tl
         // Act 1 -> Act 2
         .to(cards[0], { autoAlpha: 0, x: sideSign(cards[0]) * 54, duration: 0.27, ease: 'power1.in' }, 0.95)
-        .to(slides[0], { autoAlpha: 0, yPercent: -4, scale: 1.045, filter: 'blur(10px)', duration: 0.27, ease: 'power1.in' }, 0.95)
         .to(cards[1], { autoAlpha: 1, x: 0, duration: 0.3, ease: 'power2.out' }, 1.12)
-        .to(slides[1], { autoAlpha: 1, yPercent: 0, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power2.out' }, 1.12)
 
         // Act 2 -> Act 3
         .to(cards[1], { autoAlpha: 0, x: sideSign(cards[1]) * 54, duration: 0.27, ease: 'power1.in' }, 2.15)
-        .to(slides[1], { autoAlpha: 0, yPercent: -4, scale: 1.045, filter: 'blur(10px)', duration: 0.27, ease: 'power1.in' }, 2.15)
         .to(cards[2], { autoAlpha: 1, x: 0, duration: 0.3, ease: 'power2.out' }, 2.32)
-        .to(slides[2], { autoAlpha: 1, yPercent: 0, scale: 1, filter: 'blur(0px)', duration: 0.3, ease: 'power2.out' }, 2.32)
 
         // Hold the final state until the pin releases.
         .to({}, { duration: 0.98 }, 2.62);

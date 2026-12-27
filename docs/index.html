@@ -121,8 +121,10 @@
           <span class="vertical-jp vertical-left" aria-hidden="true">苔の森で、音を聴く。</span>
           <span class="vertical-jp vertical-right" aria-hidden="true">静けさを、打つ。</span>
 
-          <div class="ultramock-hero" role="img" data-i18n-aria="hero.macAria" aria-label="Klaw v3.0.0 on a MacBook: Matcha Linear playing, with Koke the jade forest spirit.">
-            <img src="images/ultramock/hero-play.webp" width="1920" height="1440" alt="" fetchpriority="high" decoding="async">
+          <div class="model-stage model-hero" id="heroModel" role="img" data-i18n-aria="hero.macAria" aria-label="Interactive 3D MacBook Pro 14-inch M5 running Klaw v3.0.0 on the Play screen with Matcha Linear and Koke.">
+            <div class="model-halo" aria-hidden="true"></div>
+            <img class="model-poster" src="assets/models/poster-hero.webp" width="1360" height="1020" alt="" fetchpriority="high" decoding="async">
+            <canvas class="model-canvas" id="heroCanvas" width="680" height="510" aria-hidden="true"></canvas>
           </div>
 
           <a class="hero-scroll" href="#story">
@@ -180,12 +182,12 @@
             <div class="feature-chip"><span class="chip-dot" aria-hidden="true"></span><span data-i18n="f3.chip">Auto-quiet · Menu bar · 4 languages</span></div>
           </article>
 
-          <!-- Ultramock 3D MacBook with three changing screens -->
+          <!-- Live 3D MacBook. The model turns on scroll while its screen crossfades through the three features. -->
           <div class="story-device">
-            <div class="story-mac ultramock-story" role="img" data-i18n-aria="story.macAria" aria-label="Ultramock 3D render of Klaw on a silver MacBook Pro, showing the sound library, tune studio and quiet settings.">
-              <img class="story-shot" data-shot="0" src="images/ultramock/story-sound.webp" width="1920" height="1440" alt="" loading="lazy" decoding="async">
-              <img class="story-shot" data-shot="1" src="images/ultramock/story-tune.webp" width="1920" height="1440" alt="" loading="lazy" decoding="async">
-              <img class="story-shot" data-shot="2" src="images/ultramock/story-quiet.webp" width="1920" height="1440" alt="" loading="lazy" decoding="async">
+            <div class="model-stage model-story" id="storyModel" role="img" data-i18n-aria="story.macAria" aria-label="Interactive 3D MacBook Pro 14-inch M5 turning to show Klaw's sound library, tune studio and quiet settings.">
+              <div class="model-halo" aria-hidden="true"></div>
+              <img class="model-poster" src="assets/models/poster-story.webp" width="1520" height="1140" alt="" loading="lazy" decoding="async">
+              <canvas class="model-canvas" id="storyCanvas" width="760" height="570" aria-hidden="true"></canvas>
             </div>
           </div>
         </div>
@@ -311,6 +313,7 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/i18n.js" defer></script>
+  <script src="assets/macbook3d.js" defer></script>
   <script src="assets/site.js" defer></script>
 </body>
 </html>

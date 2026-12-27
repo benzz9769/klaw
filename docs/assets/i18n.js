@@ -9,13 +9,13 @@
     },
     nav: { skip: 'Skip to content', primary: 'Primary', story: 'Story', sounds: 'Sounds', install: 'Install', download: 'Download', home: 'Klaw — home', langAria: 'Choose language' },
     hero: {
-      badgeNew: 'Just updated', badgeVer: 'v3.0.0 · Koke Edition',
+      badgeNew: 'Interactive 3D', badgeVer: 'v3.0.0 · Koke Edition',
       titleA: 'A little ritual', titleB: 'in every keystroke.',
       lead: 'Meet Koke, a jade forest spirit who turns typing into calm. Twenty tactile, natural and musical voices. One quiet place to type.',
       dl: 'Download Now', more: 'See what’s new',
       m1: 'Free forever', m2: 'macOS 14+', m3: 'Apple silicon', m4: '100% on-device',
-      scroll: 'Scroll to explore',
-      macAria: 'Klaw v3.0.0 on a MacBook: Matcha Linear playing, with Koke the jade forest spirit.'
+      scroll: 'Scroll to turn the MacBook',
+      macAria: 'Interactive 3D MacBook Pro 14-inch M5 running Klaw v3.0.0 on the Play screen with Matcha Linear and Koke.'
     },
     ui: {
       greeting: 'Good evening', matcha: 'Matcha Linear', tabPlay: 'Play', tabSounds: 'Sounds', tabSettings: 'Settings', tabTune: 'Tune',
@@ -30,7 +30,7 @@
       language: 'Language', appearance: 'Appearance', light: 'Washi light', dark: 'Sumi dark'
     },
     stats: { voices: 'voices to explore', ambience: 'ambience loops', langs: 'app languages', offline: 'on-device & offline' },
-    story: { eyebrow: 'Three quiet upgrades', macAria: 'Ultramock 3D render of Klaw on a silver MacBook Pro, showing the sound library, tune studio and quiet settings.', p1: 'Sound', p2: 'Tune', p3: 'Quiet' },
+    story: { eyebrow: 'Three quiet upgrades', macAria: 'Interactive 3D MacBook Pro 14-inch M5 turning to show Klaw’s sound library, tune studio and quiet settings.', p1: 'Sound', p2: 'Tune', p3: 'Quiet' },
     f1: {
       kicker: '01 · Sound library', title: 'Every key finds its voice.',
       body: 'Ten keyboards, from Matcha Linear to Sumi Ink. Kumo Click for your mouse. Four nature moods and five instruments, all one click away.',
@@ -77,13 +77,13 @@
     },
     nav: { skip: 'ข้ามไปยังเนื้อหา', primary: 'เมนูหลัก', story: 'เรื่องราว', sounds: 'เสียง', install: 'วิธีติดตั้ง', download: 'ดาวน์โหลด', home: 'Klaw หน้าหลัก', langAria: 'เลือกภาษา' },
     hero: {
-      badgeNew: 'อัปเดตใหม่', badgeVer: 'v3.0.0 · Koke Edition',
+      badgeNew: '3D แบบโต้ตอบ', badgeVer: 'v3.0.0 · Koke Edition',
       titleA: 'พิธีเล็ก ๆ', titleB: 'ในทุกการกดปุ่ม',
       lead: 'รู้จัก Koke วิญญาณแห่งป่าหยกที่เปลี่ยนการพิมพ์ให้เป็นความสงบ 20 เสียง ทั้งสัมผัสธรรมชาติและเสียงดนตรี อยู่ในที่เงียบ ๆ แห่งเดียวสำหรับการพิมพ์ของคุณ',
       dl: 'ดาวน์โหลดเลย', more: 'ดูว่าอัปเดตอะไรบ้าง',
       m1: 'ฟรีตลอดไป', m2: 'macOS 14 ขึ้นไป', m3: 'Apple silicon', m4: 'ทำงานในเครื่อง 100%',
-      scroll: 'เลื่อนลงมาดู',
-      macAria: 'Klaw v3.0.0 บน MacBook กำลังเล่นเสียง Matcha Linear พร้อม Koke วิญญาณแห่งป่าหยก'
+      scroll: 'เลื่อนเพื่อหมุน MacBook',
+      macAria: 'MacBook Pro 14 นิ้ว M5 แบบ 3D แบบโต้ตอบ แสดง Klaw v3.0.0 หน้าเล่นเสียง Matcha Linear พร้อม Koke วิญญาณแห่งป่าหยก'
     },
     ui: {
       greeting: 'สวัสดีตอนเย็น', matcha: 'Matcha Linear', tabPlay: 'เล่น', tabSounds: 'เสียง', tabSettings: 'ตั้งค่า', tabTune: 'ปรับเสียง',
@@ -98,7 +98,7 @@
       language: 'ภาษา', appearance: 'ธีม', light: 'วาชิสว่าง', dark: 'ซูมิมืด'
     },
     stats: { voices: 'เสียงในคลังให้เลือกฟัง', ambience: 'เสียงบรรยากาศ', langs: 'ภาษาของแอป', offline: 'ทำงานในเครื่อง' },
-    story: { eyebrow: 'สามอัปเกรดสุดสงบ', macAria: 'ภาพเรนเดอร์ 3D ของ Klaw บน MacBook Pro สีเงินจาก Ultramock แสดงคลังเสียง ห้องปรับเสียง และการตั้งค่าโหมดเงียบ', p1: 'เสียง', p2: 'ปรับแต่ง', p3: 'ความเงียบ' },
+    story: { eyebrow: 'สามอัปเกรดสุดสงบ', macAria: 'MacBook Pro 14 นิ้ว M5 แบบ 3D แบบโต้ตอบ หมุนแสดงคลังเสียง ห้องปรับเสียง และการตั้งค่าโหมดเงียบของ Klaw', p1: 'เสียง', p2: 'ปรับแต่ง', p3: 'ความเงียบ' },
     f1: {
       kicker: '01 · คลังเสียง', title: 'ทุกปุ่มมีเสียงของตัวเอง',
       body: 'คีย์บอร์ด 10 แบบ ตั้งแต่ Matcha Linear ถึง Sumi Ink เมาส์ Kumo Click ธรรมชาติ 4 อารมณ์ และเครื่องดนตรีอีก 5 ชิ้น อยู่แค่คลิกเดียว',
@@ -145,13 +145,13 @@
     },
     nav: { skip: '本文へスキップ', primary: 'メインメニュー', story: 'ストーリー', sounds: 'サウンド', install: 'インストール', download: 'ダウンロード', home: 'Klaw ホーム', langAria: '言語を選ぶ' },
     hero: {
-      badgeNew: 'アップデート', badgeVer: 'v3.0.0 · Koke Edition',
+      badgeNew: 'インタラクティブ3D', badgeVer: 'v3.0.0 · Koke Edition',
       titleA: '静かな儀式を', titleB: 'ひと打ちごとに。',
       lead: '苔の森の精霊 Koke が、タイピングを穏やかな時間に変えます。触り心地のいいキーボード、自然、楽器の20の音。静かに打てる場所は、ここにあります。',
       dl: '今すぐダウンロード', more: '新しくなったこと',
       m1: 'ずっと無料', m2: 'macOS 14以降', m3: 'Apple silicon', m4: '100%端末内で',
-      scroll: 'スクロールして見る',
-      macAria: 'MacBookに表示したKlaw v3.0.0。Matcha Linearの音と、苔の精霊Koke。'
+      scroll: 'スクロールしてMacBookを回転',
+      macAria: 'Klaw v3.0.0のプレイ画面とKokeを映す、インタラクティブ3DのMacBook Pro 14インチ M5。'
     },
     ui: {
       greeting: 'こんばんは', matcha: 'Matcha Linear', tabPlay: '再生', tabSounds: 'サウンド', tabSettings: '設定', tabTune: 'チューニング',
@@ -166,7 +166,7 @@
       language: '言語', appearance: '外観', light: '和紙ライト', dark: '墨ダーク'
     },
     stats: { voices: '選べる音の数', ambience: '環境音ループ', langs: 'アプリの対応言語', offline: '端末内で完結' },
-    story: { eyebrow: '三つの静かな進化', macAria: 'UltramockでレンダリングしたシルバーのMacBook Pro上のKlaw。サウンドライブラリ、チューニング、クワイエット設定を表示。', p1: 'サウンド', p2: 'チューニング', p3: '静けさ' },
+    story: { eyebrow: '三つの静かな進化', macAria: '回転しながらKlawのサウンドライブラリ、チューニング、クワイエット設定を映すMacBook Pro 14インチ M5の3Dモデル。', p1: 'サウンド', p2: 'チューニング', p3: '静けさ' },
     f1: {
       kicker: '01 · サウンドライブラリ', title: 'すべてのキーに、声を。',
       body: 'Matcha Linear や Sumi Ink など、10種類のキーボード。マウスには Kumo Click。4つの自然の気配と5つの楽器が、ワンクリックで呼び出せます。',
@@ -213,13 +213,13 @@
     },
     nav: { skip: '跳到正文', primary: '主导航', story: '故事', sounds: '声音', install: '安装', download: '下载', home: 'Klaw 主页', langAria: '选择语言' },
     hero: {
-      badgeNew: '全新更新', badgeVer: 'v3.0.0 · Koke Edition',
+      badgeNew: '互动 3D', badgeVer: 'v3.0.0 · Koke Edition',
       titleA: '一场小小的仪式', titleB: '就在每次敲击里。',
       lead: '认识 Koke，一位把打字变成静心的苔玉森林精灵。二十种触感、自然与乐器声音，一处安静的输入天地。',
       dl: '立即下载', more: '看看新变化',
       m1: '永久免费', m2: 'macOS 14 及以上', m3: 'Apple silicon', m4: '100% 本机运行',
-      scroll: '向下滚动探索',
-      macAria: 'MacBook 上的 Klaw v3.0.0 正在播放 Matcha Linear，以及苔玉精灵 Koke。'
+      scroll: '滚动旋转 MacBook',
+      macAria: '可交互的 3D MacBook Pro 14 英寸 M5，正在显示 Klaw v3.0.0 播放页面、Matcha Linear 和 Koke。'
     },
     ui: {
       greeting: '晚上好', matcha: 'Matcha Linear', tabPlay: '播放', tabSounds: '声音', tabSettings: '设置', tabTune: '调音',
@@ -234,7 +234,7 @@
       language: '语言', appearance: '外观', light: '和纸浅色', dark: '墨色深色'
     },
     stats: { voices: '种声音等你探索', ambience: '段环境音循环', langs: '种应用语言', offline: '始终在本机运行' },
-    story: { eyebrow: '三处安静升级', macAria: '由 Ultramock 渲染的银色 MacBook Pro 上的 Klaw，展示声音库、调音室和安静模式设置。', p1: '声音', p2: '调音', p3: '安静' },
+    story: { eyebrow: '三处安静升级', macAria: '可交互的 3D MacBook Pro 14 英寸 M5，旋转展示 Klaw 的声音库、调音室和安静模式设置。', p1: '声音', p2: '调音', p3: '安静' },
     f1: {
       kicker: '01 · 声音库', title: '每个按键，都有声音。',
       body: '十款键盘，从 Matcha Linear 到 Sumi Ink。鼠标也有 Kumo Click。四种自然气息与五件乐器，一键即得。',

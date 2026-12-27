@@ -5,3 +5,4 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 npm install --no-audit --no-fund
 npm run build:css
+npm run build:js
