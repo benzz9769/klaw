@@ -412,6 +412,18 @@ img { display: block; max-width: 100%; }
   pointer-events: none;
 }
 .macbook.hero-mac { position: relative; z-index: 2; width: min(46vw, 680px); margin-inline: auto; }
+/* Ultramock-rendered MacBook Pro (free-plan render, watermark retained) */
+.ultramock-hero { position: relative; z-index: 2; width: min(44vw, 640px); margin-inline: auto; }
+.ultramock-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: clamp(20px, 2.4vw, 32px);
+  border: 1px solid rgba(255, 255, 255, .075);
+  background: #09090b;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .36), 0 0 0 1px rgba(0, 0, 0, .22);
+}
 .vertical-jp {
   position: absolute;
   z-index: 1;
@@ -839,7 +851,20 @@ img { display: block; max-width: 100%; }
 }
 .story-device { grid-column: 2; grid-row: 1; position: relative; width: 100%; max-width: 760px; justify-self: center; }
 .story-device .macbook { filter: drop-shadow(0 40px 70px rgba(0, 0, 0, .28)); }
-.story-mac .mac-screen { will-change: transform; }
+.story-mac.ultramock-story {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  aspect-ratio: 4 / 3;
+  margin-inline: auto;
+  border-radius: clamp(22px, 2.4vw, 34px);
+  overflow: hidden;
+  background: #09090b;
+  box-shadow: 0 34px 80px rgba(0, 0, 0, .38), 0 0 0 1px rgba(255, 255, 255, .075);
+  transform-origin: center center;
+  will-change: transform;
+}
+.story-mac .story-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
 .feature-card {
   position: relative;
   grid-row: 1;
@@ -878,8 +903,8 @@ img { display: block; max-width: 100%; }
 
 /* story screen entrance / reduced-motion states */
 .js:not(.motion-reduced) .feature-card { opacity: 0; visibility: hidden; }
-.js:not(.motion-reduced) .story-mac .screen-slide { opacity: 0; visibility: hidden; }
-.js:not(.motion-reduced) .story-mac .screen-slide:first-child { opacity: 1; visibility: visible; }
+.js:not(.motion-reduced) .story-mac .story-shot { opacity: 0; visibility: hidden; }
+.js:not(.motion-reduced) .story-mac .story-shot:first-child { opacity: 1; visibility: visible; }
 
 /* no-js & reduced-motion: everything readable in normal flow */
 .no-js .story-pin, .motion-reduced .story-pin { height: auto; min-height: 0; overflow: visible; padding-top: calc(var(--nav-h) + 58px); padding-bottom: 56px; }
@@ -887,8 +912,8 @@ img { display: block; max-width: 100%; }
 .no-js .story-device, .motion-reduced .story-device { order: -1; width: min(88vw, 620px); max-width: 620px; }
 .no-js .feature-card, .motion-reduced .feature-card { order: 2; width: min(100%, 620px); margin: 0 auto; opacity: 1 !important; visibility: visible !important; transform: none !important; }
 .no-js .story-progress, .motion-reduced .story-progress { display: none; }
-.no-js .story-mac .screen-slide:not(:first-child), .motion-reduced .story-mac .screen-slide:not(:first-child) { display: none; }
-.no-js .story-mac .screen-slide:first-child, .motion-reduced .story-mac .screen-slide:first-child { opacity: 1 !important; visibility: visible !important; transform: none !important; filter: none !important; }
+.no-js .story-mac .story-shot:not(:first-child), .motion-reduced .story-mac .story-shot:not(:first-child) { display: none; }
+.no-js .story-mac .story-shot:first-child, .motion-reduced .story-mac .story-shot:first-child { opacity: 1 !important; visibility: visible !important; transform: none !important; filter: none !important; }
 
 /* CJK headline rhythm: keep phrases together and avoid very short last lines in the side cards. */
 html[lang="ja"] .feature-title, html[lang="zh-CN"] .feature-title { font-size: clamp(23px, 1.85vw, 27px); letter-spacing: -.035em; word-break: auto-phrase; }
@@ -979,7 +1004,7 @@ html[lang="ja"] .feature-title, html[lang="zh-CN"] .feature-title { font-size: c
 }
 @media (max-width: 1179px) {
   .vertical-jp { display: none; }
-  .macbook.hero-mac { width: min(68vw, 620px); }
+  .ultramock-hero { width: min(68vw, 580px); }
   .story-pin { padding-left: 24px; padding-right: 24px; }
   .story-grid { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; justify-items: center; align-content: center; gap: clamp(10px, 2vh, 22px); }
   .story-device { grid-column: 1; grid-row: 1; width: min(64vw, 500px); }
@@ -1020,7 +1045,7 @@ html[lang="ja"] .feature-title, html[lang="zh-CN"] .feature-title { font-size: c
   .hero-actions .btn { min-height: 46px; }
   .hero-meta span + span::before { display: none; }
   .hero-meta { gap: 5px 14px; }
-  .macbook.hero-mac { width: min(90vw, 520px); }
+  .ultramock-hero { width: min(100%, 520px); }
   .hero-stage { margin-top: 21px; }
   .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat { padding: 21px 14px; }
@@ -1107,7 +1132,7 @@ html[lang="ja"] .feature-title, html[lang="zh-CN"] .feature-title { font-size: c
   .hero-actions { margin-top: 14px; }
   .hero-meta { margin-top: 8px; }
   .hero-stage { margin-top: 13px; padding-bottom: 14px; }
-  .macbook.hero-mac { width: min(41vw, 590px); }
+  .ultramock-hero { width: min(39.5vw, 610px); }
   .hero-scroll { margin-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -71,7 +71,8 @@ The GitHub Pages site at **https://benzz9769.github.io/klaw/** has been rebuilt 
 
 - Japanese-minimal dark design (`#09090b`, jade and vermilion accents, Koke artwork, Japanese typographic details).
 - **English by default** on first visit, with instant switching to **ไทย / 日本語 / 中文**. The chosen language is remembered locally.
-- Apple-style scrollytelling: a hero MacBook, then a pinned MacBook whose screen changes through three HTML/CSS app scenes while feature cards slide in from the sides, followed by a free-download CTA and a short install guide.
+- Apple-style scrollytelling: a hero MacBook Pro 14" rendered in **Ultramock** on a dark emerald studio gradient, then a pinned MacBook whose screen crossfades through three rendered Klaw scenes (Sound library, Tune, Quiet settings) while feature cards slide in from the sides, followed by a free-download CTA and a short install guide.
+- The four MacBook images are WebP files in `docs/images/ultramock/`, exported from the Ultramock editor using Klaw's own interface screens. They are **Ultramock Free-plan exports**, so the visible “Made with ultramock.io” watermark is kept in the images. See [`docs/images/ultramock/CREDITS.md`](docs/images/ultramock/CREDITS.md) for the license note.
 - Built with semantic HTML, **Tailwind CSS 3.4**, **GSAP 3.15 + ScrollTrigger**, self-hosted Inter and Anuphan fonts, and local assets only. No CDN or tracking scripts.
 - Responsive layouts tested for desktop, tablet and mobile. `prefers-reduced-motion` shows a static, fully readable version with all three feature descriptions.
 
@@ -111,6 +112,7 @@ Optional asset tools:
 | `Resources/Sounds/` | 20 voice folders, `ambience/`, generated `manifest.json`, `CREDITS.md` |
 | `Resources/AppIcon.icns`, `Resources/IconSources/` | Koke app icon and master artwork |
 | `docs/` | Published GitHub Pages site (the only folder served publicly) |
+| `docs/images/ultramock/` | Four 1920×1440 WebP MacBook renders exported from Ultramock (free plan, watermark retained) |
 | `site-src/site.css` | Tailwind input and custom v3 landing-page design system |
 | `scripts/` | App build, sound generation, icon pipeline and site build |
 | `screenshots/` | Current v3 screenshots used in this README |
@@ -121,6 +123,7 @@ Optional asset tools:
 - Klaw code, original UI and Koke artwork: [MIT License](LICENSE) © 2026 benzz9769.
 - Sounds: CC0 / original synthesis. Sources, transformations and licenses are documented in [Resources/Sounds/CREDITS.md](Resources/Sounds/CREDITS.md).
 - In-app Anuphan font and website Inter font: SIL Open Font License 1.1 (`Resources/Fonts/OFL.txt`, `docs/fonts/Inter-OFL.txt`).
+- MacBook renders: exported from [Ultramock](https://www.ultramock.io/editor) on the Free plan (watermark retained); see `docs/images/ultramock/CREDITS.md`. Ultramock and its device renders remain subject to Ultramock’s terms.
 - GSAP and ScrollTrigger are bundled locally under GreenSock’s standard “no charge” license; see `docs/assets/vendor/GSAP-README.md` and https://gsap.com/standard-license.
 - Tailwind CSS is used as a build tool under the MIT License.
 

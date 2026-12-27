@@ -65,7 +65,8 @@
 
 - ธีมญี่ปุ่นมินิมอลโหมดมืด พื้นหลัง `#09090b` เน้นเขียวหยกและแดงชูโดริ มี Koke ประจำแบรนด์และรายละเอียดตัวอักษรญี่ปุ่น
 - **เปิดมาเป็นภาษาอังกฤษ** ครั้งแรก และสลับได้ทันทีเป็น **ไทย / 日本語 / 中文** โดยจำภาษาที่เลือกไว้ในเครื่อง
-- เล่าเรื่องแบบ Apple: MacBook กลางหน้าจอ แล้วปักไว้ขณะเลื่อนผ่าน 3 ช่วง หน้าจอแอปเปลี่ยนตามพร้อมการ์ดคำอธิบายเลื่อนเข้าจากด้านข้าง ก่อนเข้าสู่ส่วนดาวน์โหลดฟรีและวิธีติดตั้ง
+- เล่าเรื่องแบบ Apple: MacBook Pro 14 นิ้วเรนเดอร์ 3D ด้วย **Ultramock** บนฉากสีเขียวมรกตเข้ม แล้วปักไว้ขณะเลื่อนผ่าน 3 ช่วง โดยหน้าจอในเครื่องเปลี่ยนเป็นภาพ Sound library, Tune และ Quiet settings พร้อมการ์ดคำอธิบายเลื่อนเข้าจากด้านข้าง ก่อนเข้าสู่ส่วนดาวน์โหลดฟรีและวิธีติดตั้ง
+- ภาพ MacBook ทั้งสี่เป็นไฟล์ WebP ใน `docs/images/ultramock/` export จาก Ultramock โดยใช้หน้าจอ Klaw ของเราเอง เป็นผลงานจาก **Ultramock แผนฟรี** จึงคงลายน้ำ “Made with ultramock.io” ไว้ในภาพตามเงื่อนไข ดูรายละเอียดใน [`docs/images/ultramock/CREDITS.md`](docs/images/ultramock/CREDITS.md)
 - สร้างด้วย HTML, **Tailwind CSS 3.4**, **GSAP 3.15 + ScrollTrigger**, ฟอนต์ Inter และ Anuphan ที่โฮสต์เอง ไม่พึ่ง CDN และไม่มีสคริปต์ติดตาม
 - รองรับเดสก์ท็อป แท็บเล็ต และมือถือ รวมถึงโหมดลดการเคลื่อนไหวที่จะแสดงเนื้อหาทั้งสามช่วงแบบอ่านได้ครบ
 
@@ -104,6 +105,7 @@ open dist/Klaw.app
 | `Resources/index.html` | UI ในแอป, Koke SVG, 20 ธีม, สี่ภาษา, สะพาน WebKit |
 | `Resources/Sounds/` | 20 ชุดเสียง, `ambience/`, `manifest.json`, `CREDITS.md` |
 | `docs/` | หน้าเว็บ GitHub Pages ที่เผยแพร่จริง |
+| `docs/images/ultramock/` | ภาพ MacBook 3D จาก Ultramock 4 ภาพ ขนาด 1920×1440 (แผนฟรี คงลายน้ำ) |
 | `site-src/site.css` | ซอร์ส Tailwind และระบบดีไซน์ของหน้าเว็บ v3 |
 | `scripts/` | build แอป, สร้างเสียง, สร้างไอคอน, build เว็บ |
 | `screenshots/` | ภาพหน้าจอ v3 ที่ใช้ใน README |
@@ -113,6 +115,7 @@ open dist/Klaw.app
 
 - โค้ด Klaw, UI ต้นฉบับ และ artwork ของ Koke: [MIT License](LICENSE) © 2026 benzz9769
 - เสียง: CC0 และการสังเคราะห์ต้นฉบับ ดูแหล่งที่มาและการดัดแปลงใน [Resources/Sounds/CREDITS.md](Resources/Sounds/CREDITS.md)
+- ภาพ MacBook 3D: export จาก [Ultramock](https://www.ultramock.io/editor) แผนฟรีเมื่อ 27 ธ.ค. 2026 (คงลายน้ำ) ดู `docs/images/ultramock/CREDITS.md` และข้อกำหนดการใช้งานของ Ultramock
 - ฟอนต์ Anuphan ในแอป และ Inter บนเว็บ: SIL Open Font License 1.1 (`Resources/Fonts/OFL.txt`, `docs/fonts/Inter-OFL.txt`)
 - GSAP และ ScrollTrigger รวมมาในโปรเจกต์ภายใต้ลิขสิทธิ์มาตรฐานของ GreenSock ดู `docs/assets/vendor/GSAP-README.md` และ https://gsap.com/standard-license
 - Tailwind CSS ใช้เป็นเครื่องมือ build ภายใต้ MIT License

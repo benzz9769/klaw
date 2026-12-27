@@ -30,7 +30,7 @@
       language: 'Language', appearance: 'Appearance', light: 'Washi light', dark: 'Sumi dark'
     },
     stats: { voices: 'voices to explore', ambience: 'ambience loops', langs: 'app languages', offline: 'on-device & offline' },
-    story: { eyebrow: 'Three quiet upgrades', p1: 'Sound', p2: 'Tune', p3: 'Quiet' },
+    story: { eyebrow: 'Three quiet upgrades', macAria: 'Ultramock 3D render of Klaw on a silver MacBook Pro, showing the sound library, tune studio and quiet settings.', p1: 'Sound', p2: 'Tune', p3: 'Quiet' },
     f1: {
       kicker: '01 · Sound library', title: 'Every key finds its voice.',
       body: 'Ten keyboards, from Matcha Linear to Sumi Ink. Kumo Click for your mouse. Four nature moods and five instruments, all one click away.',
@@ -98,7 +98,7 @@
       language: 'ภาษา', appearance: 'ธีม', light: 'วาชิสว่าง', dark: 'ซูมิมืด'
     },
     stats: { voices: 'เสียงในคลังให้เลือกฟัง', ambience: 'เสียงบรรยากาศ', langs: 'ภาษาของแอป', offline: 'ทำงานในเครื่อง' },
-    story: { eyebrow: 'สามอัปเกรดสุดสงบ', p1: 'เสียง', p2: 'ปรับแต่ง', p3: 'ความเงียบ' },
+    story: { eyebrow: 'สามอัปเกรดสุดสงบ', macAria: 'ภาพเรนเดอร์ 3D ของ Klaw บน MacBook Pro สีเงินจาก Ultramock แสดงคลังเสียง ห้องปรับเสียง และการตั้งค่าโหมดเงียบ', p1: 'เสียง', p2: 'ปรับแต่ง', p3: 'ความเงียบ' },
     f1: {
       kicker: '01 · คลังเสียง', title: 'ทุกปุ่มมีเสียงของตัวเอง',
       body: 'คีย์บอร์ด 10 แบบ ตั้งแต่ Matcha Linear ถึง Sumi Ink เมาส์ Kumo Click ธรรมชาติ 4 อารมณ์ และเครื่องดนตรีอีก 5 ชิ้น อยู่แค่คลิกเดียว',
@@ -166,7 +166,7 @@
       language: '言語', appearance: '外観', light: '和紙ライト', dark: '墨ダーク'
     },
     stats: { voices: '選べる音の数', ambience: '環境音ループ', langs: 'アプリの対応言語', offline: '端末内で完結' },
-    story: { eyebrow: '三つの静かな進化', p1: 'サウンド', p2: 'チューニング', p3: '静けさ' },
+    story: { eyebrow: '三つの静かな進化', macAria: 'UltramockでレンダリングしたシルバーのMacBook Pro上のKlaw。サウンドライブラリ、チューニング、クワイエット設定を表示。', p1: 'サウンド', p2: 'チューニング', p3: '静けさ' },
     f1: {
       kicker: '01 · サウンドライブラリ', title: 'すべてのキーに、声を。',
       body: 'Matcha Linear や Sumi Ink など、10種類のキーボード。マウスには Kumo Click。4つの自然の気配と5つの楽器が、ワンクリックで呼び出せます。',
@@ -234,7 +234,7 @@
       language: '语言', appearance: '外观', light: '和纸浅色', dark: '墨色深色'
     },
     stats: { voices: '种声音等你探索', ambience: '段环境音循环', langs: '种应用语言', offline: '始终在本机运行' },
-    story: { eyebrow: '三处安静升级', p1: '声音', p2: '调音', p3: '安静' },
+    story: { eyebrow: '三处安静升级', macAria: '由 Ultramock 渲染的银色 MacBook Pro 上的 Klaw，展示声音库、调音室和安静模式设置。', p1: '声音', p2: '调音', p3: '安静' },
     f1: {
       kicker: '01 · 声音库', title: '每个按键，都有声音。',
       body: '十款键盘，从 Matcha Linear 到 Sumi Ink。鼠标也有 Kumo Click。四种自然气息与五件乐器，一键即得。',

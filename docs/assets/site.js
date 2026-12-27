@@ -107,22 +107,6 @@
   }
   document.querySelectorAll('[data-bars]').forEach(decorateBars);
 
-  // Draw the MacBook keyboard deck (purely decorative).
-  var keyRows = [14, 14, 14, 14];
-  var bottomRow = [2, 1, 5, 1, 1, 2, 2];
-  document.querySelectorAll('.mac-keys').forEach(function (deck) {
-    var frag = document.createDocumentFragment();
-    keyRows.forEach(function (count) {
-      for (var i = 0; i < count; i++) frag.appendChild(document.createElement('i'));
-    });
-    bottomRow.forEach(function (span) {
-      var key = document.createElement('i');
-      key.style.gridColumn = 'span ' + span;
-      frag.appendChild(key);
-    });
-    deck.appendChild(frag);
-  });
-
   function updateRestingMocks() {
     syncNavHeight();
   }
@@ -154,7 +138,7 @@
       .from('.hero-lead', { autoAlpha: 0, y: 17, duration: 0.66 }, '-=0.52')
       .from('.hero-actions', { autoAlpha: 0, y: 15, duration: 0.62 }, '-=0.44')
       .from('.hero-meta', { autoAlpha: 0, y: 11, duration: 0.52 }, '-=0.46')
-      .from('.hero-mac', { autoAlpha: 0, y: 42, scale: 0.972, duration: 1.02 }, '-=0.52')
+      .from('.ultramock-hero', { autoAlpha: 0, y: 42, scale: 0.972, duration: 1.02 }, '-=0.52')
       .from('.hero-scroll', { autoAlpha: 0, y: 9, duration: 0.42 }, '-=0.55');
 
     // Soft reveals for sections below the pinned story.
@@ -168,14 +152,13 @@
       );
     });
 
-    // Pinned MacBook: 3 screens + 3 descriptions over one scrubbed timeline.
+    // Pinned Ultramock MacBook: 3 rendered screens + 3 descriptions over one scrubbed timeline.
     var story = document.getElementById('story');
     var pin = story.querySelector('.story-pin');
     var cards = Array.prototype.slice.call(story.querySelectorAll('.feature-card'));
-    var slides = Array.prototype.slice.call(story.querySelectorAll('.story-mac .screen-slide'));
+    var slides = Array.prototype.slice.call(story.querySelectorAll('.story-mac .story-shot'));
     var steps = Array.prototype.slice.call(story.querySelectorAll('.progress-step'));
     var mac = story.querySelector('.story-mac');
-    var screen = story.querySelector('.story-mac .mac-screen');
     var activeAct = 0;
 
     if (cards.length === 3 && slides.length === 3) {
@@ -216,9 +199,8 @@
         }
       });
 
-      // Slight zoom into the screen while the three acts unfold.
-      tl.to(screen, { scale: 1.035, duration: 3.6 }, 0)
-        .to(mac, { scale: 1.018, duration: 3.6 }, 0)
+      // Slight zoom into the rendered MacBook while the three acts unfold.
+      tl.to(mac, { scale: 1.026, duration: 3.6 }, 0)
 
         // Act 1 -> Act 2
         .to(cards[0], { autoAlpha: 0, x: sideSign(cards[0]) * 54, duration: 0.27, ease: 'power1.in' }, 0.95)
