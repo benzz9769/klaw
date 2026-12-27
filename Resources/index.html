@@ -1,560 +1,1424 @@
 <!doctype html>
-<html lang="th">
+<html lang="th" data-mode="light" data-pack="matcha_linear">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Klaw</title>
+<title>Klaw 苔</title>
 <style>
   @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
   @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-Medium.ttf') format('truetype'); font-weight:500; font-style:normal; font-display:swap; }
   @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-SemiBold.ttf') format('truetype'); font-weight:600; font-style:normal; font-display:swap; }
   @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-Bold.ttf') format('truetype'); font-weight:700; font-style:normal; font-display:swap; }
+
   :root{
-    --bg:#0A0918; --bg2:#0F0F23; --card:#15142a; --glass:rgba(24,22,48,.52);
-    --line:rgba(255,255,255,.14); --line2:rgba(255,255,255,.06);
-    --text:#F8FAFC; --muted:#98A6BC; --accent:#6D5EF6; --accent2:#7DD3FC; --warm:#F59A6A;
-    --ok:#34D399; --warn:#F97316;
-    --r:20px;
+    --font-ui:'Anuphan','Hiragino Sans','Hiragino Sans GB','PingFang SC','Noto Sans CJK JP',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;
+    --font-jp:'Hiragino Mincho ProN','Songti SC','Noto Serif CJK JP','Yu Mincho',serif;
+    --seal:#C4472F;
+    --r:28px;
+    --accent:#6F8F3F; --accent-strong:#5A7531; --on-accent:#F8FBF2;
+    --accent-soft:#EEF4E1; --accent-glow:rgba(111,143,63,.22); --accent-rgb:111,143,63;
+    --amb-a:rgba(205,220,170,.4); --amb-b:rgba(245,241,228,.6);
+    --cap-base:#B6C98A; --cap-hi:#F0F6DB; --cap-edge:rgba(50,75,30,.22); --cap-ink:#364619; --cap-shadow:rgba(80,110,45,.25);
+    --tab-index:0;
   }
+  html[data-mode="light"]{
+    color-scheme:light;
+    --bg-top:#F7F3EA; --bg:#ECE7DB;
+    --surface:rgba(255,253,248,.82); --surface-solid:#FCFAF4;
+    --surface-2:rgba(255,252,245,.60); --surface-3:#EBE5D7;
+    --ink:#21261F; --ink-2:#454C42; --muted:#6E766B; --faint:#999F92;
+    --line:rgba(38,48,38,.09); --line-strong:rgba(38,48,38,.17);
+    --shadow:0 30px 70px rgba(52,48,35,.10), 0 2px 8px rgba(52,48,35,.04);
+    --shadow-soft:0 10px 28px rgba(52,48,35,.06);
+    --inset:inset 0 1px 0 rgba(255,255,255,.86);
+    --well:rgba(225,219,205,.52);
+    --key-bg:#FFFEFA; --key-bg2:#F2EDE2; --key-border:rgba(60,54,40,.13);
+    --key-text:#363A32; --key-hi:rgba(255,255,255,.95);
+    --key-shadow:0 2px 0 rgba(80,68,48,.14), 0 5px 10px rgba(80,68,48,.06);
+    --toggle-off:#D8D1C2;
+    --ok:#2F8068; --warn:#B5763A; --ok-soft:rgba(47,128,104,.10); --ok-line:rgba(47,128,104,.22);
+    --focus-ring:rgba(90,120,80,.22);
+    --launch-bg:#F3EFE4; --tab-bg:rgba(255,252,246,.62);
+    --grain-opacity:.055; --grain-blend:multiply;
+  }
+  html[data-mode="dark"]{
+    color-scheme:dark;
+    --bg-top:#151A16; --bg:#0A0D0B;
+    --surface:rgba(23,29,25,.84); --surface-solid:#151B17;
+    --surface-2:rgba(255,255,255,.04); --surface-3:#202720;
+    --ink:#EDF0E7; --ink-2:#CFD5C8; --muted:#98A195; --faint:#6D786E;
+    --line:rgba(255,255,255,.075); --line-strong:rgba(255,255,255,.15);
+    --shadow:0 34px 76px rgba(0,0,0,.52), 0 2px 8px rgba(0,0,0,.32);
+    --shadow-soft:0 12px 30px rgba(0,0,0,.3);
+    --inset:inset 0 1px 0 rgba(255,255,255,.05);
+    --well:rgba(5,9,7,.52);
+    --key-bg:#28312B; --key-bg2:#1B221D; --key-border:rgba(255,255,255,.075);
+    --key-text:#E8ECE2; --key-hi:rgba(255,255,255,.08);
+    --key-shadow:0 2px 0 rgba(0,0,0,.45), 0 8px 14px rgba(0,0,0,.26);
+    --toggle-off:#343D36;
+    --ok:#6FD6B0; --warn:#E8A66B; --ok-soft:rgba(111,214,176,.10); --ok-line:rgba(111,214,176,.22);
+    --focus-ring:rgba(210,230,205,.18);
+    --launch-bg:#0C100D; --tab-bg:rgba(23,30,26,.72);
+    --grain-opacity:.04; --grain-blend:overlay;
+  }
+
   *{box-sizing:border-box}
-  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--text);font-family:'Anuphan',-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--ink);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   button{font:inherit;color:inherit;background:none;border:none;padding:0;margin:0;cursor:pointer}
-  button:focus-visible,input:focus-visible,textarea:focus-visible,.keycap:focus-visible,.pack-card:focus-visible{outline:2px solid #9AA0FF;outline-offset:2px}
-  .app{position:relative;width:100%;height:100%;padding:18px 28px 22px;display:flex;flex-direction:column;background:radial-gradient(1200px 800px at 18% 8%,#1a1242 0%,#0f0f23 42%,#090816 100%);overflow:hidden}
-  /* aurora */
-  .aurora{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.9;transform:translate3d(0,0,0);will-change:transform}
-  .b1{width:560px;height:560px;left:-140px;top:-140px;background:rgba(118,72,255,.34)}
-  .b2{width:460px;height:460px;right:-40px;top:-20px;background:rgba(56,160,255,.24)}
-  .b3{width:380px;height:380px;right:140px;bottom:-80px;background:rgba(249,115,22,.16)}
-  .b4{width:340px;height:340px;left:22%;bottom:-100px;background:rgba(86,52,200,.22)}
-  .grain{position:absolute;inset:-20%;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  ::selection{background:var(--accent-soft)}
+  [hidden]{display:none !important}
+  [data-icon]{display:inline-grid;place-items:center;line-height:0;flex-shrink:0}
+  [data-icon] svg{display:block;width:1em;height:1em}
+
+  /* ---------- shell & atmosphere ---------- */
+  .app{position:relative;isolation:isolate;width:100%;height:100%;padding:12px 28px 16px;display:flex;flex-direction:column;overflow:hidden;
+    background:
+      radial-gradient(760px 520px at 2% -10%, var(--amb-a), transparent 64%),
+      radial-gradient(720px 520px at 102% 0%, var(--amb-b), transparent 60%),
+      linear-gradient(166deg, var(--bg-top), var(--bg));
+    transition:background .6s ease,color .3s ease}
+  .ambient{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+  .ambient span{position:absolute;border-radius:50%;filter:blur(74px);opacity:.55;will-change:transform}
+  .ambient .a1{width:430px;height:430px;left:-150px;top:-190px;background:var(--amb-a)}
+  .ambient .a2{width:480px;height:480px;right:-170px;top:-200px;background:var(--amb-b)}
+  .ambient .enso{left:auto;right:8%;top:auto;bottom:-280px;width:460px;height:460px;border-radius:50%;border:1px solid var(--line-strong);background:radial-gradient(circle at 45% 40%, var(--accent-soft), transparent 66%);filter:blur(2px);opacity:.5}
+  .grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--grain-opacity);mix-blend-mode:var(--grain-blend);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+    background-size:180px 180px}
   @media (prefers-reduced-motion:no-preference){
-    .b1{animation:dr1 14s ease-in-out infinite alternate}
-    .b2{animation:dr2 16s ease-in-out infinite alternate}
-    .b3{animation:dr3 12s ease-in-out infinite alternate}
+    .ambient .a1{animation:float1 22s ease-in-out infinite alternate}
+    .ambient .a2{animation:float2 28s ease-in-out infinite alternate}
+    .ambient .enso{animation:ensoBreath 14s ease-in-out infinite alternate}
   }
-  @keyframes dr1{from{transform:translate(0,0)}to{transform:translate(70px,50px)}}
-  @keyframes dr2{from{transform:translate(0,0)}to{transform:translate(-60px,60px)}}
-  @keyframes dr3{from{transform:translate(0,0)}to{transform:translate(-40px,-30px)}}
+  @keyframes float1{from{transform:translate(0,0)}to{transform:translate(44px,26px)}}
+  @keyframes float2{from{transform:translate(0,0)}to{transform:translate(-36px,30px)}}
+  @keyframes ensoBreath{from{transform:scale(1);opacity:.42}to{transform:scale(1.05);opacity:.56}}
 
-  .content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;min-height:0}
-  .header{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 8px 72px;-webkit-app-region:drag}
-  .header .no-drag,.header button{ -webkit-app-region:no-drag }
-  .brand{display:flex;align-items:center;gap:14px}
-  .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#4a3bc0,#6557e6 55%,#3b8fd9);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 28px rgba(90,70,220,.35), inset 0 1px 0 rgba(255,255,255,.35)}
-  .brand h1{margin:0;font-size:30px;font-weight:700;letter-spacing:.2px}
-  .brand p{margin:2px 0 0;font-size:13px;color:var(--muted);font-weight:500}
-  .pills{display:flex;gap:10px;align-items:center}
-  .pill{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:var(--muted);font-size:12px;font-weight:500;white-space:nowrap;backdrop-filter:blur(10px)}
-  .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px rgba(249,115,22,.8);flex-shrink:0}
-  .dot.ok{background:var(--ok);box-shadow:0 0 10px rgba(52,211,153,.8)}
-  .pill strong{color:var(--text);font-weight:600}
+  .content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;min-height:0;max-width:1240px;width:100%;margin:0 auto}
 
-  .tabbar{margin-top:10px;position:relative;display:flex;gap:6px;padding:6px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);width:fit-content;max-width:100%;backdrop-filter:blur(14px)}
-  .tab-indicator{position:absolute;top:6px;left:6px;height:calc(100% - 12px);border-radius:14px;background:linear-gradient(135deg,rgba(109,94,246,.95),rgba(72,61,170,.95));border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(90,70,220,.28);transition:transform 320ms cubic-bezier(.2,.9,.2,1), width 320ms cubic-bezier(.2,.9,.2,1);z-index:0}
-  .tab{position:relative;z-index:1;display:flex;align-items:center;gap:10px;padding:10px 16px;min-width:165px;border-radius:14px;color:var(--muted);transition:color 180ms ease, transform 160ms ease;text-align:left}
-  .tab:hover{color:var(--text)}
-  .tab.active{color:#fff}
-  .tab:active{transform:scale(.985)}
-  .tab .ticon{width:18px;height:18px;display:grid;place-items:center;flex-shrink:0}
-  .tab .tlabel{font-size:13px;font-weight:600;line-height:1.2}
-  .tab .tsub{font-size:10px;opacity:.85;margin-top:2px}
-  .tab:not(.active) .tsub{color:var(--muted)}
+  /* ---------- header ---------- */
+  .header{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 2px 62px;-webkit-app-region:drag;min-height:44px}
+  .header button,.header .no-drag{-webkit-app-region:no-drag}
+  .brand{display:flex;align-items:center;gap:8px;min-width:0;user-select:none;-webkit-user-select:none}
+  .brand-mark{width:34px;height:34px;display:grid;place-items:center;flex-shrink:0}
+  .wordmark{font-size:22px;line-height:1;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+  .hanko{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--seal);color:#FFF6EC;font-family:var(--font-jp);font-size:14px;font-weight:700;line-height:1;box-shadow:0 2px 6px rgba(150,45,25,.26);transform:rotate(-3deg);flex-shrink:0}
+  .hanko.small{width:19px;height:19px;font-size:12px;border-radius:5px;margin-left:1px;opacity:.95}
+  .header-actions{display:flex;align-items:center;gap:8px}
+  .orb{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line);background:var(--surface-2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:color .2s ease,border-color .2s ease,background .3s ease,transform .15s ease;position:relative}
+  .orb:hover{color:var(--ink);border-color:var(--line-strong);transform:translateY(-1px)}
+  .orb:active{transform:scale(.95)}
+  .orb [data-icon] svg{width:16px;height:16px}
+  .orb .slash{display:none;position:absolute;right:7px;top:7px;width:11px;height:11px;color:var(--accent-strong);pointer-events:none}
+  .orb.muted{color:var(--accent-strong);background:var(--accent-soft);border-color:transparent}
+  .orb.muted .slash{display:block}
+  .orb.active{color:var(--accent-strong);background:var(--accent-soft);border-color:transparent}
+  .orb .orb-dot{display:none;position:absolute;right:3px;bottom:3px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:1.5px solid var(--surface-solid)}
+  .orb.active .orb-dot{display:block}
+  .status-dot{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px rgba(181,118,58,.14);flex-shrink:0;transition:background .3s ease,box-shadow .3s ease}
+  .status-dot.ok{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
 
-  .page-wrap{margin-top:16px;flex:1;min-height:0;position:relative;overflow:hidden}
-  .page{display:none;height:100%;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:4px}
-  .page.active{display:block}
-  .page::-webkit-scrollbar{width:8px}
-  .page::-webkit-scrollbar-track{background:rgba(255,255,255,.03);border-radius:999px}
-  .page::-webkit-scrollbar-thumb{background:rgba(120,100,220,.35);border-radius:999px;border:1px solid rgba(255,255,255,.06)}
-  .page::-webkit-scrollbar-thumb:hover{background:rgba(120,100,220,.55)}
-  @media (prefers-reduced-motion:no-preference){
-    .page.enter{animation:pageIn 260ms cubic-bezier(.2,.8,.2,1)}
-  }
-  @keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  /* theme switch */
+  .theme-switch{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:border-color .25s ease,background .3s ease}
+  .theme-switch:hover{border-color:var(--line-strong)}
+  .theme-switch [data-icon] svg{width:14px;height:14px;color:var(--faint);transition:color .25s ease,transform .3s ease}
+  html[data-mode="light"] .theme-switch .ico-sun svg{color:var(--accent)}
+  html[data-mode="dark"] .theme-switch .ico-moon svg{color:var(--accent)}
+  .switch-track{position:relative;width:32px;height:18px;border-radius:999px;background:var(--toggle-off);transition:background .28s ease}
+  .switch-knob{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#FFFDF8;box-shadow:0 1px 4px rgba(0,0,0,.22);transition:transform .3s cubic-bezier(.2,.9,.2,1),background .25s ease}
+  html[data-mode="dark"] .switch-track{background:var(--accent)}
+  html[data-mode="dark"] .switch-knob{transform:translateX(14px);background:var(--on-accent)}
 
-  .card{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03)),var(--glass);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.10);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:var(--r);padding:18px}
-  .card h2{margin:0;font-size:18px;font-weight:650;color:var(--text)}
-  .card h3{margin:0;font-size:16px;font-weight:650;color:var(--text)}
-  .sub{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
-  .row{display:flex;align-items:center;gap:10px}
-  .space{flex:1}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:10px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:var(--text);transition:transform 160ms ease, background 160ms ease, box-shadow 160ms ease;white-space:nowrap}
-  .btn:hover{background:rgba(255,255,255,.12);transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.18)}
-  .btn:active{transform:translateY(0) scale(.98)}
-  .btn.primary{background:rgba(109,94,246,.58);border-color:rgba(140,130,255,.8)}
-  .btn.primary:hover{background:rgba(109,94,246,.78)}
-  .btn.ghost{background:transparent;border-color:rgba(255,255,255,.10);color:var(--muted)}
-  .btn.ghost:hover{color:var(--text);background:rgba(255,255,255,.06)}
+  /* ---------- tabs ---------- */
+  .tabbar{position:relative;display:inline-flex;margin-top:8px;padding:4px;border-radius:999px;background:var(--tab-bg);border:1px solid var(--line);width:fit-content;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .tab-indicator{position:absolute;top:4px;left:4px;bottom:4px;width:calc((100% - 8px) / 3);border-radius:999px;background:var(--accent);box-shadow:0 6px 16px var(--accent-glow);transition:transform .5s cubic-bezier(.22,1,.36,1),background .45s ease,box-shadow .45s ease;pointer-events:none;transform:translateX(calc(var(--tab-index) * 100%))}
+  .tab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;width:118px;padding:8px 10px;border-radius:999px;color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap;transition:color .25s ease,transform .15s ease}
+  .tab [data-icon] svg{width:16px;height:16px}
+  .tab:hover:not(.active){color:var(--ink)}
+  .tab.active{color:var(--on-accent)}
+  .tab:active{transform:scale(.98)}
 
-  .play-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;min-height:100%;align-items:stretch}
-  .left-col,.right-col{display:flex;flex-direction:column;gap:16px;min-height:0}
-  .textarea-wrap{margin-top:12px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.10);position:relative;transition:border-color 160ms ease, box-shadow 160ms ease}
-  .textarea-wrap.focused{border-color:rgba(130,120,255,.9);box-shadow:0 0 0 3px rgba(109,94,246,.2)}
-  textarea{width:100%;min-height:130px;max-height:170px;resize:none;padding:14px;background:transparent;border:none;color:var(--text);font-size:15px;line-height:1.6;font-family:'Anuphan',-apple-system,sans-serif;outline:none}
-  textarea::placeholder{color:rgba(152,166,188,.7)}
-  .hint{margin-top:10px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px}
-  .kbd{margin-top:12px;padding:10px;border-radius:16px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.06)}
-  .kbd-row{display:flex;gap:6px;margin-bottom:6px}.kbd-row:last-child{margin-bottom:0}
-  .keycap{height:40px;min-width:34px;flex:1;border-radius:9px;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.10);color:rgba(248,250,252,.92);font-size:13px;font-weight:500;display:flex;align-items:center;justify-content:center;transition:transform 120ms ease, background 120ms ease, box-shadow 120ms ease;user-select:none;-webkit-user-select:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
-  .keycap:hover{background:rgba(255,255,255,.14)}
-  .keycap:active,.keycap.pressed{background:rgba(109,94,246,.55);border-color:rgba(140,130,255,.9);transform:translateY(1px) scale(.97);box-shadow:0 0 0 2px rgba(109,94,246,.18)}
-  .keycap.wide{flex:1.4;font-size:12px}.keycap.space{flex:4}.keycap.wider{flex:1.6;font-size:12px}
+  /* ---------- sliding pages ---------- */
+  .page-wrap{margin-top:10px;flex:1;min-height:0;position:relative;overflow:hidden}
+  .pages-track{display:flex;width:300%;height:100%;will-change:transform;transition:transform .62s cubic-bezier(.22,1,.36,1)}
+  .page{width:33.333333%;height:100%;overflow-y:auto;overflow-x:hidden;padding:0 4px 10px;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+  .page::-webkit-scrollbar{width:6px}
+  .page::-webkit-scrollbar-track{background:transparent}
+  .page::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:999px}
+  #page-play{display:flex;flex-direction:column}
 
-  .viz-wrap{margin-top:12px;border-radius:14px;overflow:hidden;height:170px;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(30,27,75,.25));border:1px solid rgba(255,255,255,.06);position:relative}
+  /* ---------- shared buttons ---------- */
+  .round-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);flex-shrink:0;transition:color .2s ease,border-color .2s ease,transform .16s ease,background .3s ease}
+  .round-btn:hover{color:var(--ink);border-color:var(--line-strong);transform:translateY(-1px)}
+  .round-btn:active{transform:scale(.95)}
+  .round-btn [data-icon] svg{width:16px;height:16px}
+  .play-btn{height:40px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--on-accent);font-family:var(--font-ui);font-size:12.5px;font-weight:600;box-shadow:0 9px 20px var(--accent-glow);transition:transform .16s ease,filter .2s ease,background .45s ease,color .45s ease,box-shadow .45s ease}
+  .play-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .play-btn:active{transform:scale(.97)}
+  .play-btn [data-icon] svg{width:12px;height:12px;margin-left:1px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:12px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);transition:all .2s ease;white-space:nowrap}
+  .btn:hover{border-color:var(--line-strong);color:var(--ink);transform:translateY(-1px)}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent;box-shadow:0 6px 14px var(--accent-glow)}
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn [data-icon] svg{width:13px;height:13px}
+
+  /* ---------- play page ---------- */
+  .stage{position:relative;isolation:isolate;margin:auto;width:100%;max-width:1200px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;padding:24px 26px;border-radius:30px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow),var(--inset);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:hidden;transition:background .45s ease,border-color .45s ease}
+  .stage::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(400px 250px at 0% 0%,var(--accent-soft),transparent 70%),radial-gradient(340px 250px at 100% 100%,var(--accent-soft),transparent 72%);opacity:.55;pointer-events:none;transition:background .5s ease}
+  .voice-panel{position:relative;z-index:1;min-width:0;padding-right:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+  .hero-top{display:flex;align-items:center;gap:14px;min-width:0}
+  .mascot-wrap{position:relative;flex-shrink:0;width:clamp(104px,11.4vw,148px);aspect-ratio:1;display:grid;place-items:center}
+  .mascot-halo{position:absolute;inset:-15%;border-radius:50%;background:radial-gradient(circle at 50% 46%,var(--accent-soft) 0%,transparent 68%);filter:blur(3px);opacity:.95;transition:background .6s ease}
+  .mascot-halo::after{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid var(--line);opacity:.85}
+  .koke{position:relative;z-index:1;display:block}
+  .brand-mark.koke{width:34px;height:34px}
+  .launch-koke.koke{width:150px;height:142px}
+  #kokeMascot.koke{width:100%;height:100%}
+  .koke svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 15px 16px rgba(10,50,38,.20))}
+  .koke-eyes{transform-box:fill-box;transform-origin:center;animation:kokeBlink 5.8s infinite}
+  .koke-sprout{transform-box:view-box;transform-origin:84px 32px;animation:sproutSway 4.6s ease-in-out infinite alternate}
+  .koke-sparkles{animation:sparkle 3.8s ease-in-out infinite alternate}
+  @keyframes kokeBlink{0%,93%,100%{transform:scaleY(1)}96%,98%{transform:scaleY(.1)}}
+  @keyframes sproutSway{from{transform:rotate(-3.4deg)}to{transform:rotate(4deg)}}
+  @keyframes sparkle{from{opacity:.45}to{opacity:1}}
+  @keyframes kokeBop{0%{transform:translateY(0) scale(1)}28%{transform:translateY(5px) scale(1.035,.965)}58%{transform:translateY(-7px) scale(.985,1.02)}100%{transform:translateY(0) scale(1)}}
+  @keyframes haloPulse{0%{transform:scale(1);opacity:.9}45%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:.9}}
+  .mascot-wrap.react .koke svg{animation:kokeBop .38s cubic-bezier(.3,1.25,.5,1)}
+  .mascot-wrap.react .mascot-halo{animation:haloPulse .5s ease}
+  .voice-info{min-width:0;flex:1}
+  .hero-line{display:flex;align-items:center;gap:10px;min-width:0}
+  .hero-crest{width:38px;height:38px;border-radius:13px;flex-shrink:0;display:grid;place-items:center;color:var(--cap-ink);background:linear-gradient(145deg,var(--cap-hi),var(--cap-base));border:1px solid var(--cap-edge);box-shadow:0 8px 18px var(--cap-shadow),inset 0 1px 0 rgba(255,255,255,.55);transition:background .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease}
+  .hero-crest svg{width:20px;height:20px}
+  .hero-name{margin:0;font-size:clamp(20px,2.15vw,31px);font-weight:700;letter-spacing:-.025em;line-height:1.1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
+  .hero-meta{display:flex;align-items:center;gap:9px;margin-top:7px;min-width:0}
+  .hero-kanji{font-family:var(--font-jp);font-size:15px;font-weight:600;color:var(--accent-strong);letter-spacing:.08em;white-space:nowrap;line-height:1.2;transition:color .4s ease}
+  .hero-cat{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-cat [data-icon] svg{width:13px;height:13px;color:var(--faint)}
+
+  .viz-wrap{margin-top:12px;height:64px;border-radius:18px;overflow:hidden;background:var(--well);border:1px solid var(--line);position:relative;transition:background .45s ease}
   #viz{width:100%;height:100%;display:block}
-  .last-key{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:13px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(109,94,246,.25);border:1px solid rgba(130,120,255,.5);color:var(--text);min-width:54px;text-align:center}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-  .stat{padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
-  .stat .k{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
-  .stat .v{margin-top:8px;font-size:20px;font-weight:700;color:var(--text);line-height:1.2;word-break:break-word;font-variant-numeric:tabular-nums}
-  .note{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:var(--muted);line-height:1.6;display:flex;gap:10px}
+  .transport{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .sliders{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+  .slider-row{display:flex;align-items:center;gap:9px;min-width:0}
+  .s-icon{width:18px;height:18px;color:var(--faint);flex-shrink:0}
+  .s-icon svg{width:16px;height:16px}
+  .slider-row input[type="range"]{flex:1;min-width:0}
+  .s-val{font-size:11px;font-weight:600;color:var(--muted);min-width:24px;text-align:right;font-variant-numeric:tabular-nums}
+  input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent) var(--pct,50%),var(--toggle-off) var(--pct,50%),var(--toggle-off) 100%);outline:none;cursor:pointer;margin:0}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#FFFDF8;border:2px solid var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer;transition:transform .15s ease}
+  input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+  input[type="range"]:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
 
-  .packs-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-  .pack-card{padding:18px;border-radius:20px;cursor:pointer;transition:transform 200ms ease, box-shadow 220ms ease, border-color 220ms ease;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03)),rgba(27,27,48,.45);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.2);min-height:220px;display:flex;flex-direction:column;position:relative;overflow:hidden}
-  .pack-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(0,0,0,.28)}
-  .pack-card.selected{border-color:rgba(150,135,255,.9);box-shadow:0 0 0 1px rgba(150,135,255,.45),0 14px 34px rgba(90,70,220,.25)}
-  .pack-card .glow{position:absolute;inset:-40%;background:radial-gradient(circle at 30% 20%, rgba(140,120,255,.25), transparent 45%);opacity:0;transition:opacity 250ms ease;pointer-events:none}
-  .pack-card.selected .glow{opacity:1}
-  .pack-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-  .pack-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-  .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;color:#34D399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35)}
-  .pack-name{margin-top:14px;font-size:22px;font-weight:750;letter-spacing:.2px}
-  .pack-mood{margin-top:4px;font-size:12px;color:var(--muted)}
-  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .tag{font-size:10px;color:var(--muted);padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06)}
-  .pack-actions{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:10px}
-  .mini-switch{position:absolute;right:16px;top:78px;opacity:.55}
+  .play-panel{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .kb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
+  .last-key{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;font-weight:600;color:var(--accent-strong);background:var(--accent-soft);padding:4px 10px;border-radius:8px;min-width:40px;text-align:center;line-height:1.4;transition:background .4s ease,color .4s ease}
+  .kb-meta{display:flex;align-items:center;gap:6px}
+  .meta-item{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;padding:5px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);line-height:1.3}
+  .meta-item [data-icon] svg{width:13px;height:13px;opacity:.8}
+  .meta-toggle{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--faint);border:1px solid var(--line);background:var(--surface-2);position:relative;transition:color .2s ease,background .3s ease,border-color .2s ease,transform .15s ease}
+  .meta-toggle:hover{color:var(--ink);border-color:var(--line-strong)}
+  .meta-toggle:active{transform:scale(.94)}
+  .meta-toggle [data-icon] svg{width:15px;height:15px}
+  .meta-toggle.active{color:var(--accent-strong);background:var(--accent-soft);border-color:transparent}
+  .meta-toggle::after{content:"";position:absolute;right:2px;bottom:2px;width:6px;height:6px;border-radius:50%;background:var(--toggle-off);border:1.5px solid var(--surface-solid);transition:background .25s ease}
+  .meta-toggle.active::after{background:var(--accent)}
 
-  .settings-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;min-height:100%;align-items:start}
-  .settings-col{display:flex;flex-direction:column;gap:16px;min-height:0}
-  .perm-row{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:12px;background:rgba(255,255,255,.04);margin-top:10px}
-  .perm-icon{width:24px;font-size:18px;line-height:1;margin-top:2px;color:var(--muted)}
-  .perm-row .pt{font-size:13px;font-weight:600}.perm-row .pd{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
-  .perm-state{margin-left:auto;font-size:11px;font-weight:600;white-space:nowrap}.perm-state.ok{color:#34D399}.perm-state.no{color:var(--muted)}
-  .status-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);font-size:12px;font-weight:600}
-  .how{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)} .how .ht{font-size:12px;font-weight:600;margin-bottom:6px} .how p{margin:0;font-size:12px;color:var(--muted);line-height:1.7;white-space:pre-line}
-  .ok-note{margin-top:14px;padding:12px;border-radius:12px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.2);color:var(--text);font-size:12px;line-height:1.6;display:flex;gap:10px}
-  .toggle-row{display:flex;align-items:flex-start;gap:12px;padding:10px;border-radius:12px;background:rgba(255,255,255,.04);margin-top:10px}
-  .toggle-icon{width:22px;font-size:16px;margin-top:2px;color:var(--muted);transition:color 180ms ease, transform 180ms ease}
-  .toggle-icon.on{color:#A89BFF;transform:scale(1.05)}
-  .toggle-text{flex:1;min-width:0}.toggle-text .tt{font-size:13px;font-weight:600;color:var(--text)}.toggle-text .td{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.5}
-  .switch{position:relative;width:44px;height:26px;flex-shrink:0;margin-left:8px}
+  .kbd{margin-top:10px;padding:11px;border-radius:22px;background:var(--well);border:1px solid var(--line);box-shadow:inset 0 2px 8px rgba(60,50,30,.07);transition:background .45s ease}
+  html[data-mode="dark"] .kbd{box-shadow:inset 0 2px 10px rgba(0,0,0,.32)}
+  .kbd-row{display:flex;gap:6px;margin-bottom:6px}
+  .kbd-row:last-child{margin-bottom:0}
+  .keycap{height:clamp(38px,4.1vw,48px);min-width:24px;flex:1;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--key-bg),var(--key-bg2));border:1px solid var(--key-border);color:var(--key-text);font-family:var(--font-ui);font-size:clamp(11px,1.05vw,13px);font-weight:500;box-shadow:var(--key-shadow),inset 0 1px 0 var(--key-hi);transition:transform .1s ease,background .14s ease,color .14s ease,box-shadow .14s ease,border-color .14s ease;user-select:none;-webkit-user-select:none;padding:0 2px;touch-action:none}
+  .keycap:hover{filter:brightness(1.03);transform:translateY(-1px)}
+  .keycap:active,.keycap.pressed{background:var(--accent);color:var(--on-accent);border-color:transparent;transform:translateY(2px) scale(.975);box-shadow:inset 0 2px 4px rgba(0,0,0,.18);filter:none}
+  .keycap.wide{flex:1.45;font-size:11.5px}.keycap.space{flex:3.6}.keycap.wider{flex:1.6;font-size:11.5px}
+  .haiku-box{margin-top:12px;display:flex;align-items:center;gap:9px;padding:0 12px;height:42px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);transition:border-color .2s ease,box-shadow .2s ease,background .3s ease}
+  .haiku-box.focused{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus-ring);background:var(--surface-solid)}
+  .haiku-box>[data-icon] svg{width:15px;height:15px;color:var(--faint)}
+  .haiku-box input{flex:1;min-width:0;border:none;background:transparent;outline:none;color:var(--ink);font-family:var(--font-ui);font-size:13.5px;font-weight:400;height:100%}
+  .haiku-box input:focus-visible{outline:none}
+  .haiku-box input::placeholder{color:var(--faint)}
+  .tiny-btn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--faint);flex-shrink:0;transition:color .18s ease,background .18s ease}
+  .tiny-btn:hover{color:var(--ink);background:var(--surface-3)}
+  .tiny-btn [data-icon] svg{width:12px;height:12px}
+  .panel-foot{margin-top:10px;min-height:20px;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+  .quiet-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--accent-strong);padding:3px 9px;border-radius:999px;background:var(--accent-soft);line-height:1.3}
+  .quiet-chip [data-icon] svg{width:12px;height:12px}
+
+  /* ---------- sounds library ---------- */
+  .sounds-wrap,.settings-wrap{width:100%;max-width:1200px;margin:0 auto;padding:6px 2px 20px}
+  .sounds-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:2px 4px 0}
+  .section-title{display:flex;align-items:center;gap:9px}
+  .jp-deco{font-family:var(--font-jp);font-size:29px;line-height:1;color:var(--accent-strong);font-weight:600;opacity:.92;transition:color .4s ease}
+  .section-title h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+  .count-badge{font-size:11px;font-weight:600;color:var(--muted);padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-variant-numeric:tabular-nums}
+  .cat-row{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .cat-row::-webkit-scrollbar{display:none}
+  .cat-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;color:var(--muted);font-size:11.5px;font-weight:600;white-space:nowrap;transition:color .22s ease,background .3s ease,box-shadow .3s ease}
+  .cat-chip [data-icon] svg{width:14px;height:14px}
+  .cat-chip .n{font-size:10px;opacity:.65;font-variant-numeric:tabular-nums}
+  .cat-chip:hover{color:var(--ink)}
+  .cat-chip.active{background:var(--accent);color:var(--on-accent);box-shadow:0 4px 12px var(--accent-glow)}
+  .packs-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
+  .pack-card{position:relative;isolation:isolate;display:flex;flex-direction:column;padding:12px 13px 11px;border-radius:20px;min-height:122px;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow-soft),var(--inset);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);cursor:pointer;overflow:hidden;transition:transform .22s cubic-bezier(.2,.9,.2,1),box-shadow .25s ease,border-color .25s ease,background .35s ease}
+  .pack-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(220px 130px at 10% 0%,var(--accent-soft),transparent 72%);opacity:.44;transition:opacity .25s ease}
+  .pack-card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 16px 32px rgba(45,42,28,.11),var(--inset)}
+  html[data-mode="dark"] .pack-card:hover{box-shadow:0 18px 36px rgba(0,0,0,.36),var(--inset)}
+  .pack-card.selected{border-color:var(--accent);background:linear-gradient(170deg,var(--accent-soft),var(--surface) 78%);box-shadow:0 14px 30px var(--accent-glow),var(--inset)}
+  .pack-card.selected::before{opacity:.9}
+  .pack-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .pack-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+  .pack-art{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;position:relative;color:var(--cap-ink);background:linear-gradient(145deg,var(--cap-hi) 0%,var(--cap-base) 75%);border:1px solid var(--cap-edge);box-shadow:0 8px 16px var(--cap-shadow),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.06);transition:transform .25s ease}
+  .pack-card:hover .pack-art{transform:rotate(-3deg) scale(1.04)}
+  .pack-art svg{width:22px;height:22px;position:relative;z-index:1;display:block}
+  .pack-card.selected .pack-art::after{content:"✓";position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;border-radius:50%;background:var(--seal);color:#FFF7EC;font-size:10px;font-weight:700;display:grid;place-items:center;border:1.5px solid var(--surface-solid);line-height:1;font-family:var(--font-ui)}
+  .card-play{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:var(--faint);background:var(--surface-2);border:1px solid var(--line);transition:color .2s ease,background .3s ease,border-color .2s ease}
+  .card-play svg{width:10px;height:10px;margin-left:1px;display:block}
+  .pack-card:hover .card-play{color:var(--on-accent);background:var(--accent);border-color:transparent}
+  .pack-name{margin-top:10px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pack-sub{display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:8px;min-height:20px}
+  .wave-mini{display:flex;align-items:center;gap:2px;height:20px;color:var(--accent);opacity:.82;flex:1;min-width:0;overflow:hidden}
+  .wave-mini i{display:block;width:2px;border-radius:999px;background:currentColor;opacity:.5;flex-shrink:0}
+  .wave-mini i.hot{opacity:1}
+  .pack-cat-ico{color:var(--faint);opacity:.8;display:grid;place-items:center;flex-shrink:0}
+  .pack-cat-ico svg{width:13px;height:13px;display:block}
+
+  /* ---------- settings ---------- */
+  .settings-head{display:flex;align-items:center;gap:9px;padding:2px 4px 0;margin-bottom:14px}
+  .settings-head h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+  .settings-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:start}
+  .settings-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .setting-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px 18px;box-shadow:var(--shadow-soft),var(--inset);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .setting-head{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .setting-ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-strong);flex-shrink:0}
+  .setting-ico svg{width:15px;height:15px}
+  .setting-head h3{margin:0;font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.005em}
+  .setting-head .space{flex:1}
+  .segmented{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--well);border:1px solid var(--line);margin-top:2px}
+  .lang-btn{flex:1;padding:8px 6px;border-radius:12px;font-size:12px;font-weight:600;color:var(--muted);transition:color .22s ease,background .3s ease,box-shadow .3s ease;white-space:nowrap;font-family:var(--font-ui)}
+  .lang-btn:hover{color:var(--ink)}
+  .lang-btn.active{background:var(--accent);color:var(--on-accent);box-shadow:0 4px 12px var(--accent-glow)}
+  .toggle-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .toggle-row:last-child{border-bottom:none;padding-bottom:2px}
+  .toggle-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;color:var(--faint);background:var(--surface-2);border:1px solid var(--line);transition:color .2s ease,background .3s ease,border-color .2s ease}
+  .toggle-ico svg{width:14px;height:14px}
+  .toggle-ico.on{color:var(--accent-strong);background:var(--accent-soft);border-color:transparent}
+  .toggle-label{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--ink-2);font-family:var(--font-ui)}
+  .switch{position:relative;width:38px;height:22px;flex-shrink:0}
   .switch input{position:absolute;opacity:0;width:0;height:0}
-  .slider{position:absolute;inset:0;border-radius:999px;background:rgba(148,163,184,.35);transition:all 200ms cubic-bezier(.2,.9,.2,1);cursor:pointer}
-  .slider::after{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:white;transition:all 220ms cubic-bezier(.2,.9,.2,1);box-shadow:0 2px 5px rgba(0,0,0,.35)}
-  .switch input:checked + .slider{background:#6D5EF6}
-  .switch input:checked + .slider::after{transform:translateX(18px)}
-  .switch input:focus-visible + .slider{outline:2px solid #9AA0FF;outline-offset:2px}
-  .vol-row{display:flex;align-items:center;gap:12px;margin-top:12px}
-  input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;background:linear-gradient(90deg,#7C6CF8 0%,#7DD3FC var(--pct,72%), rgba(148,163,184,.25) var(--pct,72%), rgba(148,163,184,.25) 100%);outline:none}
-  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#F8FAFC;border:2px solid #7C6CF8;box-shadow:0 2px 6px rgba(0,0,0,.3);cursor:pointer}
-  .vol-pct{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:13px;color:var(--muted);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
-  .about-line{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
-  .about-line .aicon{width:18px;text-align:center;flex-shrink:0}
-  .mt12{margin-top:12px}.mt16{margin-top:16px}
+  .toggle-track{position:absolute;inset:0;border-radius:999px;background:var(--toggle-off);transition:background .24s cubic-bezier(.2,.9,.2,1);cursor:pointer}
+  .toggle-track::after{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#FFFDF8;transition:transform .26s cubic-bezier(.2,.9,.2,1),background .22s ease;box-shadow:0 1px 4px rgba(0,0,0,.26)}
+  .switch input:checked + .toggle-track{background:var(--accent)}
+  .switch input:checked + .toggle-track::after{transform:translateX(16px);background:var(--on-accent)}
+  .switch input:focus-visible + .toggle-track{outline:2px solid var(--accent);outline-offset:2px}
+  .status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .status-badge.ok{background:var(--ok-soft);border-color:var(--ok-line);color:var(--ok)}
+  .perm-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .perm-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);flex-shrink:0;transition:all .25s ease}
+  .perm-ico svg{width:14px;height:14px}
+  .perm-ico.ok{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+  .perm-name{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--ink-2);font-family:var(--font-ui)}
+  .perm-state{font-size:11px;font-weight:600;color:var(--faint);white-space:nowrap;font-family:var(--font-ui)}
+  .perm-state.ok{color:var(--ok)}
+  .btn-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 
-  /* launch overlay */
-  .launch{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(800px 500px at 50% 40%, rgba(60,40,120,.55), rgba(10,9,24,.96));transition:opacity 450ms ease, visibility 450ms ease}
+  /* ---------- ambience popover ---------- */
+  .amb-pop{position:absolute;top:50px;right:0;z-index:40;width:300px;padding:14px;border-radius:22px;background:var(--surface-solid);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;transform:translateY(-6px) scale(.97);transform-origin:top right;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.9,.2,1)}
+  .amb-pop.open{opacity:1;transform:none;pointer-events:auto}
+  .amb-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:10px}
+  .amb-head [data-icon]{color:var(--accent-strong)}
+  .amb-head [data-icon] svg{width:15px;height:15px}
+  .amb-scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .amb-scene{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 3px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-family:var(--font-ui);font-size:10.5px;font-weight:600;transition:color .2s ease,background .3s ease,border-color .2s ease,box-shadow .3s ease}
+  .amb-scene [data-icon] svg{width:17px;height:17px}
+  .amb-scene:hover{color:var(--ink);border-color:var(--line-strong)}
+  .amb-scene.active{background:var(--accent);border-color:transparent;color:var(--on-accent);box-shadow:0 6px 14px var(--accent-glow)}
+  .amb-volume{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+  .amb-volume [data-icon]{color:var(--faint)}
+  .amb-volume [data-icon] svg{width:15px;height:15px}
+  .amb-volume input[type="range"]{flex:1;min-width:0}
+  .amb-volume output{font-size:10.5px;font-weight:600;color:var(--muted);min-width:22px;text-align:right;font-variant-numeric:tabular-nums}
+
+  /* ---------- launch ---------- */
+  .launch{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(620px 420px at 50% 36%,var(--accent-soft),transparent 65%),var(--launch-bg);transition:opacity .55s ease,visibility .55s ease}
   .launch.hide{opacity:0;visibility:hidden;pointer-events:none}
-  .launch-inner{text-align:center;transform:translateY(0);transition:transform 600ms cubic-bezier(.2,.8,.2,1), opacity 600ms ease}
-  .launch.hide .launch-inner{transform:translateY(-8px) scale(.98);opacity:0}
-  .launch-mark{width:96px;height:96px;margin:0 auto 18px;border-radius:28px;display:grid;place-items:center;background:linear-gradient(135deg,#5a48d8,#7c6cf8 45%,#4fb6e8);box-shadow:0 20px 60px rgba(100,80,255,.45), 0 0 0 1px rgba(255,255,255,.18), inset 0 1px 0 rgba(255,255,255,.35);position:relative}
-  .launch-mark::after{content:"";position:absolute;inset:-30px;border-radius:40px;background:radial-gradient(circle, rgba(125,211,252,.35), transparent 60%);filter:blur(10px);z-index:-1}
-  .launch h2{margin:0;font-size:34px;letter-spacing:.4px}
-  .launch p{margin:8px 0 0;color:#B9C6DA;font-size:13px}
+  .launch-inner{display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateY(0);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
+  .launch.hide .launch-inner{transform:translateY(-8px) scale(.97);opacity:0}
+  .launch-koke{width:150px;height:142px}
+  .launch-word{display:flex;align-items:center;gap:9px}
+  .launch-word .wordmark{font-size:30px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
+  .launch-word .hanko{width:24px;height:24px;font-size:15px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1120px){
+    .app{padding:10px 22px 14px}
+    .header{padding-left:58px}
+    .tab{width:110px;padding:8px 8px}
+    .stage{padding:20px;gap:18px;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+    .voice-panel{padding-right:18px}
+    .hero-top{gap:11px}
+    .mascot-wrap{width:clamp(96px,11.2vw,128px)}
+    .hero-name{font-size:clamp(19px,2.35vw,26px)}
+    .packs-grid{gap:10px}
+    .pack-card{padding:11px 11px 10px}
+    .pack-name{font-size:13px}
+  }
+  @media (max-width:860px){
+    .packs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .settings-grid{grid-template-columns:1fr}
+    .stage{grid-template-columns:1fr}
+    .voice-panel{border-right:none;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:16px}
+  }
   @media (prefers-reduced-motion:reduce){
-    .launch,.launch-inner,.tab-indicator,.page.enter,.pack-card,.btn,.keycap,.toggle-icon,.slider,.slider::after{transition:none !important;animation:none !important}
+    .ambient span,.koke-eyes,.koke-sprout,.koke-sparkles,.mascot-wrap.react .koke svg,.mascot-wrap.react .mascot-halo{animation:none !important}
+    .pages-track,.tab-indicator,.pack-card,.orb,.play-btn,.round-btn,.theme-switch,.switch-knob,.toggle-track,.toggle-track::after,.launch,.launch-inner{transition:none !important}
   }
 </style>
 </head>
-
 <body>
-<div class="app">
-  <div class="aurora" aria-hidden="true">
-    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="grain"></div>
-  </div>
+<div class="app" id="app">
+  <div class="ambient" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="enso"></span></div>
+  <div class="grain" aria-hidden="true"></div>
 
   <div class="launch" id="launchOverlay" aria-hidden="true">
     <div class="launch-inner">
-      <div class="launch-mark">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="2.5" y="5.5" width="19" height="13" rx="3"/>
-          <path d="M7 14h10"/><path d="M8 8.5h.01M12 8.5h.01M16 8.5h.01"/>
-        </svg>
-      </div>
-      <h2>Klaw</h2>
-      <p>ASMR Switch Edition</p>
+      <div class="koke launch-koke" data-koke="launch"></div>
+      <div class="launch-word"><span class="wordmark">Klaw</span><span class="hanko">苔</span></div>
     </div>
   </div>
 
   <div class="content">
     <header class="header">
       <div class="brand">
-        <div class="logo" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="3"/><path d="M7 14h10"/><path d="M7.5 9h.01M10.5 9h.01M13.5 9h.01M16.5 9h.01"/></svg>
-        </div>
-        <div>
-          <h1>Klaw</h1>
-          <p>เสียงคีย์บอร์ดเชิงกลแบบ ASMR นุ่ม ลึก และสมูททุกจังหวะ</p>
-        </div>
+        <div class="brand-mark koke" data-koke="brand" aria-hidden="true"></div>
+        <span class="wordmark">Klaw</span>
+        <span class="hanko small" aria-hidden="true">苔</span>
       </div>
-      <div class="pills no-drag">
-        <div class="pill" id="permPill" aria-live="polite"><span class="dot" id="permDot"></span><span id="permPillText">กำลังตรวจสิทธิ์...</span></div>
-        <div class="pill"><span aria-hidden="true" style="display:grid;place-items:center;color:#C4B5FD"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="7" cy="18" r="2"/><circle cx="19" cy="16" r="2"/></svg></span><span>ชุดเสียง: <strong id="currentPackPill">Creamy Thock</strong></span></div>
+      <div class="header-actions no-drag">
+        <button class="orb" id="permOrb" type="button" data-tabjump="settings"><span class="status-dot" id="permDot"></span></button>
+        <button class="orb" id="muteBtn" type="button" aria-pressed="false">
+          <span data-icon="volume"></span>
+          <span class="slash" data-icon="x" aria-hidden="true"></span>
+        </button>
+        <button class="orb" id="ambBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ambPop">
+          <span data-icon="wave"></span><span class="orb-dot" aria-hidden="true"></span>
+        </button>
+        <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="false">
+          <span class="ico-sun" data-icon="sun" aria-hidden="true"></span>
+          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          <span class="ico-moon" data-icon="moon" aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
-    <nav class="tabbar no-drag" aria-label="แท็บหลัก" id="tabbar">
-      <div class="tab-indicator" id="tabIndicator"></div>
-      <button class="tab active" data-tab="play" aria-label="แท็บ เล่นเสียง ทดสอบพิมพ์" aria-selected="true">
-        <span class="ticon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-5 4 10 4-10 2 5h4"/></svg></span>
-        <span><div class="tlabel">เล่นเสียง</div><div class="tsub">ทดสอบพิมพ์</div></span>
-      </button>
-      <button class="tab" data-tab="packs" aria-label="แท็บ ชุดเสียง เลือกโทนเสียง" aria-selected="false">
-        <span class="ticon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
-        <span><div class="tlabel">ชุดเสียง</div><div class="tsub">เลือกสวิตช์</div></span>
-      </button>
-      <button class="tab" data-tab="settings" aria-label="แท็บ ตั้งค่า สิทธิ์และการทำงาน" aria-selected="false">
-        <span class="ticon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="10" cy="18" r="2" fill="currentColor" stroke="none"/></svg></span>
-        <span><div class="tlabel">ตั้งค่า</div><div class="tsub">สิทธิ์และการทำงาน</div></span>
-      </button>
+    <nav class="tabbar no-drag" id="tabbar" aria-label="Main">
+      <span class="tab-indicator" aria-hidden="true"></span>
+      <button class="tab active" type="button" role="tab" data-tab="play" aria-selected="true"><span data-icon="wave" aria-hidden="true"></span><span data-i18n="tabPlay">เล่นเสียง</span></button>
+      <button class="tab" type="button" role="tab" data-tab="sounds" aria-selected="false"><span data-icon="grid" aria-hidden="true"></span><span data-i18n="tabSounds">เสียง</span></button>
+      <button class="tab" type="button" role="tab" data-tab="settings" aria-selected="false"><span data-icon="sliders" aria-hidden="true"></span><span data-i18n="tabSettings">ตั้งค่า</span></button>
     </nav>
 
-    <div class="page-wrap">
-      <section class="page active" id="page-play">
-        <div class="play-grid">
-          <div class="left-col">
-            <div class="card">
-              <div class="row">
-                <div>
-                  <h2>ลองพิมพ์ที่นี่</h2>
-                  <p class="sub">พิมพ์แล้วได้ยินเสียงสวิตช์ทันที (ทั้งกดลงและปล่อย) แม้ยังไม่อนุญาตฟังทั่วเครื่อง</p>
-                </div>
-                <div class="space"></div>
-                <button class="btn ghost no-drag" id="clearTextBtn" aria-label="ล้างข้อความทดสอบ"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M7 6l1 13h8l1-13"/></svg> ล้าง</button>
-              </div>
-              <div class="textarea-wrap" id="taWrap">
-                <textarea id="testInput" class="no-drag" placeholder="พิมพ์อะไรสักหน่อย... แล้วฟังเสียงสวิตช์" aria-label="ช่องพิมพ์ทดสอบเสียงคีย์บอร์ด"></textarea>
-              </div>
-              <div class="hint">
-                <span aria-hidden="true" style="color:var(--muted);display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg></span>
-                <span>โฟกัสช่องพิมพ์แล้วกดคีย์ได้เลย</span>
-                <div class="space"></div>
-                <button class="btn primary no-drag" id="focusBtn" aria-label="โฟกัสช่องพิมพ์ทดสอบ">โฟกัสช่องพิมพ์</button>
-              </div>
-            </div>
+    <div class="page-wrap" id="pageWrap">
+      <div class="pages-track" id="pagesTrack">
 
-            <div class="card" style="flex:1;min-height:0;">
-              <div class="row"><div><h3>แป้นพิมพ์จำลอง</h3><p class="sub">กดปุ่มเพื่อเล่นเสียงสวิตช์แต่ละชนิดได้ทันที</p></div></div>
-              <div class="kbd no-drag" id="simKeyboard" aria-label="แป้นพิมพ์จำลอง">
-                <div class="kbd-row">
-                  <button class="keycap" data-kind="letter" data-label="Q">Q</button><button class="keycap" data-kind="letter" data-label="W">W</button><button class="keycap" data-kind="letter" data-label="E">E</button><button class="keycap" data-kind="letter" data-label="R">R</button><button class="keycap" data-kind="letter" data-label="T">T</button><button class="keycap" data-kind="letter" data-label="Y">Y</button><button class="keycap" data-kind="letter" data-label="U">U</button><button class="keycap" data-kind="letter" data-label="I">I</button><button class="keycap" data-kind="letter" data-label="O">O</button><button class="keycap" data-kind="letter" data-label="P">P</button>
+        <!-- ================= PLAY ================= -->
+        <section class="page" id="page-play" role="tabpanel">
+          <div class="stage">
+            <div class="voice-panel">
+              <div class="hero-top">
+                <div class="mascot-wrap" id="mascotWrap">
+                  <div class="mascot-halo" aria-hidden="true"></div>
+                  <div class="koke" id="kokeMascot" role="img" aria-label="Koke"></div>
                 </div>
-                <div class="kbd-row">
-                  <button class="keycap" data-kind="letter" data-label="A">A</button><button class="keycap" data-kind="letter" data-label="S">S</button><button class="keycap" data-kind="letter" data-label="D">D</button><button class="keycap" data-kind="letter" data-label="F">F</button><button class="keycap" data-kind="letter" data-label="G">G</button><button class="keycap" data-kind="letter" data-label="H">H</button><button class="keycap" data-kind="letter" data-label="J">J</button><button class="keycap" data-kind="letter" data-label="K">K</button><button class="keycap" data-kind="letter" data-label="L">L</button><button class="keycap" data-kind="punct" data-label=";">;</button>
+                <div class="voice-info">
+                  <div class="hero-line">
+                    <div class="hero-crest" id="heroArt" aria-hidden="true"></div>
+                    <h2 class="hero-name" id="heroName">Matcha Linear</h2>
+                  </div>
+                  <div class="hero-meta">
+                    <span class="hero-kanji" id="heroKanji">抹茶</span>
+                    <span class="hero-cat"><span data-icon="keyboard" id="heroCatIcon" aria-hidden="true"></span><span id="heroCat">Keyboard</span></span>
+                  </div>
                 </div>
-                <div class="kbd-row">
-                  <button class="keycap" data-kind="letter" data-label="Z">Z</button><button class="keycap" data-kind="letter" data-label="X">X</button><button class="keycap" data-kind="letter" data-label="C">C</button><button class="keycap" data-kind="letter" data-label="V">V</button><button class="keycap" data-kind="letter" data-label="B">B</button><button class="keycap" data-kind="letter" data-label="N">N</button><button class="keycap" data-kind="letter" data-label="M">M</button><button class="keycap" data-kind="punct" data-label=",">,</button><button class="keycap" data-kind="punct" data-label=".">.</button><button class="keycap" data-kind="punct" data-label="/">/</button>
-                </div>
-                <div class="kbd-row">
-                  <button class="keycap wide" data-kind="modifier" data-label="Shift">⇧ Shift</button><button class="keycap space" data-kind="space" data-label="Space">Space</button><button class="keycap wide" data-kind="backspace" data-label="Delete">⌫ Delete</button><button class="keycap wider" data-kind="enter" data-label="Return">Return ⏎</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="right-col">
-            <div class="card">
-              <div class="row">
-                <div><h3>การตอบสนองเสียง</h3><p class="sub">ขยับตามทุกคีย์ที่กดและปล่อย</p></div>
-                <div class="space"></div>
-                <div class="last-key" id="lastKey" aria-label="คีย์ล่าสุด">-</div>
               </div>
               <div class="viz-wrap"><canvas id="viz"></canvas></div>
+              <div class="transport">
+                <button class="round-btn" id="prevPackBtn" type="button" data-i18n-title="prevPack" data-i18n-aria="prevPack"><span data-icon="chevronLeft" aria-hidden="true"></span></button>
+                <button class="play-btn" id="heroPreviewBtn" type="button"><span data-icon="playFill" aria-hidden="true"></span><span data-i18n="preview">ฟังตัวอย่าง</span></button>
+                <button class="round-btn" id="nextPackBtn" type="button" data-i18n-title="nextPack" data-i18n-aria="nextPack"><span data-icon="chevronRight" aria-hidden="true"></span></button>
+              </div>
+              <div class="sliders">
+                <div class="slider-row">
+                  <span class="s-icon" data-icon="volume" data-i18n-title="volume" aria-hidden="true"></span>
+                  <input type="range" id="volume" min="0" max="100" step="1" value="72" data-i18n-aria="volume" />
+                  <output class="s-val" id="volPct">72</output>
+                </div>
+                <div class="slider-row">
+                  <span class="s-icon" data-icon="tuning" data-i18n-title="tone" aria-hidden="true"></span>
+                  <input type="range" id="tone" min="-100" max="100" step="1" value="0" data-i18n-aria="tone" />
+                  <output class="s-val" id="tonePct">0</output>
+                </div>
+              </div>
             </div>
 
-            <div class="card" style="flex:1;min-height:0;">
-              <h3>สถานะตอนนี้</h3>
-              <div class="stats">
-                <div class="stat"><div class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="7" cy="18" r="2"/><circle cx="19" cy="16" r="2"/></svg> ชุดเสียง</div><div class="v" id="statPack">Creamy Thock</div></div>
-                <div class="stat"><div class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg> จำนวนเสียง</div><div class="v" id="statCount">0</div></div>
-                <div class="stat"><div class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 1 1 4 0v6"/><path d="M13 11V7a2 2 0 1 1 4 0v7a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2l-2-3a2 2 0 0 1 3-2l1 1V9a2 2 0 1 1 4 0v2"/></svg> กดแล้ว</div><div class="v" id="statTotal">0</div></div>
-                <div class="stat"><div class="k"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 3-1.5 4.5-3 6s-1.5 3-3 3a2 2 0 0 1-2-2"/></svg> โหมดฟัง</div><div class="v" id="statMode">ทั่วเครื่อง</div></div>
+            <div class="play-panel">
+              <div class="kb-head">
+                <span class="last-key" id="lastKey" aria-live="polite">–</span>
+                <div class="kb-meta">
+                  <span class="meta-item" data-i18n-title="keyPresses"><span data-icon="hash" aria-hidden="true"></span><span id="statTotal">0</span></span>
+                  <button class="meta-toggle" id="mouseToggleBtn" type="button" aria-pressed="true" data-i18n-title="mouseLayer" data-i18n-aria="mouseLayer"><span data-icon="mouse" aria-hidden="true"></span></button>
+                </div>
               </div>
-              <div class="note">
-                <span aria-hidden="true" style="color:var(--muted);display:grid;place-items:start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
-                <span id="permNote">ปิดหน้าต่างได้เลย Klaw จะยังทำงานอยู่ในเมนูบาร์ และเล่นเสียงต่อ (ถ้าเปิดโหมดฟังทั่วเครื่องและให้สิทธิ์แล้ว)</span>
+              <div class="kbd no-drag" id="simKeyboard" data-i18n-aria="keyboardAria" role="group">
+                <div class="kbd-row">
+                  <button class="keycap" type="button" data-kind="letter" data-label="Q">Q</button><button class="keycap" type="button" data-kind="letter" data-label="W">W</button><button class="keycap" type="button" data-kind="letter" data-label="E">E</button><button class="keycap" type="button" data-kind="letter" data-label="R">R</button><button class="keycap" type="button" data-kind="letter" data-label="T">T</button><button class="keycap" type="button" data-kind="letter" data-label="Y">Y</button><button class="keycap" type="button" data-kind="letter" data-label="U">U</button><button class="keycap" type="button" data-kind="letter" data-label="I">I</button><button class="keycap" type="button" data-kind="letter" data-label="O">O</button><button class="keycap" type="button" data-kind="letter" data-label="P">P</button>
+                </div>
+                <div class="kbd-row">
+                  <button class="keycap" type="button" data-kind="letter" data-label="A">A</button><button class="keycap" type="button" data-kind="letter" data-label="S">S</button><button class="keycap" type="button" data-kind="letter" data-label="D">D</button><button class="keycap" type="button" data-kind="letter" data-label="F">F</button><button class="keycap" type="button" data-kind="letter" data-label="G">G</button><button class="keycap" type="button" data-kind="letter" data-label="H">H</button><button class="keycap" type="button" data-kind="letter" data-label="J">J</button><button class="keycap" type="button" data-kind="letter" data-label="K">K</button><button class="keycap" type="button" data-kind="letter" data-label="L">L</button><button class="keycap" type="button" data-kind="punct" data-label=";">;</button>
+                </div>
+                <div class="kbd-row">
+                  <button class="keycap" type="button" data-kind="letter" data-label="Z">Z</button><button class="keycap" type="button" data-kind="letter" data-label="X">X</button><button class="keycap" type="button" data-kind="letter" data-label="C">C</button><button class="keycap" type="button" data-kind="letter" data-label="V">V</button><button class="keycap" type="button" data-kind="letter" data-label="B">B</button><button class="keycap" type="button" data-kind="letter" data-label="N">N</button><button class="keycap" type="button" data-kind="letter" data-label="M">M</button><button class="keycap" type="button" data-kind="punct" data-label=",">,</button><button class="keycap" type="button" data-kind="punct" data-label=".">.</button><button class="keycap" type="button" data-kind="punct" data-label="/">/</button>
+                </div>
+                <div class="kbd-row">
+                  <button class="keycap wide" type="button" data-kind="modifier" data-label="Shift">⇧ Shift</button><button class="keycap space" type="button" data-kind="space" data-label="Space">Space</button><button class="keycap wide" type="button" data-kind="backspace" data-label="Delete">⌫</button><button class="keycap wider" type="button" data-kind="enter" data-label="Return">⏎</button>
+                </div>
+              </div>
+              <div class="haiku-box" id="taWrap">
+                <span data-icon="pen" aria-hidden="true"></span>
+                <input type="text" id="testInput" class="no-drag" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="haikuPlaceholder" data-i18n-aria="testInputAria" placeholder="พิมพ์เบา ๆ ที่นี่…" />
+                <button class="tiny-btn no-drag" id="clearTextBtn" type="button" data-i18n-title="clear" data-i18n-aria="clear"><span data-icon="x" aria-hidden="true"></span></button>
+              </div>
+              <div class="panel-foot">
+                <span class="quiet-chip" id="quietChip" hidden><span data-icon="moon" aria-hidden="true"></span><span data-i18n="quietBadge">เงียบอยู่</span></span>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="page" id="page-packs">
-        <div class="card">
-          <div class="row">
-            <div><h2>ชุดเสียงสวิตช์</h2><p class="sub">เลือกสวิตช์ที่ใช่ เสียงเปลี่ยนทันทีและจดจำไว้ (กดลง + ปล่อย)</p></div>
-            <div class="space"></div>
-            <button class="btn primary no-drag" id="previewBtn" aria-label="พรีวิวชุดเสียงปัจจุบัน"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg> พรีวิวชุดปัจจุบัน</button>
-          </div>
-        </div>
-        <div class="packs-grid" id="packsGrid" aria-label="รายการชุดเสียง"></div>
-        <div class="card mt16">
-          <div class="row" style="align-items:flex-start;">
-            <span aria-hidden="true" style="color:var(--muted);display:grid;place-items:start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
-            <p class="sub" style="margin:0;">เสียงมาจากแหล่ง open-source (CC0 / CC BY) ที่ตัดและปรับระดับในเครื่อง ดูเครดิตเต็มใน <code>Resources/Sounds/CREDITS.md</code> แอปทำงานออฟไลน์ 100%</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="page" id="page-settings">
-        <div class="settings-grid">
-          <div class="settings-col">
-            <div class="card">
-              <div class="row" style="align-items:flex-start;">
-                <div><h2>สิทธิ์การฟังคีย์บอร์ด</h2><p class="sub">เพื่อให้ได้ยินเสียงเวลาพิมพ์นอกแอป Klaw ต้องได้รับสิทธิ์จาก macOS</p></div>
-                <div class="space"></div>
-                <div class="status-badge" id="permBadge" aria-live="polite"><span class="dot" id="permBadgeDot"></span><span id="permBadgeText">ยังไม่อนุญาต</span></div>
+        <!-- ================= SOUNDS ================= -->
+        <section class="page" id="page-sounds" role="tabpanel">
+          <div class="sounds-wrap">
+            <div class="sounds-head">
+              <div class="section-title"><span class="jp-deco" aria-hidden="true">音</span><h2 data-i18n="soundsTitle">เสียง</h2><span class="count-badge" id="soundCount">20</span></div>
+              <div class="cat-row" id="catRow" role="tablist" data-i18n-aria="ariaGroup">
+                <button class="cat-chip active" type="button" role="tab" data-cat="all"><span data-icon="grid" aria-hidden="true"></span><span data-i18n="catAll">ทั้งหมด</span><span class="n" data-count="all">20</span></button>
+                <button class="cat-chip" type="button" role="tab" data-cat="keyboard"><span data-icon="keyboard" aria-hidden="true"></span><span data-i18n="catKeyboard">คีย์บอร์ด</span><span class="n" data-count="keyboard">10</span></button>
+                <button class="cat-chip" type="button" role="tab" data-cat="mouse"><span data-icon="mouse" aria-hidden="true"></span><span data-i18n="catMouse">เมาส์</span><span class="n" data-count="mouse">1</span></button>
+                <button class="cat-chip" type="button" role="tab" data-cat="nature"><span data-icon="leaf" aria-hidden="true"></span><span data-i18n="catNature">ธรรมชาติ</span><span class="n" data-count="nature">4</span></button>
+                <button class="cat-chip" type="button" role="tab" data-cat="instrument"><span data-icon="note" aria-hidden="true"></span><span data-i18n="catInstrument">เครื่องดนตรี</span><span class="n" data-count="instrument">5</span></button>
               </div>
-              <div class="perm-row"><div class="perm-icon" id="axIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3Z"/></svg></div><div><div class="pt">Accessibility</div><div class="pd">จำเป็นสำหรับฟังคีย์ทั่วเครื่อง (Global key monitor)</div></div><div class="perm-state no" id="axState">ต้องอนุญาต</div></div>
-              <div class="perm-row"><div class="perm-icon" id="imIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg></div><div><div class="pt">Input Monitoring</div><div class="pd">บางเครื่องอาจขอเพิ่มในหมวด Input Monitoring</div></div><div class="perm-state no" id="imState">ตรวจ/อนุญาตเพิ่ม</div></div>
-              <div class="row mt16" style="flex-wrap:wrap;">
-                <button class="btn primary no-drag" id="openAxBtn" aria-label="เปิดการตั้งค่า Accessibility">เปิดการตั้งค่า Accessibility</button>
-                <button class="btn no-drag" id="openImBtn" aria-label="เปิดการตั้งค่า Input Monitoring">เปิด Input Monitoring</button>
-                <button class="btn no-drag" id="recheckBtn" aria-label="ตรวจสถานะสิทธิ์ใหม่">ตรวจสถานะใหม่</button>
-              </div>
-              <div class="how"><div class="ht">วิธีอนุญาตแบบสั้น</div><p>1) กดปุ่มเปิดการตั้งค่า Accessibility ด้านบน (ระบบจะถามสิทธิ์)
-2) ใน System Settings > Privacy & Security > Accessibility ให้เปิดสวิตช์ให้ Klaw
-3) ถ้า macOS ถามเพิ่มใน Input Monitoring ให้เปิดด้วย
-4) กลับมาแล้วกด "ตรวจสถานะใหม่"</p></div>
-              <div class="ok-note" id="noPermNote"><span aria-hidden="true" style="color:#34D399;display:grid;place-items:start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>ตอนนี้ยังไม่อนุญาตก็ใช้งานได้: แท็บ "เล่นเสียง" ยังพิมพ์และได้ยินเสียงในแอปได้ตามปกติ</span></div>
             </div>
+            <div class="packs-grid" id="packsGrid"></div>
+          </div>
+        </section>
 
-            <div class="card">
-              <h2>พฤติกรรมเสียง</h2>
-              <div class="toggle-row"><div class="toggle-icon on" id="iconGlobal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 3-1.5 4.5-3 6s-1.5 3-3 3a2 2 0 0 1-2-2"/></svg></div><div class="toggle-text"><div class="tt">ฟังการกดคีย์ทั่วเครื่อง</div><div class="td">เล่นเสียงแม้พิมพ์ในแอปอื่น (ต้องให้สิทธิ์ Accessibility)</div></div><label class="switch" aria-label="ฟังการกดคีย์ทั่วเครื่อง"><input type="checkbox" id="toggleGlobal" checked /><span class="slider"></span></label></div>
-              <div class="toggle-row"><div class="toggle-icon" id="iconRepeat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div><div class="toggle-text"><div class="tt">เล่นเสียงเมื่อกดค้าง</div><div class="td">ถ้าปิด จะเล่นครั้งเดียวต่อการกดหนึ่งครั้ง</div></div><label class="switch" aria-label="เล่นเสียงเมื่อกดค้าง"><input type="checkbox" id="toggleRepeat" /><span class="slider"></span></label></div>
-              <div class="toggle-row"><div class="toggle-icon on" id="iconSpecial"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 0 0 0-6Z"/></svg></div><div class="toggle-text"><div class="tt">เล่นเสียงปุ่มพิเศษ</div><div class="td">เช่น Shift, Command, Option, Control</div></div><label class="switch" aria-label="เล่นเสียงปุ่มพิเศษ"><input type="checkbox" id="toggleSpecial" checked /><span class="slider"></span></label></div>
-              <div class="toggle-row"><div class="toggle-icon on" id="iconRelease"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></div><div class="toggle-text"><div class="tt">เล่นเสียงปล่อยปุ่ม (Release)</div><div class="td">เพิ่มความสมจริงแบบสวิตช์กลไก (ทั้งกดลงและปล่อย)</div></div><label class="switch" aria-label="เล่นเสียงปล่อยปุ่ม"><input type="checkbox" id="toggleRelease" checked /><span class="slider"></span></label></div>
+        <!-- ================= SETTINGS ================= -->
+        <section class="page" id="page-settings" role="tabpanel">
+          <div class="settings-wrap">
+            <div class="settings-head"><span class="jp-deco" aria-hidden="true">設</span><h2 data-i18n="settingsTitle">ตั้งค่า</h2></div>
+            <div class="settings-grid">
+              <div class="settings-col">
+                <div class="setting-card">
+                  <div class="setting-head"><span class="setting-ico" data-icon="globe" aria-hidden="true"></span><h3 data-i18n="language">ภาษา</h3></div>
+                  <div class="segmented" id="langSeg" role="radiogroup" data-i18n-aria="language">
+                    <button class="lang-btn active" type="button" role="radio" data-lang="th" aria-checked="true">ไทย</button>
+                    <button class="lang-btn" type="button" role="radio" data-lang="en" aria-checked="false">EN</button>
+                    <button class="lang-btn" type="button" role="radio" data-lang="ja" aria-checked="false">日本語</button>
+                    <button class="lang-btn" type="button" role="radio" data-lang="zh" aria-checked="false">中文</button>
+                  </div>
+                </div>
+
+                <div class="setting-card">
+                  <div class="setting-head">
+                    <span class="setting-ico" data-icon="shield" aria-hidden="true"></span>
+                    <h3 data-i18n="permissions">สิทธิ์การใช้งาน</h3>
+                    <span class="space"></span>
+                    <span class="status-badge" id="permBadge" aria-live="polite"><span id="permBadgeText">ยังไม่พร้อม</span></span>
+                  </div>
+                  <div class="perm-row">
+                    <span class="perm-ico" id="axIcon" data-icon="shield" aria-hidden="true"></span>
+                    <span class="perm-name" data-i18n="permAx">Accessibility</span>
+                    <span class="perm-state" id="axState">ยังไม่พร้อม</span>
+                  </div>
+                  <div class="perm-row" style="border-bottom:none">
+                    <span class="perm-ico" id="imIcon" data-icon="keyboard" aria-hidden="true"></span>
+                    <span class="perm-name" data-i18n="permIm">Input Monitoring</span>
+                    <span class="perm-state" id="imState">ยังไม่พร้อม</span>
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn primary" id="openAxBtn" type="button"><span data-i18n="openAx">เปิด Accessibility</span><span data-icon="external" aria-hidden="true"></span></button>
+                    <button class="btn" id="openImBtn" type="button"><span data-i18n="openIm">เปิด Input Monitoring</span><span data-icon="external" aria-hidden="true"></span></button>
+                    <button class="btn" id="recheckBtn" type="button" data-i18n-title="recheck" data-i18n-aria="recheck"><span data-icon="refresh" aria-hidden="true"></span></button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-col">
+                <div class="setting-card">
+                  <div class="setting-head"><span class="setting-ico" data-icon="sliders" aria-hidden="true"></span><h3 data-i18n="soundSection">เสียงและการฟัง</h3></div>
+                  <div class="toggle-row">
+                    <span class="toggle-ico on" id="icoGlobal" data-icon="keyboard" aria-hidden="true"></span>
+                    <span class="toggle-label" data-i18n="globalListen">ฟังคีย์ทั่วเครื่อง</span>
+                    <label class="switch"><input type="checkbox" id="toggleGlobal" checked /><span class="toggle-track"></span></label>
+                  </div>
+                  <div class="toggle-row">
+                    <span class="toggle-ico" id="icoRepeat" data-icon="repeat" aria-hidden="true"></span>
+                    <span class="toggle-label" data-i18n="repeatHold">เล่นซ้ำเมื่อกดค้าง</span>
+                    <label class="switch"><input type="checkbox" id="toggleRepeat" /><span class="toggle-track"></span></label>
+                  </div>
+                  <div class="toggle-row">
+                    <span class="toggle-ico on" id="icoSpecial" data-icon="command" aria-hidden="true"></span>
+                    <span class="toggle-label" data-i18n="specialKeys">เสียงปุ่มพิเศษ</span>
+                    <label class="switch"><input type="checkbox" id="toggleSpecial" checked /><span class="toggle-track"></span></label>
+                  </div>
+                  <div class="toggle-row">
+                    <span class="toggle-ico on" id="icoRelease" data-icon="arrowUp" aria-hidden="true"></span>
+                    <span class="toggle-label" data-i18n="releaseSounds">เสียงปล่อยปุ่ม</span>
+                    <label class="switch"><input type="checkbox" id="toggleRelease" checked /><span class="toggle-track"></span></label>
+                  </div>
+                  <div class="toggle-row">
+                    <span class="toggle-ico on" id="icoMouse" data-icon="mouse" aria-hidden="true"></span>
+                    <span class="toggle-label" data-i18n="mouseEnabled">เสียงเมาส์</span>
+                    <label class="switch"><input type="checkbox" id="toggleMouse" checked /><span class="toggle-track"></span></label>
+                  </div>
+                  <div class="toggle-row">
+                    <span class="toggle-ico on" id="icoQuiet" data-icon="moon" aria-hidden="true"></span>
+                    <span class="toggle-label" data-i18n="autoQuiet">เงียบระหว่างสาย</span>
+                    <label class="switch"><input type="checkbox" id="toggleAutoQuiet" checked /><span class="toggle-track"></span></label>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+        </section>
 
-          <div class="settings-col">
-            <div class="card">
-              <div class="row"><h2>ความดัง</h2><div class="space"></div><div class="vol-pct" id="volPct">72%</div></div>
-              <div class="vol-row">
-                <span aria-hidden="true" style="color:var(--muted);display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/></svg></span>
-                <input type="range" id="volume" min="0" max="100" value="72" aria-label="ความดังเสียงคีย์บอร์ด" />
-                <span aria-hidden="true" style="color:var(--muted);display:grid;place-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6M18.5 5.5a8 8 0 0 1 0 13"/></svg></span>
-              </div>
-              <p class="sub mt12">ปรับได้ทันทีและบันทึกค่าไว้ให้ครั้งหน้า</p>
-            </div>
+      </div>
+    </div>
 
-            <div class="card">
-              <h3>ทำงานเบื้องหลัง</h3>
-              <div class="about-line"><span class="aicon" style="color:#A89BFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span>ปิดหน้าต่างได้ Klaw จะยังทำงานในแถบเมนูบาร์ (ไอคอน keycap) และเล่นเสียงต่อ</span></div>
-              <div class="about-line"><span class="aicon" style="color:#A89BFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><span>ตั้งค่า "เริ่มเมื่อเปิดเครื่อง" ได้จากเมนูบาร์ (ค่าเริ่มต้นปิด)</span></div>
-              <div class="about-line"><span class="aicon" style="color:#A89BFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/></svg></span><span>ทำงาน local 100% ไม่มีการส่งข้อมูลออก</span></div>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div class="amb-pop" id="ambPop" role="dialog" data-i18n-aria="ambience">
+      <div class="amb-head"><span data-icon="wave" aria-hidden="true"></span><span data-i18n="ambience">บรรยากาศ</span></div>
+      <div class="amb-scenes">
+        <button class="amb-scene active" type="button" data-scene="none"><span data-icon="x" aria-hidden="true"></span><span data-i18n="ambOff">ปิด</span></button>
+        <button class="amb-scene" type="button" data-scene="rain"><span data-icon="rain" aria-hidden="true"></span><span data-i18n="ambRain">ฝน</span></button>
+        <button class="amb-scene" type="button" data-scene="stream"><span data-icon="stream" aria-hidden="true"></span><span data-i18n="ambStream">ลำธาร</span></button>
+        <button class="amb-scene" type="button" data-scene="wind"><span data-icon="wind" aria-hidden="true"></span><span data-i18n="ambWind">สายลม</span></button>
+      </div>
+      <div class="amb-volume">
+        <span data-icon="volume" aria-hidden="true"></span>
+        <input type="range" id="ambVol" min="0" max="100" step="1" value="40" data-i18n-aria="ambVolume" />
+        <output id="ambVolPct">40</output>
+      </div>
     </div>
   </div>
 </div>
 
 <script>
 (() => {
-  const state = { selectedPackId:'creamy_thock', volume:0.72, globalListenEnabled:true, playRepeatOnHold:false, playSpecialKeys:true, playReleaseSounds:true, muted:false, totalKeyCount:0, currentPackKeyCount:0, accessibilityTrusted:false, packs:[], lastKey:'-' };
-  const pulses = [];
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function send(msg){ try{ window.webkit.messageHandlers.klaw.postMessage(msg); }catch(e){ console.log('bridge unavailable',e);} }
+  'use strict';
 
-  // tabs
-  const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
-  const pages = {play:document.getElementById('page-play'), packs:document.getElementById('page-packs'), settings:document.getElementById('page-settings')};
-  const indicator = document.getElementById('tabIndicator');
-  function positionIndicator(animate=true){
-    const active = document.querySelector('.tab.active');
-    if(!active) return;
-    const r = active.getBoundingClientRect();
-    const pr = active.parentElement.getBoundingClientRect();
-    if(!animate) indicator.style.transition='none';
-    indicator.style.width = r.width+'px';
-    indicator.style.transform = `translateX(${r.left-pr.left-6}px)`;
-    if(!animate) { indicator.offsetHeight; indicator.style.transition=''; }
+  /* ============================================================
+     i18n — ไทย / English / 日本語 / 中文
+     ============================================================ */
+  const LANGS = ['th','en','ja','zh'];
+  const STR = {
+    th: {
+      tabPlay:'เล่นเสียง', tabSounds:'เสียง', tabSettings:'ตั้งค่า',
+      preview:'ฟังตัวอย่าง', prevPack:'เสียงก่อนหน้า', nextPack:'เสียงถัดไป',
+      volume:'ความดัง', tone:'โทนเสียง', keyboardAria:'แป้นพิมพ์จำลอง',
+      testInputAria:'ช่องทดสอบการพิมพ์', haikuPlaceholder:'พิมพ์เบา ๆ ที่นี่…', clear:'ล้างข้อความ',
+      keyPresses:'จำนวนครั้งที่กด', lastKey:'คีย์ล่าสุด', mouseLayer:'เสียงเมาส์', quietBadge:'เงียบอยู่',
+      themeToDark:'เปลี่ยนเป็นธีมมืด', themeToLight:'เปลี่ยนเป็นธีมสว่าง', mute:'ปิดเสียง', unmute:'เปิดเสียง',
+      ambience:'บรรยากาศ', ambOff:'ปิด', ambRain:'ฝน', ambStream:'ลำธาร', ambWind:'สายลม', ambVolume:'ระดับเสียงบรรยากาศ',
+      soundsTitle:'เสียง', catAll:'ทั้งหมด', catKeyboard:'คีย์บอร์ด', catMouse:'เมาส์', catNature:'ธรรมชาติ', catInstrument:'เครื่องดนตรี',
+      ariaChoose:'เลือกเสียง {name}', ariaUseSound:'ใช้เสียง {name} และฟังตัวอย่าง', ariaGroup:'หมวดเสียง',
+      settingsTitle:'ตั้งค่า', language:'ภาษา', permissions:'สิทธิ์การใช้งาน', soundSection:'เสียงและการฟัง',
+      globalListen:'ฟังคีย์ทั่วเครื่อง', repeatHold:'เล่นซ้ำเมื่อกดค้าง', specialKeys:'เสียงปุ่มพิเศษ',
+      releaseSounds:'เสียงปล่อยปุ่ม', mouseEnabled:'เสียงเมาส์', autoQuiet:'เงียบระหว่างสาย',
+      permReady:'พร้อมแล้ว', permNeeded:'ยังไม่พร้อม', permAx:'Accessibility', permIm:'Input Monitoring',
+      openAx:'เปิด Accessibility', openIm:'เปิด Input Monitoring', recheck:'ตรวจสอบอีกครั้ง',
+      statusReady:'พร้อมฟังทั่วเครื่อง', statusNeed:'ใช้ในแอปได้ก่อน',
+      catNames:{keyboard:'คีย์บอร์ด', mouse:'เมาส์', nature:'ธรรมชาติ', instrument:'เครื่องดนตรี'}
+    },
+    en: {
+      tabPlay:'Play', tabSounds:'Sounds', tabSettings:'Settings',
+      preview:'Preview', prevPack:'Previous sound', nextPack:'Next sound',
+      volume:'Volume', tone:'Tone', keyboardAria:'On-screen keyboard',
+      testInputAria:'Typing test field', haikuPlaceholder:'type softly here…', clear:'Clear text',
+      keyPresses:'Key presses', lastKey:'Last key', mouseLayer:'Mouse sounds', quietBadge:'Quiet',
+      themeToDark:'Switch to dark theme', themeToLight:'Switch to light theme', mute:'Mute', unmute:'Unmute',
+      ambience:'Ambience', ambOff:'Off', ambRain:'Rain', ambStream:'Stream', ambWind:'Wind', ambVolume:'Ambience volume',
+      soundsTitle:'Sounds', catAll:'All', catKeyboard:'Keyboards', catMouse:'Mouse', catNature:'Nature', catInstrument:'Instruments',
+      ariaChoose:'Choose {name}', ariaUseSound:'Use {name} and preview', ariaGroup:'Sound categories',
+      settingsTitle:'Settings', language:'Language', permissions:'Permissions', soundSection:'Sound & listening',
+      globalListen:'Listen system-wide', repeatHold:'Repeat while held', specialKeys:'Modifier keys',
+      releaseSounds:'Key release sounds', mouseEnabled:'Mouse sounds', autoQuiet:'Quiet during calls',
+      permReady:'Ready', permNeeded:'Not ready', permAx:'Accessibility', permIm:'Input Monitoring',
+      openAx:'Open Accessibility', openIm:'Open Input Monitoring', recheck:'Check again',
+      statusReady:'Listening system-wide', statusNeed:'Works inside Klaw first',
+      catNames:{keyboard:'Keyboards', mouse:'Mouse', nature:'Nature', instrument:'Instruments'}
+    },
+    ja: {
+      tabPlay:'再生', tabSounds:'音', tabSettings:'設定',
+      preview:'試聴', prevPack:'前の音', nextPack:'次の音',
+      volume:'音量', tone:'音色', keyboardAria:'画面上のキーボード',
+      testInputAria:'タイピングテスト', haikuPlaceholder:'そっと、ここに…', clear:'入力を消す',
+      keyPresses:'キー入力', lastKey:'最後のキー', mouseLayer:'マウス音', quietBadge:'静か',
+      themeToDark:'ダークテーマに切り替える', themeToLight:'ライトテーマに切り替える', mute:'ミュート', unmute:'ミュートを解除',
+      ambience:'環境音', ambOff:'オフ', ambRain:'雨', ambStream:'小川', ambWind:'風', ambVolume:'環境音の音量',
+      soundsTitle:'音の棚', catAll:'すべて', catKeyboard:'キーボード', catMouse:'マウス', catNature:'自然', catInstrument:'楽器',
+      ariaChoose:'「{name}」を選ぶ', ariaUseSound:'「{name}」を使って試聴', ariaGroup:'音のカテゴリー',
+      settingsTitle:'設定', language:'言語', permissions:'権限', soundSection:'サウンドと入力',
+      globalListen:'システム全体で聴く', repeatHold:'長押しで連打', specialKeys:'修飾キー',
+      releaseSounds:'キーを離す音', mouseEnabled:'マウス音', autoQuiet:'通話中は静かに',
+      permReady:'準備完了', permNeeded:'未設定', permAx:'アクセシビリティ', permIm:'入力監視',
+      openAx:'アクセシビリティを開く', openIm:'入力監視を開く', recheck:'再確認',
+      statusReady:'どこでも聴いています', statusNeed:'まずはアプリ内で使えます',
+      catNames:{keyboard:'キーボード', mouse:'マウス', nature:'自然', instrument:'楽器'}
+    },
+    zh: {
+      tabPlay:'播放', tabSounds:'声音', tabSettings:'设置',
+      preview:'试听', prevPack:'上一个声音', nextPack:'下一个声音',
+      volume:'音量', tone:'音色', keyboardAria:'屏幕键盘',
+      testInputAria:'打字测试输入框', haikuPlaceholder:'在这里轻轻输入…', clear:'清空文字',
+      keyPresses:'按键次数', lastKey:'最近按键', mouseLayer:'鼠标声音', quietBadge:'安静中',
+      themeToDark:'切换到深色主题', themeToLight:'切换到浅色主题', mute:'静音', unmute:'取消静音',
+      ambience:'氛围', ambOff:'关闭', ambRain:'雨', ambStream:'溪流', ambWind:'微风', ambVolume:'环境音量',
+      soundsTitle:'声音', catAll:'全部', catKeyboard:'键盘', catMouse:'鼠标', catNature:'自然', catInstrument:'乐器',
+      ariaChoose:'选择 {name}', ariaUseSound:'使用 {name} 并试听', ariaGroup:'声音分类',
+      settingsTitle:'设置', language:'语言', permissions:'权限', soundSection:'声音与监听',
+      globalListen:'全局监听按键', repeatHold:'按住时连发', specialKeys:'修饰键',
+      releaseSounds:'松键声音', mouseEnabled:'鼠标声音', autoQuiet:'通话时自动静音',
+      permReady:'已就绪', permNeeded:'未就绪', permAx:'辅助功能', permIm:'输入监控',
+      openAx:'打开辅助功能', openIm:'打开输入监控', recheck:'重新检查',
+      statusReady:'全局监听中', statusNeed:'可先在应用内使用',
+      catNames:{keyboard:'键盘', mouse:'鼠标', nature:'自然', instrument:'乐器'}
+    }
+  };
+
+  /* ============================================================
+     Icons — hand-drawn 24 px line set
+     ============================================================ */
+  const ICON_ATTRS = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+  function sakuraPaths(){
+    let out='';
+    for(const a of [0,72,144,216,288]){
+      out += `<path transform="rotate(${a} 12 12)" d="M12 12c-2-1.1-2.8-4-1.6-6.3 1.9.9 3.2 3.5 1.6 6.3Z"/>`;
+    }
+    return out + '<circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>';
   }
-  function switchTab(name){
-    tabs.forEach(t=>{ const on=t.dataset.tab===name; t.classList.toggle('active',on); t.setAttribute('aria-selected', on?'true':'false'); });
-    Object.keys(pages).forEach(k=>{ const on=k===name; pages[k].classList.toggle('active',on); if(on){ pages[k].classList.remove('enter'); void pages[k].offsetWidth; pages[k].classList.add('enter'); }});
-    positionIndicator(true);
+  const ICONS = {
+    cream:'<path d="M12 3.8c3 3.8 5.6 6.7 5.6 10a5.6 5.6 0 0 1-11.2 0c0-3.3 2.6-6.2 5.6-10Z"/><path d="M9.3 14.2c1.5 1.2 3.9 1.2 5.4 0"/>',
+    spark:'<path d="M11 3.5 12.8 9l5.5 1.8-5.5 2.1L11 18.2l-1.8-5.3-5.5-2.1L9.2 9 11 3.5Z"/><path d="m18.2 15.6.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/>',
+    tactile:'<path d="M3.4 12h3.1l2.3-5.4 5.8 10.8 2.3-5.4h3.7"/>',
+    ripple:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/>',
+    moon:'<path d="M19.8 14.4A8.2 8.2 0 0 1 9.6 4.2a8.2 8.2 0 1 0 10.2 10.2Z"/><path d="m17.2 4.6.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4Z"/>',
+    leaf:'<path d="M5 19c-.2-8 5-13.2 14-13 .3 8.7-4.6 14-13.2 13.3"/><path d="M5 19c3.2-4.7 6.7-7.4 10.5-9.4"/>',
+    ink:'<path d="M19.3 4.2c-4.5 2-8.2 6.1-9.8 11.4-1.1-.5-2.2-.7-3.4-.5.8 3.5 3.7 5 6.9 4.4 3.8-.8 6.3-4.2 6.5-8 .1-2.4 0-4.9-.2-7.3Z"/><path d="M5.2 18.8c3.4.7 6.7.5 9.8-.6" opacity=".55"/>',
+    bamboo:'<path d="M8.2 3v18M15.8 3v18M6.8 8.4h3.2M14.4 8.4h3.2M6.8 14.2h3.2M14.4 14.2h3.2"/><path d="M8.2 5.5c-1.4-.9-2.8-1.2-4.2-1M15.8 5.5c1.4-.9 2.8-1.2 4.2-1"/>',
+    fold:'<path d="M3.6 17.8 10.2 5l3.5 6.1 6.8-2.4-4.4 9.1H3.6Z"/><path d="m10.2 5 7 6.5M10.2 5 8 14.2"/>',
+    mouse:'<rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 6.4v4.2"/><path d="M6.8 10.4h10.4" opacity=".5"/>',
+    rain:'<path d="M7 14.7a4 4 0 0 1 .4-8 5.6 5.6 0 0 1 10.6 1.4 3.4 3.4 0 0 1-.4 6.6H7Z"/><path d="m8.6 17.4-1 2.7M12.5 17.4l-1 2.7M16.4 17.4l-1 2.7"/>',
+    stream:'<path d="M3 8.2c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M3 12.8c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M3 17.4c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0"/>',
+    wind:'<path d="M3 8.2h10.6a2.7 2.7 0 1 0-2.6-3.3M3 12h15.2a2.8 2.8 0 1 1-2.6 3.4M3 15.8h7.3a2.4 2.4 0 1 1-2.3 2.8"/>',
+    snow:'<path d="M12 2.8v18.4M4 7.3l16 9.4M20 7.3 4 16.7M10.1 4.4 12 6.3l1.9-1.9M10.1 19.6 12 17.7l1.9 1.9M4.4 10.2l2.5-.8-.8-2.5M19.6 13.8l-2.5.8.8 2.5M19.6 10.2l-2.5-.8.8-2.5M4.4 13.8l2.5.8-.8 2.5"/>',
+    koto:'<path d="M4 7.5h16l-2.2 10H6.2L4 7.5Z"/><path d="M7.6 7.5v10M10.8 7.5v10M14 7.5v10M17.2 7.5v10" opacity=".65"/><path d="M8.5 12.2h1.8M12.2 12.2h1.8M15.8 12.2h1.5" opacity=".8"/>',
+    shamisen:'<rect x="4.6" y="12.2" width="11" height="8" rx="4"/><path d="M13 13.4 18.8 3.6M18 3.4l3 1.2M17.6 4.2l2.6-.4M7 12.6v7.4M13.2 12.6v7.4" opacity=".85"/>',
+    fue:'<rect x="8.2" y="2.5" width="7.6" height="19" rx="3.8"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r=".9" fill="currentColor" stroke="none"/><path d="M12 3v15" opacity=".35"/>',
+    taiko:'<ellipse cx="12" cy="8.6" rx="7.2" ry="3.2"/><path d="M4.8 8.6v6c0 1.8 3.2 3.3 7.2 3.3s7.2-1.5 7.2-3.3v-6"/><path d="M8.5 19.2 6.8 21.2M15.5 19.2l1.7 2M12 5.8v1.6" opacity=".75"/>',
+    suzu:'<path d="M6.2 16.4c1.6-1.6 2.2-3.4 2.2-6.3a3.6 3.6 0 0 1 7.2 0c0 2.9.6 4.7 2.2 6.3H6.2Z"/><path d="M12 3.2v1.4"/><circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none"/><path d="M10.4 19h3.2" opacity=".7"/>',
+    playFill:'<path d="M7 4.8v14.4a1 1 0 0 0 1.5.85l12-7.2a1 1 0 0 0 0-1.7l-12-7.2A1 1 0 0 0 7 4.8Z" fill="currentColor" stroke="none"/>',
+    chevronLeft:'<path d="m15 18-6-6 6-6"/>', chevronRight:'<path d="m9 18 6-6-6-6"/>',
+    volume:'<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.4 8.7a4.8 4.8 0 0 1 0 6.6M18.4 5.8a8.8 8.8 0 0 1 0 12.4"/>',
+    tuning:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.1"/><circle cx="8" cy="17" r="2.1"/>',
+    wave:'<path d="M3 9c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M3 14.5c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18"/>',
+    shield:'<path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-5"/>',
+    keyboard:'<rect x="2" y="6" width="20" height="12" rx="2.6"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>',
+    note:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+    grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+    hash:'<path d="M4 9h16M4 15h16M10 4 8 20M16 4l-2 16"/>',
+    x:'<path d="M6 6l12 12M18 6 6 18"/>',
+    pen:'<path d="m4 20 4.2-1 10.6-10.6a2 2 0 0 0-2.8-2.8L5.4 16.2 4 20Z"/><path d="m14.5 7 2.8 2.8"/>',
+    external:'<path d="M14 4h6v6M20 4l-9 9M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/>',
+    refresh:'<path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/>',
+    sliders:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.1"/><circle cx="8" cy="17" r="2.1"/>',
+    repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    command:'<path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 0 0 0-6Z"/>',
+    arrowUp:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>'
+  };
+  function ICON(name){
+    if(name==='sakura') return `<svg ${ICON_ATTRS}>${sakuraPaths()}</svg>`;
+    return `<svg ${ICON_ATTRS}>${ICONS[name] || ICONS.cream}</svg>`;
   }
-  tabs.forEach(t=>t.addEventListener('click', ()=>switchTab(t.dataset.tab)));
-  window.addEventListener('resize', ()=>positionIndicator(false));
-  setTimeout(()=>positionIndicator(false), 50);
 
-  // typing area
-  const ta=document.getElementById('testInput'); const taWrap=document.getElementById('taWrap');
-  ta.addEventListener('focus', ()=>taWrap.classList.add('focused'));
-  ta.addEventListener('blur', ()=>taWrap.classList.remove('focused'));
-  document.getElementById('focusBtn').addEventListener('click', ()=>ta.focus());
-  document.getElementById('clearTextBtn').addEventListener('click', ()=>{ ta.value=''; ta.focus(); });
-
-  // simulated keyboard
-  function flashKey(btn){ btn.classList.add('pressed'); setTimeout(()=>btn.classList.remove('pressed'), 140); }
-  document.querySelectorAll('.keycap[data-kind]').forEach(btn=>{
-    btn.addEventListener('pointerdown', (e)=>{ e.preventDefault(); const kind=btn.dataset.kind; const label=btn.dataset.label||btn.textContent.trim(); flashKey(btn); send({type:'play',kind,label,action:'press'}); });
-    btn.addEventListener('pointerup', ()=>{ const kind=btn.dataset.kind; const label=btn.dataset.label||btn.textContent.trim(); send({type:'play',kind,label,action:'release'}); });
-    btn.addEventListener('pointerleave', ()=>{ /* no-op */ });
-  });
-
-  // packs
-  const packsGrid=document.getElementById('packsGrid');
-  function iconFor(pack){
-    const common='width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-    const icons={
-      thock:`<svg ${common}><ellipse cx="12" cy="9" rx="6.5" ry="4"/><path d="M5.5 9v3c0 2.2 2.9 4 6.5 4s6.5-1.8 6.5-4V9"/><path d="M9 8.5h6"/></svg>`,
-      clicky:`<svg ${common}><path d="M7 7l10 10M17 7 7 17"/><rect x="5" y="5" width="14" height="14" rx="3"/></svg>`,
-      tactile:`<svg ${common}><path d="M4 12h3l2-5 6 10 2-5h3"/><circle cx="12" cy="12" r="8"/></svg>`,
-      topre:`<svg ${common}><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg>`,
-      silent:`<svg ${common}><path d="M12 3s-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-6-10-6-10Z"/><path d="M9 14c1.5 1 4.5 1 6 0"/></svg>`
-    };
-    return icons[pack.icon] || icons.thock;
-  }
-  function switchMotif(color, accent){
-    return `<svg class="mini-switch" width="72" height="44" viewBox="0 0 72 44" fill="none" aria-hidden="true">
-      <defs><linearGradient id="g${color.replace('#','')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${accent}" stop-opacity=".9"/><stop offset="100%" stop-color="${color}" stop-opacity=".9"/></linearGradient></defs>
-      <rect x="10" y="20" width="52" height="14" rx="4" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.12)"/>
-      <path d="M24 20v-6l12-6 12 6v6" fill="url(#g${color.replace('#','')})" fill-opacity=".35" stroke="rgba(255,255,255,.35)"/>
-      <rect x="30" y="10" width="12" height="10" rx="3" fill="url(#g${color.replace('#','')})" stroke="rgba(255,255,255,.45)"/>
+  /* ============================================================
+     Koke — the moss-keycap spirit (original mascot)
+     ============================================================ */
+  function kokeSVG(uid){
+    return `<svg viewBox="0 0 220 208" role="img" aria-label="Koke">
+      <defs>
+        <linearGradient id="jgBody-${uid}" x1="18%" y1="4%" x2="82%" y2="100%">
+          <stop offset="0" stop-color="#D8F8E8"/><stop offset=".16" stop-color="#8DE1C4"/>
+          <stop offset=".42" stop-color="#43AE8E"/><stop offset=".72" stop-color="#1A7B64"/><stop offset="1" stop-color="#0B4B3D"/>
+        </linearGradient>
+        <radialGradient id="jgGlow-${uid}" cx="32%" cy="22%" r="62%">
+          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/><stop offset=".45" stop-color="#CFF8E4" stop-opacity=".14"/><stop offset="1" stop-color="#0C473A" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="jgTorii-${uid}" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F37154"/><stop offset=".55" stop-color="#D5432D"/><stop offset="1" stop-color="#9A2518"/>
+        </linearGradient>
+        <linearGradient id="jgMoss-${uid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#B5DD72"/><stop offset=".5" stop-color="#63AA4B"/><stop offset="1" stop-color="#245E38"/>
+        </linearGradient>
+        <linearGradient id="jgLeaf-${uid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#D9F293"/><stop offset="1" stop-color="#4F9E52"/>
+        </linearGradient>
+        <linearGradient id="jgWater-${uid}" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F2FFFB" stop-opacity=".72"/><stop offset=".55" stop-color="#9FE9D9" stop-opacity=".42"/><stop offset="1" stop-color="#54B8AA" stop-opacity=".05"/>
+        </linearGradient>
+        <filter id="jgBlur-${uid}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="jgSoft-${uid}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+        <clipPath id="jgClip-${uid}"><path d="M64 34 Q110 22 156 34 Q171 38 173 56 L184 157 Q186 179 164 183 L56 183 Q34 179 36 157 L47 56 Q49 38 64 34 Z"/></clipPath>
+      </defs>
+      <ellipse cx="110" cy="193" rx="62" ry="9.5" fill="rgba(14,40,30,.20)" filter="url(#jgBlur-${uid})"/>
+      <g class="koke-body">
+        <path d="M64 34 Q110 22 156 34 Q171 38 173 56 L184 157 Q186 179 164 183 L56 183 Q34 179 36 157 L47 56 Q49 38 64 34 Z" fill="url(#jgBody-${uid})"/>
+        <g clip-path="url(#jgClip-${uid})">
+          <ellipse cx="112" cy="188" rx="88" ry="36" fill="#062E28" opacity=".48" filter="url(#jgBlur-${uid})"/>
+          <path d="M132 36 C120 54 142 72 130 92 C118 112 140 126 132 146 C126 160 134 170 128 186" fill="none" stroke="url(#jgWater-${uid})" stroke-width="11" stroke-linecap="round"/>
+          <path d="M132 36 C120 54 142 72 130 92 C118 112 140 126 132 146 C126 160 134 170 128 186" fill="none" stroke="#F4FFFC" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 22 3 30"/>
+          <circle cx="140" cy="118" r="2.6" fill="#E7FFF8" opacity=".6"/>
+          <circle cx="124" cy="154" r="1.9" fill="#E7FFF8" opacity=".5"/>
+          <circle cx="143" cy="161" r="2.4" fill="#D7FFF3" opacity=".4"/>
+          <g>
+            <path d="M75 65 Q110 55 145 65 L148 72 Q110 63 72 72 Z" fill="#2A1510" opacity=".38" filter="url(#jgSoft-${uid})"/>
+            <path d="M76 62 Q110 52 144 62 L146 68 Q110 59 74 68 Z" fill="url(#jgTorii-${uid})"/>
+            <path d="M75 62.5 Q110 53 145 62.5" fill="none" stroke="#FFD7C6" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="85" y="75" width="50" height="6.2" rx="2.4" fill="url(#jgTorii-${uid})"/>
+            <rect x="84" y="74.5" width="52" height="1.8" rx=".9" fill="#FFB39A" opacity=".38"/>
+            <rect x="105.5" y="68" width="9" height="9" rx="1.5" fill="#B12F20"/>
+            <path d="M92.2 76 L96 106 L102.2 106 L98 76 Z" fill="url(#jgTorii-${uid})"/>
+            <path d="M127.8 76 L124 106 L117.8 106 L122 76 Z" fill="url(#jgTorii-${uid})"/>
+            <rect x="89.5" y="102.5" width="14" height="4" rx="1.6" fill="#7E1F15"/>
+            <rect x="116.5" y="102.5" width="14" height="4" rx="1.6" fill="#7E1F15"/>
+          </g>
+          <path d="M62 47 Q110 34 158 47 Q116 43 62 55 Z" fill="#FFFFFF" opacity=".36"/>
+          <ellipse cx="88" cy="58" rx="34" ry="10" fill="#FFFFFF" opacity=".14" transform="rotate(-9 88 58)" filter="url(#jgSoft-${uid})"/>
+          <ellipse cx="77" cy="145" rx="9" ry="5" fill="#FFB7A0" opacity=".34" filter="url(#jgSoft-${uid})"/>
+          <ellipse cx="143" cy="145" rx="9" ry="5" fill="#FFB7A0" opacity=".34" filter="url(#jgSoft-${uid})"/>
+          <g class="koke-eyes">
+            <rect x="84" y="124" width="13" height="20" rx="6.5" fill="#0E2C25"/>
+            <rect x="123" y="124" width="13" height="20" rx="6.5" fill="#0E2C25"/>
+            <circle cx="88" cy="130" r="2.4" fill="#FFF9E8"/><circle cx="127" cy="130" r="2.4" fill="#FFF9E8"/>
+            <circle cx="93.5" cy="137" r="1.2" fill="#9BE3C9" opacity=".8"/><circle cx="132.5" cy="137" r="1.2" fill="#9BE3C9" opacity=".8"/>
+          </g>
+          <path d="M103 148 Q110 154 117 148" fill="none" stroke="#0B2F27" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
+          <path d="M50 168 Q110 178 170 168" fill="none" stroke="#A9F2D7" stroke-width="2.4" opacity=".28" stroke-linecap="round"/>
+          <rect x="40" y="30" width="140" height="160" fill="url(#jgGlow-${uid})"/>
+        </g>
+        <path d="M64 34 Q110 22 156 34" fill="none" stroke="#ECFFF7" stroke-opacity=".65" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M39 146 L35.5 166 Q35 177 54 182" fill="none" stroke="#8EE4C3" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+        <g class="koke-moss">
+          <path d="M48 58 C45 45 57 34 72 33 C76 27 89 27 94 34 C105 31 114 39 111 48 C105 55 93 55 86 53 C77 59 63 61 55 67 C51 67 48 63 48 58 Z" fill="url(#jgMoss-${uid})"/>
+          <circle cx="61" cy="47" r="4" fill="#C7E889" opacity=".62"/><circle cx="77" cy="40" r="4.8" fill="#A5D36A" opacity=".58"/>
+          <circle cx="94" cy="42" r="3.6" fill="#D3ED97" opacity=".5"/><circle cx="67" cy="55" r="3" fill="#2E7040" opacity=".45"/>
+          <circle cx="87" cy="48" r="2.5" fill="#2E7040" opacity=".4"/>
+          <path d="M160 158 C171 152 182 160 181 171 C176 179 163 181 155 176 C150 171 153 162 160 158 Z" fill="url(#jgMoss-${uid})" opacity=".9"/>
+          <circle cx="168" cy="163" r="2.8" fill="#C7E889" opacity=".55"/><circle cx="162" cy="172" r="1.8" fill="#2E7040" opacity=".4"/>
+        </g>
+        <g class="koke-sprout">
+          <path d="M84 32 C83 22 86 14 92 8" fill="none" stroke="#6AAE55" stroke-width="3" stroke-linecap="round"/>
+          <path d="M88 17 C97 8 109 10 112 14 C105 22 95 23 88 17 Z" fill="url(#jgLeaf-${uid})"/>
+          <path d="M86 23 C76 15 66 16 61 20 C68 27 78 28 86 23 Z" fill="url(#jgLeaf-${uid})" opacity=".9"/>
+        </g>
+        <g class="koke-sparkles" fill="#FFF7D6">
+          <path d="M150 54l1.4 4 4 1.4-4 1.4-1.4 4-1.4-4-4-1.4 4-1.4Z" opacity=".85"/>
+          <circle cx="62" cy="112" r="1.7" opacity=".5"/><circle cx="157" cy="122" r="1.4" opacity=".5"/>
+        </g>
+      </g>
     </svg>`;
   }
+
+  /* ============================================================
+     Palettes & pack data (20 voices)
+     ============================================================ */
+  const PACK_SPECS = {
+    creamy_thock:{accent:'#A56A35',capBase:'#E7C9A8',capHi:'#FFF0DC',capInk:'#4A3421'},
+    cherry_blue:{accent:'#2F7DD1',capBase:'#7FB8F5',capHi:'#DCEBFF',capInk:'#12325C'},
+    brown_tactile:{accent:'#986647',capBase:'#C99573',capHi:'#F6E3D3',capInk:'#3F2617'},
+    topre_depth:{accent:'#6955D4',capBase:'#A99CEB',capHi:'#ECE8FF',capInk:'#2A205F'},
+    silent_cream:{accent:'#5F8478',capBase:'#B8D2C8',capHi:'#EFF8F4',capInk:'#2B463D'},
+    matcha_linear:{accent:'#6F8F3F',capBase:'#B6C98A',capHi:'#F0F6DB',capInk:'#364619'},
+    sakura_clicky:{accent:'#C45E7A',capBase:'#F0B7C7',capHi:'#FFE8EE',capInk:'#692B3E'},
+    sumi_ink:{accent:'#3F4A58',capBase:'#5C6977',capHi:'#B9C3CD',capInk:'#18202A',on:'#F7F9FB'},
+    take_bamboo:{accent:'#3C7B6C',capBase:'#8FC7B2',capHi:'#E3F4EA',capInk:'#1F4A3E'},
+    washi_origami:{accent:'#4E6A8E',capBase:'#D6DCE6',capHi:'#F6F8FB',capInk:'#2E3D52'},
+    kumo_click:{accent:'#5B6E8C',capBase:'#B8C2D2',capHi:'#F0F3F8',capInk:'#2D394D'},
+    ame_rain:{accent:'#357A9C',capBase:'#9BC7D9',capHi:'#E8F4F8',capInk:'#1F4354'},
+    kawa_stream:{accent:'#2C8E8A',capBase:'#8CD4CE',capHi:'#E6F7F5',capInk:'#164C49'},
+    kaze_wind:{accent:'#5D859B',capBase:'#C5D6DD',capHi:'#F0F6F8',capInk:'#2C4450'},
+    yuki_snow:{accent:'#7B8FB8',capBase:'#CAD7EE',capHi:'#F6F9FF',capInk:'#2E3B58'},
+    koto:{accent:'#A64B38',capBase:'#E1B38A',capHi:'#F9E5CE',capInk:'#512A1C'},
+    shamisen:{accent:'#8C4C5E',capBase:'#D9A6B0',capHi:'#F8E5E8',capInk:'#4A2430'},
+    fue:{accent:'#748A4C',capBase:'#CDD8A7',capHi:'#F2F6DF',capInk:'#384222'},
+    taiko:{accent:'#A8502F',capBase:'#DDA27C',capHi:'#F8E2D0',capInk:'#522919'},
+    suzu:{accent:'#B38A3A',capBase:'#E8D39A',capHi:'#FCF4DA',capInk:'#53401A'}
+  };
+  const PACK_KANJI = {creamy_thock:'濃',cherry_blue:'桜',brown_tactile:'胡桃',topre_depth:'静',silent_cream:'月',matcha_linear:'抹茶',sakura_clicky:'桜',sumi_ink:'墨',take_bamboo:'竹',washi_origami:'和紙',kumo_click:'鼠',ame_rain:'雨',kawa_stream:'川',kaze_wind:'風',yuki_snow:'雪',koto:'琴',shamisen:'三味線',fue:'笛',taiko:'太鼓',suzu:'鈴'};
+  const FALLBACK_PACKS = [
+    {id:'creamy_thock',name:'Creamy Thock',category:'keyboard',icon:'cream'},
+    {id:'cherry_blue',name:'Cherry Blue',category:'keyboard',icon:'spark'},
+    {id:'brown_tactile',name:'MX Brown Tactile',category:'keyboard',icon:'tactile'},
+    {id:'topre_depth',name:'Topre Deep',category:'keyboard',icon:'ripple'},
+    {id:'silent_cream',name:'Silent ASMR',category:'keyboard',icon:'moon'},
+    {id:'matcha_linear',name:'Matcha Linear',category:'keyboard',icon:'leaf'},
+    {id:'sakura_clicky',name:'Sakura Clicky',category:'keyboard',icon:'sakura'},
+    {id:'sumi_ink',name:'Sumi Ink',category:'keyboard',icon:'ink'},
+    {id:'take_bamboo',name:'Take Bamboo',category:'keyboard',icon:'bamboo'},
+    {id:'washi_origami',name:'Washi Origami',category:'keyboard',icon:'fold'},
+    {id:'kumo_click',name:'Kumo Click',category:'mouse',icon:'mouse'},
+    {id:'ame_rain',name:'Ame Rain',category:'nature',icon:'rain'},
+    {id:'kawa_stream',name:'Kawa Stream',category:'nature',icon:'stream'},
+    {id:'kaze_wind',name:'Kaze Wind',category:'nature',icon:'wind'},
+    {id:'yuki_snow',name:'Yuki Snow',category:'nature',icon:'snow'},
+    {id:'koto',name:'Koto',category:'instrument',icon:'koto'},
+    {id:'shamisen',name:'Shamisen',category:'instrument',icon:'shamisen'},
+    {id:'fue',name:'Fue',category:'instrument',icon:'fue'},
+    {id:'taiko',name:'Taiko',category:'instrument',icon:'taiko'},
+    {id:'suzu',name:'Suzu',category:'instrument',icon:'suzu'}
+  ];
+
+  function hexToRgb(hex){
+    const h = hex.replace('#','');
+    const full = h.length===3 ? h.split('').map(c=>c+c).join('') : h;
+    return [parseInt(full.slice(0,2),16), parseInt(full.slice(2,4),16), parseInt(full.slice(4,6),16)];
+  }
+  function rgbToHex(r,g,b){ return '#' + [r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join(''); }
+  function mix(a,b,t){ const A=hexToRgb(a), B=hexToRgb(b); return rgbToHex(A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t, A[2]+(B[2]-A[2])*t); }
+  function rgba(hex,a){ const [r,g,b]=hexToRgb(hex); return `rgba(${r},${g},${b},${a})`; }
+  function rgbStr(hex){ const [r,g,b]=hexToRgb(hex); return `${r},${g},${b}`; }
+  function buildPalette(spec){
+    const {accent, capBase, capHi, capInk} = spec;
+    const lightOn = spec.on || '#FFFDF8';
+    const darkAccent = mix(accent, '#FFFFFF', .38);
+    const light = {
+      accent, strong: mix(accent, '#000000', .17), on: lightOn,
+      soft: mix(accent, '#FFF9EF', .86), glow: rgba(accent, .22), rgb: rgbStr(accent),
+      ambA: rgba(mix(accent, '#FFF5E2', .45), .42), ambB: rgba(mix(capHi, '#FFFDF5', .2), .60),
+      capBase, capHi, capEdge: rgba(mix(accent, '#000000', .35), .22), capInk, capShadow: rgba(mix(accent, '#3A2A16', .5), .25)
+    };
+    const dark = {
+      accent: darkAccent, strong: mix(accent, '#FFFFFF', .5), on: mix(accent, '#0B0E0C', .82),
+      soft: rgba(darkAccent, .15), glow: rgba(darkAccent, .18), rgb: rgbStr(darkAccent),
+      ambA: rgba(accent, .22), ambB: rgba(capHi, .05),
+      capBase: mix(capBase, '#000000', .24), capHi: mix(capHi, '#000000', .16),
+      capEdge: rgba(mix(capHi, '#FFFFFF', .2), .25), capInk: mix(capInk, '#000000', .12), capShadow: 'rgba(0,0,0,.42)'
+    };
+    return {light, dark};
+  }
+  const PALETTES = {};
+  for(const [id,spec] of Object.entries(PACK_SPECS)) PALETTES[id] = buildPalette(spec);
+
+  /* ============================================================
+     State & helpers
+     ============================================================ */
+  const root = document.documentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+  const MODE_KEY = 'klaw.v3.themeMode';
+  function readStore(key, fallback){ try { return localStorage.getItem(key) ?? fallback; } catch(e){ return fallback; } }
+  function writeStore(key, val){ try { localStorage.setItem(key, val); } catch(e){} }
+  function send(msg){ try { window.webkit.messageHandlers.klaw.postMessage(msg); } catch(e){} }
+
+  const state = {
+    selectedPackId:'matcha_linear', volume:.72, tone:0, globalListenEnabled:true, playRepeatOnHold:false,
+    playSpecialKeys:true, playReleaseSounds:true, mouseSoundEnabled:true, autoQuietInCalls:true,
+    callQuietActive:false, ambienceScene:'none', ambienceVolume:.4, muted:false,
+    totalKeyCount:0, totalMouseCount:0, currentPackKeyCount:0, accessibilityTrusted:false,
+    packs: FALLBACK_PACKS.slice(), lastKey:'–',
+    mode: readStore(MODE_KEY, 'light') === 'dark' ? 'dark' : 'light',
+    lang: LANGS.includes(readStore('klaw.lang','th')) ? readStore('klaw.lang','th') : 'th',
+    category:'keyboard', tab:'play'
+  };
+  function t(key, vars){
+    const dict = STR[state.lang] || STR.en;
+    let s = dict[key];
+    if(s === undefined) s = STR.en[key] ?? key;
+    if(typeof s === 'string' && vars){ for(const k of Object.keys(vars)) s = s.replace('{'+k+'}', vars[k]); }
+    return s;
+  }
+  function paletteFor(id, mode){ const p = PALETTES[id] || PALETTES.matcha_linear; return p[mode] || p.light; }
+  function packById(id){ return state.packs.find(p=>p.id===id) || FALLBACK_PACKS.find(p=>p.id===id) || FALLBACK_PACKS[5]; }
+  function currentPack(){ return packById(state.selectedPackId); }
+  function catIcon(cat){ return cat==='keyboard' ? 'keyboard' : cat==='mouse' ? 'mouse' : cat==='nature' ? 'leaf' : 'note'; }
+  function catName(cat){ return (STR[state.lang].catNames && STR[state.lang].catNames[cat]) || cat; }
+  function iconFor(pack){ return ICON(pack.icon || 'cream'); }
+
+  /* ---------- theme ---------- */
+  let vizRGB = [111,143,63];
+  function applyThemeColors(){
+    const mode = state.mode === 'dark' ? 'dark' : 'light';
+    root.dataset.mode = mode;
+    root.dataset.pack = state.selectedPackId;
+    const p = paletteFor(state.selectedPackId, mode);
+    const map = {'--accent':'accent','--accent-strong':'strong','--on-accent':'on','--accent-soft':'soft','--accent-glow':'glow','--accent-rgb':'rgb','--amb-a':'ambA','--amb-b':'ambB','--cap-base':'capBase','--cap-hi':'capHi','--cap-edge':'capEdge','--cap-ink':'capInk','--cap-shadow':'capShadow'};
+    for(const k of Object.keys(map)) root.style.setProperty(k, p[map[k]]);
+    vizRGB = p.rgb.split(',').map(n=>parseInt(n.trim(),10));
+    const tt = $('themeToggle');
+    tt.setAttribute('aria-checked', mode==='dark' ? 'true' : 'false');
+    const label = t(mode==='dark' ? 'themeToLight' : 'themeToDark');
+    tt.title = label; tt.setAttribute('aria-label', label);
+  }
+  function applyMode(mode, notify=true){
+    state.mode = mode === 'dark' ? 'dark' : 'light';
+    writeStore(MODE_KEY, state.mode);
+    applyThemeColors();
+    renderPacks();
+    syncUI();
+    if(notify) send({type:'setAppearance', mode:state.mode});
+  }
+  $('themeToggle').addEventListener('click', ()=>applyMode(state.mode === 'dark' ? 'light' : 'dark'));
+
+  /* ---------- language ---------- */
+  function applyLanguage(lang){
+    state.lang = LANGS.includes(lang) ? lang : 'th';
+    writeStore('klaw.lang', state.lang);
+    root.lang = state.lang;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-title]').forEach(el=>{ el.title = t(el.dataset.i18nTitle); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{ el.placeholder = t(el.dataset.i18nPlaceholder); });
+    document.querySelectorAll('#langSeg .lang-btn').forEach(b=>{ const on = b.dataset.lang === state.lang; b.classList.toggle('active', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
+    renderPacks(); syncUI(); applyThemeColors();
+  }
+  document.querySelectorAll('#langSeg .lang-btn').forEach(b=>b.addEventListener('click', ()=>applyLanguage(b.dataset.lang)));
+
+  /* ---------- tabs & sliding pages ---------- */
+  const TAB_ORDER = ['play','sounds','settings'];
+  const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
+  const track = $('pagesTrack');
+  function switchTab(name){
+    if(!TAB_ORDER.includes(name)) return;
+    state.tab = name;
+    const idx = TAB_ORDER.indexOf(name);
+    tabs.forEach(tb=>{ const on = tb.dataset.tab === name; tb.classList.toggle('active', on); tb.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    $('tabbar').style.setProperty('--tab-index', idx);
+    track.style.transform = `translate3d(-${idx * 100 / 3}%,0,0)`;
+    if(name === 'play') requestAnimationFrame(resizeCanvas);
+  }
+  tabs.forEach(tb=>tb.addEventListener('click', ()=>switchTab(tb.dataset.tab)));
+  $('permOrb').addEventListener('click', ()=>switchTab('settings'));
+  // horizontal trackpad swipe switches pages like a rail
+  let wheelAcc = 0, wheelLock = false;
+  $('pageWrap').addEventListener('wheel', ev=>{
+    if(Math.abs(ev.deltaX) <= Math.abs(ev.deltaY) || Math.abs(ev.deltaX) < 4) return;
+    if(wheelLock) return;
+    wheelAcc += ev.deltaX;
+    if(Math.abs(wheelAcc) > 72){
+      const idx = TAB_ORDER.indexOf(state.tab);
+      const next = Math.max(0, Math.min(TAB_ORDER.length - 1, idx + (wheelAcc > 0 ? 1 : -1)));
+      if(next !== idx){ switchTab(TAB_ORDER[next]); wheelLock = true; setTimeout(()=>{ wheelLock = false; }, 700); }
+      wheelAcc = 0;
+    }
+  }, {passive:true});
+
+  /* ---------- typing notebook ---------- */
+  const ta = $('testInput'), taWrap = $('taWrap');
+  ta.addEventListener('focus', ()=>taWrap.classList.add('focused'));
+  ta.addEventListener('blur', ()=>taWrap.classList.remove('focused'));
+  $('clearTextBtn').addEventListener('click', ()=>{ ta.value=''; ta.focus(); });
+
+  /* ---------- on-screen keyboard ---------- */
+  const keycaps = Array.from(document.querySelectorAll('.keycap[data-kind]'));
+  keycaps.forEach(btn=>{
+    const down = ev=>{
+      ev.preventDefault();
+      const kind = btn.dataset.kind, label = btn.dataset.label || btn.textContent.trim();
+      btn.classList.add('pressed');
+      send({type:'play', kind, label, action:'press'});
+      try { btn.setPointerCapture(ev.pointerId); } catch(e){}
+    };
+    const up = ()=>{
+      if(!btn.classList.contains('pressed')) return;
+      btn.classList.remove('pressed');
+      send({type:'play', kind:btn.dataset.kind, label:btn.dataset.label || btn.textContent.trim(), action:'release'});
+    };
+    btn.addEventListener('pointerdown', down);
+    btn.addEventListener('pointerup', up);
+    btn.addEventListener('pointercancel', up);
+    btn.addEventListener('lostpointercapture', up);
+  });
+
+  /* ---------- sound cards ---------- */
+  const packsGrid = $('packsGrid');
+  function waveFor(pack){
+    let seed = 0; for(const ch of String(pack.id)) seed += ch.charCodeAt(0);
+    const bars = [];
+    for(let i=0;i<22;i++){
+      const env = Math.sin((i+1)/23 * Math.PI);
+      const v = 3 + Math.abs(Math.sin(seed*.37 + i*.63) * Math.cos(i*.21 + seed)) * 15 * env + ((i*7 + seed) % 4);
+      bars.push(`<i class="${i%5===0?'hot':''}" style="height:${Math.round(Math.max(3, Math.min(20, v)))}px"></i>`);
+    }
+    return `<div class="wave-mini" aria-hidden="true">${bars.join('')}</div>`;
+  }
   function renderPacks(){
-    packsGrid.innerHTML='';
-    state.packs.forEach(pack=>{
-      const selected=pack.id===state.selectedPackId;
-      const card=document.createElement('div');
-      card.className='pack-card'+(selected?' selected':'');
-      card.tabIndex=0; card.setAttribute('role','button');
-      card.setAttribute('aria-label',`ชุดเสียง ${pack.name} ${pack.mood} ${selected?'กำลังใช้งาน':''}`);
-      card.innerHTML=`
-        <div class="glow"></div>
-        ${switchMotif(pack.color, pack.accent)}
+    if(!packsGrid) return;
+    // category counts
+    const counts = {all:state.packs.length, keyboard:0, mouse:0, nature:0, instrument:0};
+    state.packs.forEach(p=>{ if(counts[p.category] !== undefined) counts[p.category]++; });
+    document.querySelectorAll('.cat-chip').forEach(ch=>{
+      ch.classList.toggle('active', ch.dataset.cat === state.category);
+      ch.setAttribute('aria-selected', ch.dataset.cat === state.category ? 'true' : 'false');
+      const n = ch.querySelector('.n'); if(n) n.textContent = String(counts[ch.dataset.cat] ?? 0);
+    });
+    $('soundCount').textContent = String(state.packs.length);
+    const list = state.packs.filter(p=>state.category === 'all' || p.category === state.category);
+    packsGrid.innerHTML = '';
+    list.forEach(pack=>{
+      const selected = pack.category === 'mouse' ? !!state.mouseSoundEnabled : pack.id === state.selectedPackId;
+      const p = paletteFor(pack.id, state.mode);
+      const card = document.createElement('div');
+      card.className = 'pack-card' + (selected ? ' selected' : '');
+      card.dataset.pack = pack.id;
+      card.tabIndex = 0;
+      card.setAttribute('role','button');
+      card.setAttribute('aria-label', (pack.category === 'mouse' ? t('mouseLayer') + ' · ' : '') + t('ariaUseSound', {name:pack.name}) + (selected ? ' · ✓' : ''));
+      card.style.cssText = `--accent:${p.accent};--accent-strong:${p.strong};--on-accent:${p.on};--accent-soft:${p.soft};--accent-glow:${p.glow};--cap-base:${p.capBase};--cap-hi:${p.capHi};--cap-edge:${p.capEdge};--cap-ink:${p.capInk};--cap-shadow:${p.capShadow};`;
+      card.innerHTML = `
         <div class="pack-top">
-          <div class="pack-icon" style="background:linear-gradient(135deg, ${pack.color}cc, ${pack.accent}88);">${iconFor(pack)}</div>
-          ${selected?'<div class="badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M20 6 9 17l-5-5"/></svg> กำลังใช้</div>':'<div></div>'}
+          <div class="pack-art" aria-hidden="true">${iconFor(pack)}</div>
+          <span class="card-play" aria-hidden="true">${ICON('playFill')}</span>
         </div>
         <div class="pack-name">${pack.name}</div>
-        <div class="pack-mood">${pack.mood}</div>
-        <div class="tags"><span class="tag">${pack.tag||'Switch'}</span><span class="tag">Press + Release</span><span class="tag">ASMR</span></div>
-        <div class="pack-actions">
-          <button class="btn no-drag" data-action="preview" data-id="${pack.id}" aria-label="ลองฟังชุดเสียง ${pack.name}">ลองฟัง</button>
-          <div class="space"></div>
-          <button class="btn ${selected?'primary':''} no-drag" data-action="select" data-id="${pack.id}" aria-label="${selected?'กำลังใช้ชุดเสียง '+pack.name:'ใช้ชุดเสียง '+pack.name}">${selected?'เลือกอยู่':'ใช้ชุดนี้'}</button>
-        </div>`;
-      card.addEventListener('click',(e)=>{ const btn=e.target.closest('button[data-action]'); if(btn){ e.stopPropagation(); const id=btn.dataset.id; if(btn.dataset.action==='preview'){ selectPack(id,true);} else { selectPack(id,false);} return; } selectPack(pack.id,false); });
-      card.addEventListener('keydown',(e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); selectPack(pack.id,false);} });
+        <div class="pack-sub">${waveFor(pack)}<span class="pack-cat-ico" aria-hidden="true">${ICON(catIcon(pack.category))}</span></div>`;
+      card.addEventListener('click', ()=>{
+        if(pack.category === 'mouse') selectMouse(true);
+        else selectPack(pack.id, true);
+      });
+      card.addEventListener('keydown', ev=>{
+        if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); card.click(); }
+      });
       packsGrid.appendChild(card);
     });
   }
-  function selectPack(id, preview){ state.selectedPackId=id; send({type:'setPack', id}); if(preview) send({type:'preview'}); renderPacks(); syncUI(); }
-  document.getElementById('previewBtn').addEventListener('click', ()=>send({type:'preview'}));
+  document.querySelectorAll('.cat-chip').forEach(ch=>ch.addEventListener('click', ()=>{ state.category = ch.dataset.cat; renderPacks(); }));
 
-  // settings
-  const toggleGlobal=document.getElementById('toggleGlobal');
-  const toggleRepeat=document.getElementById('toggleRepeat');
-  const toggleSpecial=document.getElementById('toggleSpecial');
-  const toggleRelease=document.getElementById('toggleRelease');
-  const volume=document.getElementById('volume');
-  toggleGlobal.addEventListener('change', ()=>{ state.globalListenEnabled=toggleGlobal.checked; send({type:'setSetting',key:'globalListenEnabled',value:toggleGlobal.checked}); syncUI(); });
-  toggleRepeat.addEventListener('change', ()=>{ state.playRepeatOnHold=toggleRepeat.checked; send({type:'setSetting',key:'playRepeatOnHold',value:toggleRepeat.checked}); syncUI(); });
-  toggleSpecial.addEventListener('change', ()=>{ state.playSpecialKeys=toggleSpecial.checked; send({type:'setSetting',key:'playSpecialKeys',value:toggleSpecial.checked}); syncUI(); });
-  toggleRelease.addEventListener('change', ()=>{ state.playReleaseSounds=toggleRelease.checked; send({type:'setSetting',key:'playReleaseSounds',value:toggleRelease.checked}); syncUI(); });
-  volume.addEventListener('input', ()=>{ const v=Number(volume.value)/100; state.volume=v; volume.style.setProperty('--pct', volume.value+'%'); document.getElementById('volPct').textContent=volume.value+'%'; send({type:'setSetting',key:'volume',value:v}); });
-  document.getElementById('openAxBtn').addEventListener('click', ()=>send({type:'openAccessibility'}));
-  document.getElementById('openImBtn').addEventListener('click', ()=>send({type:'openInputMonitoring'}));
-  document.getElementById('recheckBtn').addEventListener('click', ()=>send({type:'recheck'}));
+  /* ---------- timers for Koke reactions ---------- */
+  let mascotTimer = null;
+  function bounceMascot(){
+    if(reduceMotion) return;
+    const wrap = $('mascotWrap');
+    wrap.classList.remove('react'); void wrap.offsetWidth; wrap.classList.add('react');
+    clearTimeout(mascotTimer);
+    mascotTimer = setTimeout(()=>wrap.classList.remove('react'), 440);
+  }
+  let swapTimer = null;
+  function swapAnimation(){
+    if(reduceMotion) return;
+    const node = document.querySelector('.voice-info');
+    node.style.transition = 'none'; node.style.opacity = '.25'; node.style.transform = 'translateX(7px)';
+    requestAnimationFrame(()=>{
+      node.style.transition = 'opacity .3s ease, transform .38s cubic-bezier(.22,1,.36,1)';
+      node.style.opacity = '1'; node.style.transform = 'translateX(0)';
+    });
+    clearTimeout(swapTimer);
+    swapTimer = setTimeout(()=>{ node.style.transition = ''; node.style.opacity = ''; node.style.transform = ''; }, 500);
+  }
+  function selectPack(id, preview=true){
+    if(!id) return;
+    state.selectedPackId = id;
+    send({type:'setPack', id, preview:!!preview});
+    applyThemeColors();
+    renderPacks();
+    syncUI();
+    swapAnimation();
+    bounceMascot();
+  }
+  function stepPack(dir){
+    const main = state.packs.filter(p=>p.category !== 'mouse');
+    if(!main.length) return;
+    const idx = main.findIndex(p=>p.id === state.selectedPackId);
+    const next = main[(idx + dir + main.length) % main.length];
+    if(next) selectPack(next.id, true);
+  }
+  function setMouseEnabled(v, preview=false){
+    state.mouseSoundEnabled = !!v;
+    send({type:'setSetting', key:'mouseSoundEnabled', value:!!v});
+    if(v && preview) send({type:'previewMouse'});
+    renderPacks();
+    syncUI();
+  }
+  function selectMouse(preview=true){
+    state.mouseSoundEnabled = true;
+    send({type:'setSetting', key:'mouseSoundEnabled', value:true});
+    if(preview) send({type:'previewMouse'});
+    renderPacks();
+    syncUI();
+  }
+  $('heroPreviewBtn').addEventListener('click', ()=>send({type:'preview'}));
+  $('prevPackBtn').addEventListener('click', ()=>stepPack(-1));
+  $('nextPackBtn').addEventListener('click', ()=>stepPack(1));
+  $('mouseToggleBtn').addEventListener('click', ()=> setMouseEnabled(!state.mouseSoundEnabled, true));
 
-  // visualizer
-  const canvas=document.getElementById('viz'); const ctx=canvas.getContext('2d');
-  function resizeCanvas(){ const r=canvas.getBoundingClientRect(); const dpr=window.devicePixelRatio||1; canvas.width=Math.floor(r.width*dpr); canvas.height=Math.floor(r.height*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); }
+  /* ---------- sliders ---------- */
+  const volume = $('volume'), tone = $('tone'), volPct = $('volPct'), tonePct = $('tonePct');
+  function setRangeFill(el, pct){ el.style.setProperty('--pct', Math.max(0, Math.min(100, pct)) + '%'); }
+  volume.addEventListener('input', ()=>{
+    const pct = Number(volume.value);
+    state.volume = pct / 100;
+    setRangeFill(volume, pct); volPct.textContent = String(pct);
+    send({type:'setSetting', key:'volume', value:state.volume});
+  });
+  tone.addEventListener('input', ()=>{
+    const v = Number(tone.value);
+    state.tone = v / 100;
+    setRangeFill(tone, (v + 100) / 2);
+    tonePct.textContent = v > 0 ? '+'+v : String(v);
+    send({type:'setSetting', key:'tone', value:state.tone});
+  });
+
+  /* ---------- settings toggles ---------- */
+  const toggleDefs = [
+    ['toggleGlobal','globalListenEnabled','icoGlobal'],
+    ['toggleRepeat','playRepeatOnHold','icoRepeat'],
+    ['toggleSpecial','playSpecialKeys','icoSpecial'],
+    ['toggleRelease','playReleaseSounds','icoRelease'],
+    ['toggleMouse','mouseSoundEnabled','icoMouse'],
+    ['toggleAutoQuiet','autoQuietInCalls','icoQuiet']
+  ];
+  toggleDefs.forEach(([id,key,ico])=>{
+    const el = $(id);
+    el.addEventListener('change', ()=>{
+      state[key] = el.checked;
+      send({type:'setSetting', key, value:el.checked});
+      $(ico).classList.toggle('on', el.checked);
+      if(key === 'mouseSoundEnabled'){ renderPacks(); }
+      syncUI();
+    });
+  });
+  $('openAxBtn').addEventListener('click', ()=>send({type:'openAccessibility'}));
+  $('openImBtn').addEventListener('click', ()=>send({type:'openInputMonitoring'}));
+  $('recheckBtn').addEventListener('click', ()=>send({type:'recheck'}));
+  $('muteBtn').addEventListener('click', ()=>{
+    state.muted = !state.muted;
+    send({type:'setSetting', key:'muted', value:state.muted});
+    syncUI();
+  });
+
+  /* ---------- ambience popover ---------- */
+  const ambPop = $('ambPop'), ambBtn = $('ambBtn'), ambVol = $('ambVol'), ambVolPct = $('ambVolPct');
+  function closeAmb(){ ambPop.classList.remove('open'); ambBtn.setAttribute('aria-expanded','false'); }
+  ambBtn.addEventListener('click', ev=>{
+    ev.stopPropagation();
+    const open = !ambPop.classList.contains('open');
+    ambPop.classList.toggle('open', open);
+    ambBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('pointerdown', ev=>{
+    if(ambPop.classList.contains('open') && !ambPop.contains(ev.target) && !ambBtn.contains(ev.target)) closeAmb();
+  });
+  document.addEventListener('keydown', ev=>{ if(ev.key === 'Escape') closeAmb(); });
+  document.querySelectorAll('.amb-scene').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const scene = btn.dataset.scene;
+      state.ambienceScene = scene;
+      send({type:'setSetting', key:'ambienceScene', value:scene});
+      syncUI();
+    });
+  });
+  ambVol.addEventListener('input', ()=>{
+    const pct = Number(ambVol.value);
+    state.ambienceVolume = pct / 100;
+    setRangeFill(ambVol, pct); ambVolPct.textContent = String(pct);
+    send({type:'setSetting', key:'ambienceVolume', value:state.ambienceVolume});
+  });
+
+  /* ---------- waveform ---------- */
+  const canvas = $('viz'), ctx = canvas.getContext('2d');
+  const pulses = [];
+  function resizeCanvas(){
+    const r = canvas.getBoundingClientRect();
+    if(r.width <= 0 || r.height <= 0) return;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.floor(r.width * dpr));
+    canvas.height = Math.max(1, Math.floor(r.height * dpr));
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
   window.addEventListener('resize', resizeCanvas);
-  function pushPulseLocal(label){ state.lastKey=label; pulses.push({t:performance.now(), intensity:0.7+Math.random()*0.3}); if(pulses.length>60) pulses.shift(); document.getElementById('lastKey').textContent=label; }
+  function pushPulseLocal(label, kind, action){
+    const intensity = action === 'release' ? .42 : (kind === 'mouse' ? .6 : .82 + Math.random() * .18);
+    pulses.push({t:performance.now(), intensity, kind:kind||'key'});
+    if(pulses.length > 80) pulses.shift();
+    state.lastKey = label || '–';
+    $('lastKey').textContent = state.lastKey;
+  }
+  function roundRect(c,x,y,w,h,r){ r = Math.min(r,w/2,h/2); c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
   function drawViz(now){
-    const r=canvas.getBoundingClientRect(); const w=r.width,h=r.height; ctx.clearRect(0,0,w,h);
-    const g=ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(0,0,0,.2)'); g.addColorStop(1,'rgba(30,27,75,.15)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);
-    const bars=44, gap=3, barW=(w-gap*(bars-1))/bars, mid=h/2;
-    let energy=0; for(let i=pulses.length-1,rank=0;i>=0&&rank<22;i--,rank++){ const age=(now-pulses[i].t)/850; const decay=Math.max(0,1-age); energy+=decay*pulses[i].intensity*(1-rank*0.04); }
-    const boost=Math.min(1, energy*0.35);
-    for(let i=0;i<bars;i++){
-      const x=i*(barW+gap); const centerDist=Math.abs(i-bars/2)/(bars/2);
-      const base=0.08+(1-centerDist)*0.12; const wave=reduceMotion?0:Math.sin(now*0.0028+i*0.35)*0.06;
-      const pulseWave=Math.sin(i*0.55+now*0.002)*0.04*boost; const hh=Math.max(6,(base+boost*(0.75-centerDist*0.35)+wave+pulseWave)*h); const y=mid-hh/2;
-      const t=i/(bars-1); let c; if(t<0.5) c=blend([109,94,246],[125,211,252],t*2); else c=blend([125,211,252],[249,154,106],(t-0.5)*2);
-      ctx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${0.35+boost*0.55})`; roundRect(ctx,x,y,barW,hh,barW/2); ctx.fill();
-    }
-    ctx.fillStyle=`rgba(255,255,255,${0.06+boost*0.15})`; roundRect(ctx,0,mid-1,w,2,1); ctx.fill();
     requestAnimationFrame(drawViz);
+    if(state.tab !== 'play') return;
+    const r = canvas.getBoundingClientRect(), w = r.width, h = r.height;
+    if(w <= 0 || h <= 0) return;
+    ctx.clearRect(0,0,w,h);
+    const bars = 56, gap = 3, barW = Math.max(2, (w - gap * (bars - 1)) / bars), mid = h/2;
+    let energy = 0;
+    for(let i=pulses.length-1, rank=0; i>=0 && rank<26; i--, rank++){
+      const age = (now - pulses[i].t) / 980;
+      const decay = Math.max(0, 1 - age);
+      energy += decay * pulses[i].intensity * (1 - rank * .032);
+    }
+    const boost = Math.min(1, energy * .38);
+    const [cr,cg,cb] = vizRGB;
+    // soft horizon line
+    ctx.fillStyle = `rgba(${cr},${cg},${cb},.15)`;
+    ctx.fillRect(0, mid - .5, w, 1);
+    for(let i=0;i<bars;i++){
+      const x = i * (barW + gap);
+      const centerDist = Math.abs(i - (bars - 1) / 2) / ((bars - 1) / 2);
+      const base = .09 + (1 - centerDist) * .13;
+      const wave = reduceMotion ? 0 : Math.sin(now * .0022 + i * .31) * .05;
+      const puls = Math.sin(i * .52 + now * .0021) * .045 * boost;
+      const local = pulses.length ? pulses[Math.min(pulses.length-1, Math.floor((1-centerDist)*(pulses.length-1)))] : null;
+      const hh = Math.max(3, (base + boost * (.76 - centerDist * .34) + wave + puls) * h * .84);
+      const y = mid - hh/2;
+      const alpha = .26 + boost * .62 + ((i % 5 === 0) ? .14 : 0);
+      ctx.fillStyle = `rgba(${cr},${cg},${cb},${Math.min(1, alpha)})`;
+      roundRect(ctx, x, y, barW, hh, barW/2); ctx.fill();
+      // quiet dots at baseline when idle
+      if(boost < .15 && !reduceMotion && ((i + Math.floor(now * .0016)) % 7 === 0)){
+        ctx.fillStyle = `rgba(${cr},${cg},${cb},.42)`;
+        ctx.beginPath(); ctx.arc(x + barW/2, mid, 1.4, 0, Math.PI*2); ctx.fill();
+      }
+    }
   }
-  function roundRect(ctx,x,y,w,h,r){ r=Math.min(r,w/2,h/2); ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
-  function blend(a,b,t){ return [Math.round(a[0]+(b[0]-a[0])*t),Math.round(a[1]+(b[1]-a[1])*t),Math.round(a[2]+(b[2]-a[2])*t)]; }
 
+  /* ---------- sync UI ---------- */
+  const icons = ['cream','spark','tactile','ripple','moon','leaf','ink','bamboo','fold','mouse','rain','stream','wind','snow','koto','shamisen','fue','taiko','suzu','sakura','playFill','chevronLeft','chevronRight','volume','tuning','wave','sun','globe','shield','keyboard','note','grid','hash','x','pen','external','refresh','sliders','repeat','command','arrowUp'];
+  function hydrateIcons(){
+    document.querySelectorAll('[data-icon]').forEach(el=>{
+      const name = el.dataset.icon;
+      if(name && ICONS[name] !== undefined || name === 'sakura') el.innerHTML = ICON(name);
+    });
+  }
   function syncUI(){
-    const pack = state.packs.find(p=>p.id===state.selectedPackId) || {name: state.selectedPackId};
-    document.getElementById('currentPackPill').textContent = pack.name;
-    document.getElementById('statPack').textContent = pack.name;
-    document.getElementById('statCount').textContent = String(state.currentPackKeyCount);
-    document.getElementById('statTotal').textContent = String(state.totalKeyCount);
-    document.getElementById('statMode').textContent = state.muted ? 'ปิดเสียงชั่วคราว' : (state.globalListenEnabled ? 'ทั่วเครื่อง' : 'ในแอป');
-    document.getElementById('lastKey').textContent = state.lastKey || '-';
+    const pack = currentPack();
+    $('heroArt').innerHTML = iconFor(pack);
+    $('heroName').textContent = pack.name || '';
+    $('heroName').title = pack.name || '';
+    $('heroKanji').textContent = PACK_KANJI[pack.id] || '音';
+    $('heroCat').textContent = catName(pack.category || 'keyboard');
+    $('heroCatIcon').innerHTML = ICON(catIcon(pack.category || 'keyboard'));
+    $('heroCatIcon').dataset.icon = catIcon(pack.category || 'keyboard');
+    $('statTotal').textContent = String(state.totalKeyCount);
+    $('lastKey').textContent = state.lastKey || '–';
+
     const ok = !!state.accessibilityTrusted;
-    document.getElementById('permDot').className = 'dot' + (ok?' ok':'');
-    document.getElementById('permPillText').textContent = ok ? 'ฟังทั่วเครื่องพร้อม' : 'รอสิทธิ์ Accessibility';
-    document.getElementById('permBadgeDot').className = 'dot' + (ok?' ok':'');
-    document.getElementById('permBadgeText').textContent = ok ? 'อนุญาตแล้ว' : 'ยังไม่อนุญาต';
-    document.getElementById('permBadgeText').style.color = ok ? '#34D399' : '#F97316';
-    document.getElementById('axState').textContent = ok ? 'พร้อม' : 'ต้องอนุญาต';
-    document.getElementById('axState').className = 'perm-state ' + (ok?'ok':'no');
-    document.getElementById('imState').textContent = ok ? 'พร้อม' : 'ตรวจ/อนุญาตเพิ่ม';
-    document.getElementById('imState').className = 'perm-state ' + (ok?'ok':'no');
-    document.getElementById('axIcon').innerHTML = ok ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-5"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F97316" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3Z"/><path d="M12 8v4M12 15h.01"/></svg>';
-    document.getElementById('imIcon').innerHTML = ok ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="m8 12 2 2 5-5"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg>';
-    document.getElementById('permNote').textContent = ok ? 'ฟังทั่วเครื่องพร้อมใช้งาน (ปิดหน้าต่างแอปได้ Klaw จะยังทำงานในเมนูบาร์)' : 'ถ้ายังไม่ได้ให้สิทธิ์ แอปยังเล่นเสียงในช่องทดสอบนี้ได้ แต่ยังฟังคีย์นอกแอปไม่ได้ (ปิดหน้าต่างได้ Klaw ยังอยู่ในเมนูบาร์)';
-    document.getElementById('noPermNote').style.display = ok ? 'none' : 'flex';
-    toggleGlobal.checked=!!state.globalListenEnabled; toggleRepeat.checked=!!state.playRepeatOnHold; toggleSpecial.checked=!!state.playSpecialKeys; toggleRelease.checked=!!state.playReleaseSounds;
-    document.getElementById('iconGlobal').className='toggle-icon'+(state.globalListenEnabled?' on':'');
-    document.getElementById('iconRepeat').className='toggle-icon'+(state.playRepeatOnHold?' on':'');
-    document.getElementById('iconSpecial').className='toggle-icon'+(state.playSpecialKeys?' on':'');
-    document.getElementById('iconRelease').className='toggle-icon'+(state.playReleaseSounds?' on':'');
-    const pct=Math.round(state.volume*100); volume.value=pct; volume.style.setProperty('--pct',pct+'%'); document.getElementById('volPct').textContent=pct+'%';
+    $('permDot').className = 'status-dot' + (ok ? ' ok' : '');
+    const statusLabel = t(ok ? 'statusReady' : 'statusNeed');
+    $('permOrb').title = statusLabel; $('permOrb').setAttribute('aria-label', statusLabel);
+    const badge = $('permBadge');
+    badge.classList.toggle('ok', ok);
+    $('permBadgeText').textContent = t(ok ? 'permReady' : 'permNeeded');
+    $('axIcon').classList.toggle('ok', ok);
+    $('imIcon').classList.toggle('ok', ok);
+    $('axState').textContent = t(ok ? 'permReady' : 'permNeeded');
+    $('axState').className = 'perm-state' + (ok ? ' ok' : '');
+    $('imState').textContent = t(ok ? 'permReady' : 'permNeeded');
+    $('imState').className = 'perm-state' + (ok ? ' ok' : '');
+
+    const muted = !!state.muted;
+    const muteBtn = $('muteBtn');
+    muteBtn.classList.toggle('muted', muted);
+    muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
+    const muteLabel = t(muted ? 'unmute' : 'mute');
+    muteBtn.title = muteLabel; muteBtn.setAttribute('aria-label', muteLabel);
+    $('quietChip').hidden = !(muted || state.callQuietActive);
+
+    const ambOn = state.ambienceScene !== 'none';
+    ambBtn.classList.toggle('active', ambOn);
+    ambBtn.title = t('ambience'); ambBtn.setAttribute('aria-label', t('ambience'));
+    document.querySelectorAll('.amb-scene').forEach(b=>b.classList.toggle('active', b.dataset.scene === state.ambienceScene));
+
+    const pct = Math.round(state.volume * 100);
+    volume.value = String(pct); volume.setAttribute('aria-valuetext', pct + '%');
+    setRangeFill(volume, pct); volPct.textContent = String(pct);
+    const tv = Math.round(state.tone * 100);
+    tone.value = String(tv); setRangeFill(tone, (tv + 100) / 2);
+    tonePct.textContent = tv > 0 ? '+'+tv : String(tv);
+    tone.setAttribute('aria-valuetext', tv > 0 ? t('tone') + ' +' + tv : tv < 0 ? t('tone') + ' ' + tv : t('tone') + ' 0');
+
+    const ap = Math.round(state.ambienceVolume * 100);
+    ambVol.value = String(ap); setRangeFill(ambVol, ap); ambVolPct.textContent = String(ap);
+
+    const map = {toggleGlobal:'globalListenEnabled', toggleRepeat:'playRepeatOnHold', toggleSpecial:'playSpecialKeys', toggleRelease:'playReleaseSounds', toggleMouse:'mouseSoundEnabled', toggleAutoQuiet:'autoQuietInCalls'};
+    for(const [id,key] of Object.entries(map)){ const el = $(id); if(el) el.checked = !!state[key]; }
+    $('icoGlobal').classList.toggle('on', !!state.globalListenEnabled);
+    $('icoRepeat').classList.toggle('on', !!state.playRepeatOnHold);
+    $('icoSpecial').classList.toggle('on', !!state.playSpecialKeys);
+    $('icoRelease').classList.toggle('on', !!state.playReleaseSounds);
+    $('icoMouse').classList.toggle('on', !!state.mouseSoundEnabled);
+    $('icoQuiet').classList.toggle('on', !!state.autoQuietInCalls);
+    const mb = $('mouseToggleBtn');
+    mb.classList.toggle('active', !!state.mouseSoundEnabled);
+    mb.setAttribute('aria-pressed', state.mouseSoundEnabled ? 'true' : 'false');
   }
 
+  /* ---------- native bridge receive ---------- */
   window.klaw = {
     receive(msg){
-      if(!msg||!msg.type) return;
-      if(msg.type==='state'){
-        state.selectedPackId=msg.selectedPackId||state.selectedPackId;
-        state.volume=typeof msg.volume==='number'?msg.volume:state.volume;
-        state.globalListenEnabled=!!msg.globalListenEnabled; state.playRepeatOnHold=!!msg.playRepeatOnHold; state.playSpecialKeys=!!msg.playSpecialKeys; state.playReleaseSounds=!!msg.playReleaseSounds; state.muted=!!msg.muted;
-        state.totalKeyCount=msg.totalKeyCount||0; state.currentPackKeyCount=msg.currentPackKeyCount||0; state.accessibilityTrusted=!!msg.accessibilityTrusted;
-        if(Array.isArray(msg.packs)) state.packs=msg.packs;
-        renderPacks(); syncUI();
-      } else if(msg.type==='pulse'){
-        state.totalKeyCount=msg.totalKeyCount||(state.totalKeyCount+(msg.action==='press'?1:0));
-        state.lastKey=msg.label||'-'; pushPulseLocal(msg.label||'-');
-        document.getElementById('statTotal').textContent=String(state.totalKeyCount);
+      if(!msg || !msg.type) return;
+      if(msg.type === 'state'){
+        const prevSelected = state.selectedPackId;
+        if(msg.selectedPackId) state.selectedPackId = msg.selectedPackId;
+        if(typeof msg.volume === 'number') state.volume = msg.volume;
+        if(typeof msg.tone === 'number') state.tone = msg.tone;
+        if(typeof msg.ambienceVolume === 'number') state.ambienceVolume = msg.ambienceVolume;
+        if(typeof msg.ambienceScene === 'string') state.ambienceScene = msg.ambienceScene;
+        state.globalListenEnabled = !!msg.globalListenEnabled;
+        state.playRepeatOnHold = !!msg.playRepeatOnHold;
+        state.playSpecialKeys = !!msg.playSpecialKeys;
+        state.playReleaseSounds = !!msg.playReleaseSounds;
+        state.mouseSoundEnabled = !!msg.mouseSoundEnabled;
+        state.autoQuietInCalls = !!msg.autoQuietInCalls;
+        state.callQuietActive = !!msg.callQuietActive;
+        state.muted = !!msg.muted;
+        state.totalKeyCount = msg.totalKeyCount || 0;
+        state.totalMouseCount = msg.totalMouseCount || 0;
+        state.currentPackKeyCount = msg.currentPackKeyCount || 0;
+        state.accessibilityTrusted = !!msg.accessibilityTrusted;
+        if(Array.isArray(msg.packs) && msg.packs.length) state.packs = msg.packs;
+        applyThemeColors(); renderPacks(); syncUI();
+        if(prevSelected && prevSelected !== state.selectedPackId){ swapAnimation(); bounceMascot(); }
+      } else if(msg.type === 'pulse'){
+        if(msg.kind === 'mouse') state.totalMouseCount = msg.totalMouseCount || (state.totalMouseCount + 1);
+        else state.totalKeyCount = msg.totalKeyCount || (state.totalKeyCount + (msg.action === 'press' ? 1 : 0));
+        pushPulseLocal(msg.label || '–', msg.kind, msg.action);
+        $('statTotal').textContent = String(state.totalKeyCount);
+        if(msg.action !== 'release') bounceMascot();
       }
     }
   };
 
-  // launch overlay
-  const overlay=document.getElementById('launchOverlay');
-  if(reduceMotion){ overlay.classList.add('hide'); }
-  else { setTimeout(()=>overlay.classList.add('hide'), 850); }
+  /* ---------- boot ---------- */
+  hydrateIcons();
+  let kid = 0;
+  document.querySelectorAll('.koke').forEach(el=>{ el.innerHTML = kokeSVG('k' + (kid++)); });
 
-  resizeCanvas(); renderPacks(); syncUI(); requestAnimationFrame(drawViz); send({type:'ready'});
+  // ambience initial range fill
+  setRangeFill(ambVol, state.ambienceVolume * 100);
+  applyLanguage(state.lang);
+  applyThemeColors();
+  switchTab(state.tab);
+  syncUI(); renderPacks();
+  requestAnimationFrame(()=>{ resizeCanvas(); drawViz(performance.now()); });
+
+  const overlay = $('launchOverlay');
+  if(reduceMotion) overlay.classList.add('hide');
+  else setTimeout(()=>overlay.classList.add('hide'), 520);
+
+  send({type:'ready'});
+  send({type:'setAppearance', mode:state.mode});
   setInterval(()=>send({type:'recheck'}), 5000);
 })();
 </script>

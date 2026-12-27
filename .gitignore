@@ -1,4 +1,5 @@
 .DS_Store
+node_modules/
 Build/
 dist/Klaw.app
 *.swiftmodule

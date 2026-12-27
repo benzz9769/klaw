@@ -18,6 +18,7 @@ swiftc \
   -framework ApplicationServices \
   -framework CoreGraphics \
   -framework ServiceManagement \
+  -framework AudioToolbox \
   "$ROOT/Sources/main.swift" \
   -o "$BIN/Klaw"
 

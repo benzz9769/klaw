@@ -1,692 +1,564 @@
 <!doctype html>
-<html lang="th">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Klaw — เสียงสวิตช์คีย์บอร์ดเชิงกล ASMR สำหรับ Mac</title>
-  <meta name="description" content="Klaw ให้เสียงสวิตช์คีย์บอร์ดเชิงกลแบบ ASMR บน Mac ของคุณ มี 5 ชุดเสียง CC0 ทำงานเบื้องหลังได้ 100% ออฟไลน์ ไม่เก็บข้อมูลผู้ใช้">
+  <title>Klaw 苔 — Koke Edition v3.0.0 | ASMR keyboard sounds for macOS</title>
+  <meta name="description" content="Meet Koke, a jade forest spirit who turns typing into calm. Twenty tactile, natural and musical voices. Download free for macOS. 100% on-device and offline.">
+  <meta name="theme-color" content="#09090b">
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="benzz9769">
   <link rel="canonical" href="https://benzz9769.github.io/klaw/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Klaw — เสียงสวิตช์คีย์บอร์ดเชิงกล ASMR สำหรับ Mac">
-  <meta property="og:description" content="เสียงสวิตช์คีย์บอร์ดเชิงกลแบบ ASMR สำหรับคนทำงานบน Mac ฟรี 100% ออฟไลน์">
+  <meta property="og:site_name" content="Klaw">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Klaw 苔 — Koke Edition v3.0.0">
+  <meta property="og:description" content="A little ritual in every keystroke. Meet Koke and 20 tactile, natural and musical voices. Free for macOS, 100% on-device.">
   <meta property="og:url" content="https://benzz9769.github.io/klaw/">
   <meta property="og:image" content="https://benzz9769.github.io/klaw/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Klaw 苔 — Koke Edition v3.0.0, a Japanese-minimal ASMR keyboard app for macOS">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Klaw — เสียงสวิตช์คีย์บอร์ดเชิงกล ASMR สำหรับ Mac">
-  <meta name="twitter:description" content="เสียงสวิตช์คีย์บอร์ดเชิงกลแบบ ASMR สำหรับคนทำงานบน Mac ฟรี 100% ออฟไลน์">
+  <meta name="twitter:title" content="Klaw 苔 — Koke Edition v3.0.0">
+  <meta name="twitter:description" content="A little ritual in every keystroke. Meet Koke and 20 tactile, natural and musical voices. Free for macOS, 100% on-device.">
   <meta name="twitter:image" content="https://benzz9769.github.io/klaw/images/og-image.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-  <style>
-    @font-face{font-family:'Anuphan';src:url('fonts/Anuphan-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
-    @font-face{font-family:'Anuphan';src:url('fonts/Anuphan-Medium.ttf') format('truetype');font-weight:500;font-style:normal;font-display:swap;}
-    @font-face{font-family:'Anuphan';src:url('fonts/Anuphan-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap;}
-    @font-face{font-family:'Anuphan';src:url('fonts/Anuphan-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap;}
-    :root{
-      --bg:#05050c; --bg2:#0d0d1a; --ink:#f5f6fb; --muted:#b7bdd3; --muted2:#8a91aa;
-      --violet:#8b6cff; --indigo:#6d7cff; --cyan:#7dd3fc; --amber:#f97316; --amber2:#ffb46a;
-      --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
-      --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.08);
-      --max:1180px; --radius:28px;
-    }
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth;overflow-x:hidden}
-    body{margin:0;font-family:'Anuphan',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
-    img{max-width:100%;height:auto;display:block}
-    a{color:var(--cyan);text-decoration:none}
-    a:hover{text-decoration:underline}
-    button{font:inherit}
-    .wrap{width:min(var(--max), calc(100% - 48px));margin:0 auto;}
-    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    /* ambient background */
-    .ambient{position:fixed;inset:0;z-index:-3;pointer-events:none;background:
-      radial-gradient(ellipse 900px 520px at 50% -5%, rgba(124,92,252,.28), transparent 62%),
-      radial-gradient(ellipse 700px 420px at 15% 20%, rgba(56,189,248,.12), transparent 60%),
-      radial-gradient(ellipse 700px 420px at 85% 25%, rgba(249,115,22,.10), transparent 60%),
-      linear-gradient(180deg,#05050c 0%,#0a0918 35%,#070711 100%);}
-    .ambient::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.028;mix-blend-mode:overlay;}
-    /* nav */
-    .nav{position:sticky;top:0;z-index:100;backdrop-filter:saturate(140%) blur(22px);-webkit-backdrop-filter:saturate(140%) blur(22px);background:rgba(5,5,12,.62);border-bottom:1px solid rgba(255,255,255,.06);}
-    .nav-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 0;}
-    .brand{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font-weight:700;font-size:20px;letter-spacing:-.01em;flex:0 0 auto;}
-    .brand img{width:34px;height:34px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
-    .nav-links{display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
-    .nav-links a{color:#cfd4e6;font-size:14px;font-weight:500;text-decoration:none;transition:color .2s ease}
-    .nav-links a:hover{color:#fff}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:999px;border:1px solid transparent;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;white-space:nowrap;min-width:0;}
-    .btn:hover{transform:translateY(-2px);text-decoration:none}
-    .btn:focus-visible,a:focus-visible{outline:2px solid #9fdcff;outline-offset:3px}
-    .btn-primary{background:linear-gradient(180deg,#ffb067 0%, #f97316 100%);color:#1a1008;box-shadow:0 10px 30px rgba(249,115,22,.28), inset 0 1px 0 rgba(255,255,255,.55);}
-    .btn-primary:hover{box-shadow:0 14px 38px rgba(249,115,22,.36), inset 0 1px 0 rgba(255,255,255,.6)}
-    .btn-secondary{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.14);backdrop-filter:blur(10px);}
-    .btn-secondary:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24)}
-    .btn-sm{padding:10px 18px;font-size:14px}
-    /* hero */
-    .hero{position:relative;padding:72px 0 28px;overflow:clip;}
-    .hero-inner{display:flex;flex-direction:column;align-items:center;text-align:center;}
-    .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#d9d0ff;font-size:14px;font-weight:500;backdrop-filter:blur(10px);margin-bottom:22px;}
-    .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 5px rgba(74,222,128,.12);flex:0 0 auto}
-    .wordmark{font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.02em;color:#f3f1ff;margin:0 0 10px;display:flex;align-items:center;gap:10px;}
-    .wordmark::before,.wordmark::after{content:"";height:1px;width:28px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.7));display:inline-block}
-    .wordmark::after{background:linear-gradient(90deg,rgba(125,211,252,.7),transparent)}
-    .hero h1{margin:0;max-width:980px;font-size:clamp(40px,6.2vw,84px);line-height:1.04;letter-spacing:-.035em;font-weight:700;text-wrap:balance;}
-    .hero h1 .line{display:block}
-    .hero h1 .grad{background:linear-gradient(135deg,#ffffff 0%, #d7cbff 28%, #9ec5ff 58%, #ffcc9a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
-    .hero-lead{margin:24px 0 0;max-width:760px;font-size:clamp(17px,2vw,22px);line-height:1.75;color:#c7cede;}
-    .hero-actions{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;align-items:center;}
-    .hero-meta{margin-top:20px;display:flex;gap:10px 22px;flex-wrap:wrap;justify-content:center;color:#aeb6ce;font-size:14px;}
-    .hero-meta span{display:inline-flex;align-items:center;gap:8px}
-    .hero-meta svg{flex:0 0 auto;color:#c4b5fd}
-    /* product stage */
-    .stage{margin-top:42px;width:min(1120px, 100%);position:relative;}
-    .stage-glow{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(980px,calc(100% + 40px));max-width:calc(100vw - 32px);height:78%;background:
-      radial-gradient(ellipse 55% 55% at 50% 55%, rgba(124,92,252,.42), transparent 70%),
-      radial-gradient(ellipse 35% 40% at 30% 60%, rgba(56,189,248,.20), transparent 70%),
-      radial-gradient(ellipse 28% 35% at 72% 65%, rgba(249,115,22,.18), transparent 72%);
-      filter:blur(18px);pointer-events:none;}
-    .stage-floor{position:absolute;left:8%;right:8%;bottom:2%;height:120px;background:radial-gradient(ellipse 50% 70% at 50% 50%, rgba(140,110,255,.35), rgba(140,110,255,0) 72%);filter:blur(18px);opacity:.9;pointer-events:none;}
-    .device-wrap{position:relative;perspective:1600px;transform-style:preserve-3d;padding:10px 10px 0;}
-    .device{position:relative;border-radius:26px;padding:10px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.20);box-shadow:0 40px 100px rgba(0,0,0,.55), 0 0 0 1px rgba(124,92,252,.12), inset 0 1px 0 rgba(255,255,255,.45);transform:rotateX(7deg) rotateY(-6deg) translateY(0);transform-origin:center bottom;transition:transform .5s ease, box-shadow .5s ease;backdrop-filter:blur(8px);}
-    .stage:hover .device{transform:rotateX(4deg) rotateY(-3deg) translateY(-6px);box-shadow:0 55px 120px rgba(0,0,0,.6), 0 0 0 1px rgba(124,92,252,.18), inset 0 1px 0 rgba(255,255,255,.5);}
-    .device::after{content:"";position:absolute;inset:0;border-radius:26px;background:linear-gradient(120deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 28%, rgba(255,255,255,0) 72%, rgba(255,255,255,.06) 100%);pointer-events:none;}
-    .device-screen{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0f1024;position:relative;}
-    .device-screen img{width:100%;height:auto;display:block;}
-    .reflection{margin:0 5%;height:70px;border-radius:0 0 24px 24px;background:linear-gradient(180deg, rgba(165,145,255,.18), rgba(165,145,255,0));filter:blur(2px);transform:scaleY(-1) translateY(-8px);opacity:.22;mask-image:linear-gradient(180deg, rgba(0,0,0,.6), transparent);-webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.6), transparent);pointer-events:none;}
-    .float-chip{position:absolute;z-index:6;display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(20,18,42,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:0 18px 40px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.2);color:#f1f2f8;font-size:14px;font-weight:600;white-space:nowrap;}
-    .float-chip .chip-icon{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#8b6cff,#56b8f5);color:white;flex:0 0 auto}
-    .chip-a{left:0;top:2%}
-    .chip-b{right:0;top:10%}
-    .chip-c{right:2%;bottom:14%}
-    @media (max-width:1180px){.chip-a{left:0;top:0}.chip-b{right:0;top:8%}.chip-c{right:0;bottom:16%}}
-    @media (max-width:980px){.float-chip{display:none}}
-
-    /* section base */
-    section{padding:96px 0;position:relative}
-    .eyebrow-sm{display:inline-flex;align-items:center;gap:10px;color:#c4b5fd;font-size:14px;font-weight:600;letter-spacing:.02em;margin-bottom:14px;}
-    .eyebrow-sm::before{content:"";width:18px;height:1px;background:linear-gradient(90deg,#a78bfa,#7dd3fc)}
-    .section-title{margin:0;font-size:clamp(34px,5vw,62px);line-height:1.08;letter-spacing:-.03em;font-weight:700;max-width:860px;text-wrap:balance;}
-    .section-title.center{margin-left:auto;margin-right:auto;text-align:center}
-    .section-lead{margin:20px 0 0;max-width:720px;font-size:19px;line-height:1.8;color:#bfc6da;}
-    .section-lead.center{margin-left:auto;margin-right:auto;text-align:center}
-    .section-head{margin-bottom:44px}
-    .section-head.center{text-align:center}
-    .section-head.center .eyebrow-sm{justify-content:center}
-    .section-head.center .eyebrow-sm::after{content:"";width:18px;height:1px;background:linear-gradient(90deg,#7dd3fc,#a78bfa)}
-    /* feature bento */
-    .bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px;}
-    .card{min-width:0;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.10);border-radius:30px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 24px 60px rgba(0,0,0,.22);backdrop-filter:blur(10px);overflow:hidden;position:relative;}
-    .card-pad{padding:30px}
-    .bento .span-7{grid-column:span 7}
-    .bento .span-5{grid-column:span 5}
-    .bento .span-4{grid-column:span 4}
-    .bento .span-6{grid-column:span 6}
-    .feature-card{min-height:100%;display:flex;flex-direction:column;justify-content:space-between}
-    .feature-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;background:linear-gradient(135deg,rgba(139,108,255,.35),rgba(86,184,245,.18));border:1px solid rgba(255,255,255,.12);color:#ddd6ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-    .feature-card h3{margin:0 0 10px;font-size:28px;line-height:1.2;letter-spacing:-.02em}
-    .feature-card p{margin:0;color:#bcc4d8;font-size:17px;line-height:1.75}
-    .visual-panel{margin-top:24px;border-radius:20px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.08);padding:18px;min-height:180px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-    .visual-panel::before{content:"";position:absolute;inset:auto -10% -30% -10%;height:70%;background:radial-gradient(ellipse 50% 60% at 50% 50%, rgba(124,92,252,.25), transparent 70%);pointer-events:none}
-    /* waveform */
-    .wave{display:flex;align-items:flex-end;gap:7px;height:96px}
-    .wave span{width:10px;border-radius:999px;background:linear-gradient(180deg,#d8d0ff,#8b6cff 55%,#5bbdf5);box-shadow:0 0 18px rgba(139,108,255,.35);height:20px;transform-origin:bottom;animation:wave 1.8s ease-in-out infinite}
-    .wave span:nth-child(2){animation-delay:.1s}.wave span:nth-child(3){animation-delay:.2s}.wave span:nth-child(4){animation-delay:.3s}.wave span:nth-child(5){animation-delay:.4s}.wave span:nth-child(6){animation-delay:.5s}.wave span:nth-child(7){animation-delay:.6s}.wave span:nth-child(8){animation-delay:.7s}.wave span:nth-child(9){animation-delay:.8s}
-    @keyframes wave{0%,100%{height:18px;opacity:.55}50%{height:92px;opacity:1}}
-    .mini-ui{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-    .mini-pill{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#eef1f8;font-size:13px;font-weight:500}
-    .mini-pill.active{background:rgba(139,108,255,.2);border-color:rgba(167,139,250,.35);color:#e9e2ff}
-    /* sound packs */
-    .packs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;}
-    .pack{min-width:0;padding:24px 20px;border-radius:26px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.10);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);position:relative;overflow:hidden;transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;}
-    .pack:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 24px 50px rgba(0,0,0,.24)}
-    .pack-glow{position:absolute;top:-30px;right:-20px;width:140px;height:140px;border-radius:50%;filter:blur(30px);opacity:.6;pointer-events:none}
-    .pack-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
-    .pack-icon{width:48px;height:48px;border-radius:15px;display:flex;align-items:center;justify-content:center;color:white;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-    .keycap{width:44px;height:38px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 0 rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.25);position:relative;flex:0 0 auto}
-    .keycap::after{content:"";position:absolute;left:7px;right:7px;top:6px;bottom:10px;border-radius:6px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
-    .pack h3{margin:0 0 6px;font-size:22px;line-height:1.2;letter-spacing:-.02em}
-    .pack p{margin:0;color:#bfc7da;font-size:15px;line-height:1.7;min-height:48px}
-    .pack .tag{display:inline-flex;margin-top:16px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);color:#dce3f5;font-size:12px;font-weight:500}
-    /* showcase */
-    .showcase{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:20px;align-items:stretch}
-    .shot-card{padding:12px}
-    .shot-frame{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0f1024}
-    .shot-frame img{width:100%;height:auto;display:block}
-    .shot-meta{padding:16px 8px 6px}
-    .shot-meta h3{margin:0 0 4px;font-size:20px;letter-spacing:-.01em}
-    .shot-meta p{margin:0;color:#b9c2d7;font-size:15px}
-    .stack{display:grid;gap:20px;min-width:0}
-    .icon-card{display:flex;align-items:center;gap:22px;padding:28px}
-    .icon-card img{width:104px;height:104px;border-radius:26px;flex:0 0 auto;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-    .icon-card h3{margin:0 0 8px;font-size:24px;letter-spacing:-.02em}
-    .icon-card p{margin:0;color:#bcc4d8;font-size:16px;line-height:1.75}
-    /* install */
-    .install{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-    .steps{padding:32px}
-    .step{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08);min-width:0}
-    .step:last-of-type{border-bottom:none;padding-bottom:0}
-    .step:first-of-type{padding-top:0}
-    .num{width:36px;height:36px;border-radius:12px;flex:0 0 36px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#f2eeff;background:linear-gradient(135deg,rgba(139,108,255,.55),rgba(86,184,245,.25));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-    .step h3{margin:0 0 5px;font-size:19px;letter-spacing:-.01em}
-    .step p{margin:0;color:#bcc4d8;font-size:16px;line-height:1.75}
-    .step code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px}
-    .note{margin-top:22px;padding:16px 18px;border-radius:18px;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.22);color:#f7d7ba;font-size:15px;line-height:1.75}
-    .note strong{color:#ffd8a8}
-    .req{padding:32px}
-    .req h3{margin:0 0 20px;font-size:28px;letter-spacing:-.02em}
-    .req-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
-    .req-list li{display:flex;gap:12px;align-items:flex-start;color:#c2cada;font-size:16px;line-height:1.7}
-    .req-list .ic{flex:0 0 20px;margin-top:2px}
-    .req-list .ok{color:#86efac}.req-list .no{color:#fca5a5}
-    .req-list strong{color:#f4f6fb}
-    .divider{height:1px;background:rgba(255,255,255,.08);margin:24px 0}
-    /* faq */
-    .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-    .faq-item{padding:28px}
-    .faq-item h3{margin:0 0 10px;font-size:21px;letter-spacing:-.01em}
-    .faq-item p{margin:0;color:#bcc4d8;font-size:16px;line-height:1.8}
-    /* footer */
-    footer{padding:44px 0 64px;color:#9aa3b9;font-size:14px}
-    .foot{display:flex;justify-content:space-between;gap:28px;align-items:flex-start;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:28px}
-    .foot-brand{display:flex;align-items:center;gap:10px;color:#f3f4f8;font-weight:700;font-size:18px;margin-bottom:10px}
-    .foot-brand img{width:30px;height:30px;border-radius:8px}
-    .foot-links{display:flex;gap:10px 20px;flex-wrap:wrap}
-    .foot-links a{color:#b7bfd3}
-    .foot-links a:hover{color:#fff}
-    /* reveal */
-    .reveal{opacity:1;transform:none}
-    .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease, transform .8s ease}
-    .js .reveal.visible{opacity:1;transform:translateY(0)}
-    /* hero: visible on first paint/load (no scroll, no reduced-motion dependency) */
-    @keyframes heroRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
-    .js .hero .reveal{opacity:0;transform:translateY(28px);transition:none;animation:heroRise .85s cubic-bezier(.22,1,.36,1) forwards}
-    .js .hero .eyebrow.reveal{animation-delay:.02s}
-    .js .hero .wordmark.reveal{animation-delay:.10s}
-    .js .hero h1.reveal{animation-delay:.18s}
-    .js .hero .hero-lead.reveal{animation-delay:.28s}
-    .js .hero .hero-actions.reveal{animation-delay:.36s}
-    .js .hero .hero-meta.reveal{animation-delay:.44s}
-    .js .hero .stage.reveal{animation-delay:.18s;animation-duration:.95s;transform:translateY(36px)}
-    .js .hero .reveal.visible{transition:none}
-    /* responsive */
-    @media (max-width:1180px){
-      .packs{grid-template-columns:repeat(3,minmax(0,1fr))}
-    }
-    @media (max-width:980px){
-      section{padding:72px 0}
-      .bento .span-7,.bento .span-5,.bento .span-4,.bento .span-6{grid-column:span 12}
-      .showcase{grid-template-columns:minmax(0,1fr)}
-      .install{grid-template-columns:minmax(0,1fr)}
-      .faq{grid-template-columns:minmax(0,1fr)}
-      .hero{padding-top:52px}
-      .device{transform:rotateX(4deg) rotateY(-3deg)}
-    }
-    @media (max-width:720px){
-      .wrap{width:min(var(--max), calc(100% - 32px))}
-      .nav-links .hide-m{display:none}
-      .nav-links{gap:10px;flex-wrap:nowrap}
-      .nav .btn{width:auto;max-width:100%}
-      .packs{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .hero-actions{flex-direction:column;align-items:stretch}
-      .hero-actions .btn{width:100%}
-      .icon-card{flex-direction:column;align-items:flex-start}
-      .foot{flex-direction:column}
-      .hero-lead{font-size:17px}
-      .section-lead{font-size:17px}
-    }
-    @media (max-width:480px){
-      .packs{grid-template-columns:1fr}
-      .hero h1{font-size:42px}
-      .nav-inner{min-height:62px}
-    }
-    @media (prefers-reduced-motion: reduce){
-      html{scroll-behavior:auto}
-      *,*::before,*::after{animation:none !important;transition:none !important}
-      .js .reveal{opacity:1 !important;transform:none !important}
-      .stage:hover .device{transform:rotateX(7deg) rotateY(-6deg)}
-    }
-  </style>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/InterVariable-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Klaw",
+    "alternateName": "Klaw 苔 — Koke Edition",
+    "operatingSystem": "macOS 14 Sonoma or later, Apple silicon",
+    "applicationCategory": "UtilitiesApplication",
+    "softwareVersion": "3.0.0",
+    "fileSize": "18MB",
+    "downloadUrl": "https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip",
+    "codeRepository": "https://github.com/benzz9769/klaw",
+    "license": "https://github.com/benzz9769/klaw/blob/main/LICENSE",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A Japanese-minimal ASMR keyboard, mouse, nature and instrument sound app for macOS. 100% on-device and offline."
+  }
+  </script>
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"></div>
-  <a class="sr-only" href="#main">ข้ามไปเนื้อหา</a>
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
 
-  <nav class="nav" aria-label="เมนูหลัก">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#top" aria-label="Klaw หน้าแรก">
-        <img src="images/icon-256.png" alt="" width="34" height="34" decoding="async">
-        <span>Klaw</span>
+  <header class="site-nav">
+    <div class="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-2 px-4 sm:px-6">
+      <a class="brand" href="#top" data-i18n-aria="nav.home" aria-label="Klaw — home">
+        <img class="brand-icon" src="images/koke-256.png" width="34" height="34" alt="">
+        <span class="brand-word">Klaw</span>
+        <span class="brand-seal hanko" aria-hidden="true">苔</span>
       </a>
-      <div class="nav-links">
-        <a class="hide-m" href="#features">ฟีเจอร์</a>
-        <a class="hide-m" href="#sounds">เสียงสวิตช์</a>
-        <a class="hide-m" href="#install">วิธีติดตั้ง</a>
-        <a class="btn btn-primary btn-sm" href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
-          ดาวน์โหลด
+
+      <nav class="hidden items-center gap-7 lg:flex" data-i18n-aria="nav.primary" aria-label="Primary">
+        <a class="nav-link" href="#story" data-i18n="nav.story">Story</a>
+        <a class="nav-link" href="#download" data-i18n="nav.sounds">Sounds</a>
+        <a class="nav-link" href="#install" data-i18n="nav.install">Install</a>
+      </nav>
+
+      <div class="flex min-w-0 items-center gap-2 sm:gap-3">
+        <div class="lang-switch" role="group" data-i18n-aria="nav.langAria" aria-label="Choose language">
+          <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="th" aria-pressed="false" lang="th">ไทย</button>
+          <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+          <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button>
+        </div>
+        <a class="nav-download" href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip" target="_blank" rel="noopener noreferrer">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+          <span data-i18n="nav.download">Download</span>
         </a>
       </div>
     </div>
-  </nav>
+  </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="wrap hero-inner">
-        <div class="eyebrow reveal">
-          <span class="dot" aria-hidden="true"></span>
-          <span>เวอร์ชัน 2.0.0 · ฟรีสำหรับ macOS</span>
-        </div>
-        <p class="wordmark reveal">Klaw</p>
-        <h1 class="reveal">
-          <span class="line">ทุกการพิมพ์</span>
-          <span class="line grad">ควรรู้สึกดีแค่นี้</span>
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+      <div class="hero-enso" aria-hidden="true"></div>
+      <div class="hero-inner mx-auto w-full max-w-[1280px] px-5 sm:px-8">
+        <a class="hero-pill" href="#story">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span class="hero-pill-new" data-i18n="hero.badgeNew">Just updated</span>
+          <span class="hero-pill-sep" aria-hidden="true"></span>
+          <span data-i18n="hero.badgeVer">v3.0.0 · Koke Edition</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+
+        <h1 class="hero-title" id="hero-title">
+          <span class="line" data-i18n="hero.titleA">A little ritual</span>
+          <span class="line line-2 gradient-jade" data-i18n="hero.titleB">in every keystroke.</span>
         </h1>
-        <p class="hero-lead reveal">เสียงสวิตช์คีย์บอร์ดเชิงกลแบบ ASMR สำหรับคนทำงานบน Mac เลือกได้ 5 ชุดเสียง CC0 ทำงานเบื้องหลังได้ และออฟไลน์ 100%</p>
-        <div class="hero-actions reveal">
-          <a class="btn btn-primary" href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 19h14"/></svg>
-            ดาวน์โหลดฟรีสำหรับ macOS
+        <p class="hero-lead" data-i18n="hero.lead">Meet Koke, a jade forest spirit who turns typing into calm. Twenty tactile, natural and musical voices. One quiet place to type.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+            <span data-i18n="hero.dl">Download Now</span>
           </a>
-          <a class="btn btn-secondary" href="https://github.com/benzz9769/klaw">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.54.12-3.21 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.67.25 2.9.12 3.21.77.84 1.23 1.92 1.23 3.23 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5Z"/></svg>
-            ดูซอร์สโค้ดบน GitHub
+          <a class="btn btn-ghost" href="#story">
+            <span data-i18n="hero.more">See what’s new</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
           </a>
         </div>
-        <div class="hero-meta reveal" aria-label="ข้อมูลสำคัญ">
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>100% ออฟไลน์ · ไม่เก็บข้อมูลผู้ใช้</span>
-          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v6c0 5 3.5 7.5 9 9 5.5-1.5 9-4 9-9V7l-9-5Z"/><path d="m9 12 2 2 4-5"/></svg>macOS 14+ · Apple silicon</span>
+
+        <div class="hero-meta">
+          <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span data-i18n="hero.m1">Free forever</span></span>
+          <span><span data-i18n="hero.m2">macOS 14+</span></span>
+          <span><span data-i18n="hero.m3">Apple silicon</span></span>
+          <span><span data-i18n="hero.m4">100% on-device</span></span>
         </div>
 
-        <div class="stage reveal" aria-label="ภาพตัวอย่างแอป Klaw">
-          <div class="stage-glow" aria-hidden="true"></div>
-          <div class="float-chip chip-a" aria-hidden="true">
-            <span class="chip-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h4l3 8 4-16 3 8h4"/></svg></span>
-            <span>Press + Release</span>
+        <div class="hero-stage">
+          <span class="vertical-jp vertical-left" aria-hidden="true">苔の森で、音を聴く。</span>
+          <span class="vertical-jp vertical-right" aria-hidden="true">静けさを、打つ。</span>
+
+          <div class="macbook hero-mac" role="img" data-i18n-aria="hero.macAria" aria-label="Klaw v3.0.0 on a MacBook: Matcha Linear playing, with Koke the jade forest spirit.">
+            <div class="mac-lid">
+              <span class="mac-camera" aria-hidden="true"></span>
+              <div class="mac-screen">
+                <div class="screen-slide screen-hero">
+                  <div class="screen-ui">
+                    <div class="app app-light hero-app">
+                      <div class="app-bar">
+                        <div class="app-brand"><img src="images/koke-256.png" alt=""><span>Klaw</span><span class="hanko-ui">苔</span></div>
+                        <div class="app-tabs">
+                          <span class="app-tab active"><span class="tab-glyph">≈</span><span data-i18n="ui.tabPlay">Play</span></span>
+                          <span class="app-tab"><span class="tab-glyph">▦</span><span data-i18n="ui.tabSounds">Sounds</span></span>
+                          <span class="app-tab"><span class="tab-glyph">⇄</span><span data-i18n="ui.tabSettings">Settings</span></span>
+                        </div>
+                        <div class="app-tools">
+                          <span class="tool-dot green" aria-hidden="true">●</span>
+                          <span class="tool-dot" aria-hidden="true">♪</span>
+                          <span class="tool-dot" aria-hidden="true">≈</span>
+                          <span class="tool-dot" aria-hidden="true"><span class="moon"></span></span>
+                        </div>
+                      </div>
+
+                      <div class="app-body">
+                        <div class="hero-panel">
+                          <div class="hero-koke-row">
+                            <div class="koke-portrait"><img src="images/koke-256.png" alt=""></div>
+                            <div>
+                              <p class="hero-greeting" data-i18n="ui.greeting">Good evening</p>
+                              <h2 class="hero-voice-name" data-i18n="ui.matcha">Matcha Linear</h2>
+                              <p class="hero-voice-meta"><span class="leaf-dot"></span><span data-i18n="ui.keyboardMeta">Keyboard · 22 keys</span></p>
+                            </div>
+                          </div>
+                          <div class="waveform" data-bars="28" aria-hidden="true"></div>
+                          <div class="hero-cta-row">
+                            <span class="ui-round" aria-hidden="true">‹</span>
+                            <span class="ui-btn"><span class="tri" aria-hidden="true"></span><span data-i18n="ui.preview">Play preview</span></span>
+                            <span class="ui-round" aria-hidden="true">›</span>
+                          </div>
+                          <div class="hero-sliders" aria-hidden="true">
+                            <div class="slider-row">
+                              <span>♪</span>
+                              <span class="ui-track"><span class="ui-fill" style="width:72%"></span><span class="ui-knob" style="left:72%"></span></span>
+                              <output>72</output>
+                            </div>
+                            <div class="slider-row">
+                              <span>⇌</span>
+                              <span class="ui-track"><span class="ui-fill warm" style="width:56%"></span><span class="ui-knob" style="left:56%"></span></span>
+                              <output>0</output>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="hero-panel keyboard-panel">
+                          <div class="hero-keybar">
+                            <span data-i18n="ui.touchKeys">Try the keys</span>
+                            <span class="key-status"><span class="status-pip"></span><span data-i18n="ui.live">Live</span></span>
+                          </div>
+                          <div class="keycap-grid" aria-hidden="true">
+                            <span class="kc">Q</span><span class="kc">W</span><span class="kc">E</span><span class="kc">R</span><span class="kc">T</span><span class="kc">Y</span><span class="kc">U</span><span class="kc">I</span><span class="kc">O</span><span class="kc">P</span>
+                            <span class="kc">A</span><span class="kc">S</span><span class="kc">D</span><span class="kc">F</span><span class="kc">G</span><span class="kc">H</span><span class="kc">J</span><span class="kc pressed">K</span><span class="kc">L</span><span class="kc">;</span>
+                            <span class="kc">Z</span><span class="kc">X</span><span class="kc">C</span><span class="kc">V</span><span class="kc">B</span><span class="kc">N</span><span class="kc">M</span><span class="kc">,</span><span class="kc">.</span><span class="kc">/</span>
+                            <span class="kc wide-2">⇧</span><span class="kc">⌫</span><span class="kc wide-4" style="grid-column:span 4">Space</span><span class="kc">⌥</span><span class="kc wide-2">↩</span>
+                          </div>
+                          <div class="hero-typing-line"><span><span data-i18n="ui.typing">Start typing here…</span><span class="typing-caret"></span></span><span>ASMR</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mac-base" aria-hidden="true">
+              <div class="mac-keys"></div>
+              <div class="mac-trackpad"></div>
+            </div>
+            <div class="mac-shadow" aria-hidden="true"></div>
           </div>
-          <div class="float-chip chip-b" aria-hidden="true">
-            <span class="chip-icon" style="background:linear-gradient(135deg,#f97316,#ffb067)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
-            <span>5 ชุดเสียง</span>
-          </div>
-          <div class="float-chip chip-c" aria-hidden="true">
-            <span class="chip-icon" style="background:linear-gradient(135deg,#34d399,#38bdf8)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/></svg></span>
-            <span>100% ออฟไลน์</span>
-          </div>
-          <div class="device-wrap">
-            <div class="device" id="device">
-              <div class="device-screen">
-                <img src="images/01-play.jpg" alt="หน้าจอแอป Klaw แสดงช่องทดสอบพิมพ์ คลื่นเสียงตอบสนอง และสถิติการกดแป้นพิมพ์" width="1400" height="1053" fetchpriority="high" decoding="async">
-              </div>
-            </div>
-            <div class="reflection" aria-hidden="true"></div>
-          </div>
-          <div class="stage-floor" aria-hidden="true"></div>
-        </div>
-      </div>
-    </section>
-    <section id="features">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow-sm">ออกแบบมาให้รู้สึกดี</div>
-          <h2 class="section-title">เล็ก เบา<br>แต่มีมิติลึกกว่าที่คิด</h2>
-          <p class="section-lead">Klaw ไม่ใช่แค่เสียงคลิก แต่มันคือบรรยากาศการพิมพ์ที่ตั้งใจออกแบบให้ลื่น มือ และไม่รบกวนสมาธิ</p>
-        </div>
 
-        <div class="bento">
-          <article class="card card-pad span-7 feature-card reveal">
-            <div>
-              <div class="feature-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h4l3 8 4-16 3 8h4"/></svg>
-              </div>
-              <h3>เสียงกดลงและปล่อยจริง</h3>
-              <p>ทุกชุดเสียงมีทั้งจังหวะ <strong>press</strong> และ <strong>release</strong> แยกกัน พร้อมความต่างของปุ่ม Space, Enter, Backspace และปุ่มพิเศษ ให้จังหวะการพิมพ์ฟังเป็นธรรมชาติ</p>
-            </div>
-            <div class="visual-panel" aria-hidden="true">
-              <div class="wave">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="card card-pad span-5 feature-card reveal">
-            <div>
-              <div class="feature-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 20h8"/></svg>
-              </div>
-              <h3>อยู่เบื้องหลังได้เงียบ ๆ</h3>
-              <p>ปิดหน้าต่างได้ แต่ Klaw ยังทำงานต่อ มีไอคอน keycap ที่เมนูบาร์ให้เปิด/ปิดเสียง เลือกแพ็ก หรือออกจากแอปได้ทันที</p>
-            </div>
-            <div class="visual-panel" aria-hidden="true">
-              <div class="mini-ui">
-                <span class="mini-pill active">เปิดเสียง</span>
-                <span class="mini-pill">Creamy Thock</span>
-                <span class="mini-pill">ออกจาก Klaw</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="card card-pad span-4 feature-card reveal">
-            <div>
-              <div class="feature-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 3.5 7.5 9 9 5.5-1.5 9-4 9-9V7l-9-5Z"/><path d="m9 12 2 2 4-5"/></svg>
-              </div>
-              <h3>ออฟไลน์ 100%</h3>
-              <p>ทำงานในเครื่องทั้งหมด ไม่ส่งข้อมูลออกเน็ต ไม่เก็บประวัติการพิมพ์ เก็บแค่ค่าตั้งค่าที่คุณเลือก</p>
-            </div>
-          </article>
-
-          <article class="card card-pad span-4 feature-card reveal">
-            <div>
-              <div class="feature-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-              </div>
-              <h3>ปรับได้ตามใจ</h3>
-              <p>เปิด/ปิดการฟังทั่วเครื่อง เสียงปล่อยปุ่ม และความดังได้จากหน้าตั้งค่าที่เรียบง่าย</p>
-            </div>
-          </article>
-
-          <article class="card card-pad span-4 feature-card reveal">
-            <div>
-              <div class="feature-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-              </div>
-              <h3>ฟรี และโปร่งใส</h3>
-              <p>ซอร์สโค้ดเปิดบน GitHub ใช้เสียง CC0 และฟอนต์ Anuphan (OFL) ดาวน์โหลดได้ทันที</p>
-            </div>
-          </article>
+          <a class="hero-scroll" href="#story">
+            <span class="scroll-mouse" aria-hidden="true"><i></i></span>
+            <span data-i18n="hero.scroll">Scroll to explore</span>
+          </a>
         </div>
       </div>
     </section>
 
-    <section id="sounds">
-      <div class="wrap">
-        <div class="section-head center reveal">
-          <div class="eyebrow-sm">5 ชุดเสียง</div>
-          <h2 class="section-title center">เลือกสวิตช์ที่ใช่<br>กับมือคุณ</h2>
-          <p class="section-lead center">เสียงจากแหล่ง open-source (CC0) ครบทั้งจังหวะกดลงและปล่อย ให้ความรู้สึกเหมือนคีย์บอร์ดเชิงกลจริง</p>
+    <!-- NUMBERS -->
+    <section class="stats-band" aria-label="Klaw at a glance">
+      <div class="stats-grid mx-auto w-full max-w-[1180px] px-3 sm:px-6" data-reveal>
+        <div class="stat"><div class="stat-value">20</div><div class="stat-label" data-i18n="stats.voices">voices to explore</div></div>
+        <div class="stat"><div class="stat-value">03</div><div class="stat-label" data-i18n="stats.ambience">ambience loops</div></div>
+        <div class="stat"><div class="stat-value">04</div><div class="stat-label" data-i18n="stats.langs">app languages</div></div>
+        <div class="stat"><div class="stat-value">100<span class="suffix">%</span></div><div class="stat-label" data-i18n="stats.offline">on-device &amp; offline</div></div>
+      </div>
+    </section>
+
+    <!-- SCROLLYTELLING -->
+    <section class="story" id="story" aria-labelledby="story-heading">
+      <div class="story-pin" data-act="0">
+        <div class="story-aura" aria-hidden="true"></div>
+        <div class="story-head">
+          <h2 class="story-head-pill" id="story-heading"><span class="mark" aria-hidden="true"></span><span data-i18n="story.eyebrow">Three quiet upgrades</span></h2>
+          <span class="story-head-jp" lang="ja" aria-hidden="true">三つの静けさ</span>
         </div>
 
-        <div class="packs">
-          <article class="pack reveal">
-            <div class="pack-glow" style="background:#8B6CFF" aria-hidden="true"></div>
-            <div class="pack-top">
-              <div class="pack-icon" style="background:linear-gradient(135deg,#8B6CFF,#5B4BC4);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9" rx="6.5" ry="4"/><path d="M5.5 9v3c0 2.2 2.9 4 6.5 4s6.5-1.8 6.5-4V9"/></svg>
-              </div>
-              <div class="keycap" aria-hidden="true"></div>
-            </div>
-            <h3>Creamy Thock</h3>
-            <p>ทุ้มนุ่ม ลื่น ๆ แบบ ASMR</p>
-            <span class="tag">Linear / Thock</span>
+        <div class="story-grid">
+          <!-- Feature 1 -->
+          <article class="feature-card" data-side="left" data-feature="0">
+            <span class="feature-kanji" aria-hidden="true">音</span>
+            <p class="feature-kicker" data-i18n="f1.kicker">01 · Sound library</p>
+            <h3 class="feature-title" data-i18n="f1.title">Every key finds its voice.</h3>
+            <p class="feature-body" data-i18n="f1.body">Ten keyboards, from Matcha Linear to Sumi Ink. Kumo Click for your mouse. Four nature moods and five instruments, all one click away.</p>
+            <div class="feature-chip"><span class="chip-dot" aria-hidden="true"></span><span data-i18n="f1.chip">20 voices · 5 categories</span></div>
           </article>
 
-          <article class="pack reveal">
-            <div class="pack-glow" style="background:#4FC3F7" aria-hidden="true"></div>
-            <div class="pack-top">
-              <div class="pack-icon" style="background:linear-gradient(135deg,#4FC3F7,#2A8FC0);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
-              </div>
-              <div class="keycap" aria-hidden="true"></div>
-            </div>
-            <h3>Cherry MX Blue</h3>
-            <p>คลิกชัด คม สดใส</p>
-            <span class="tag">Clicky</span>
+          <!-- Feature 2 -->
+          <article class="feature-card" data-side="right" data-feature="1">
+            <span class="feature-kanji" aria-hidden="true">間</span>
+            <p class="feature-kicker" data-i18n="f2.kicker">02 · Tune &amp; layer</p>
+            <h3 class="feature-title" data-i18n="f2.title">Shape the room around you.</h3>
+            <p class="feature-body" data-i18n="f2.body">Dial in the perfect tone with live EQ, then layer soft mouse clicks, rain, a stream or wind beneath your keys.</p>
+            <div class="feature-chip"><span class="chip-dot" aria-hidden="true"></span><span data-i18n="f2.chip">Live EQ · Mouse · Ambience</span></div>
           </article>
 
-          <article class="pack reveal">
-            <div class="pack-glow" style="background:#C08457" aria-hidden="true"></div>
-            <div class="pack-top">
-              <div class="pack-icon" style="background:linear-gradient(135deg,#C08457,#8B5A3C);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h3l2-5 6 10 2-5h3"/><circle cx="12" cy="12" r="8"/></svg>
-              </div>
-              <div class="keycap" aria-hidden="true"></div>
-            </div>
-            <h3>MX Brown Tactile</h3>
-            <p>Tactile กำลังดี นุ่มมือ</p>
-            <span class="tag">Tactile</span>
+          <!-- Feature 3 -->
+          <article class="feature-card" data-side="left" data-feature="2">
+            <span class="feature-kanji" aria-hidden="true">静</span>
+            <p class="feature-kicker" data-i18n="f3.kicker">03 · Quiet &amp; personal</p>
+            <h3 class="feature-title" data-i18n="f3.title">Quiet when it matters.</h3>
+            <p class="feature-body" data-i18n="f3.body">Klaw fades out when a call uses your microphone, waits in the menu bar, and speaks four languages. Dress it in washi light or sumi dark.</p>
+            <div class="feature-chip"><span class="chip-dot" aria-hidden="true"></span><span data-i18n="f3.chip">Auto-quiet · Menu bar · 4 languages</span></div>
           </article>
 
-          <article class="pack reveal">
-            <div class="pack-glow" style="background:#7C6AE6" aria-hidden="true"></div>
-            <div class="pack-top">
-              <div class="pack-icon" style="background:linear-gradient(135deg,#7C6AE6,#5547B8);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/></svg>
-              </div>
-              <div class="keycap" aria-hidden="true"></div>
-            </div>
-            <h3>Topre Deep</h3>
-            <p>ทุ้มลึก แน่น เงียบหรู</p>
-            <span class="tag">Thock / Deep</span>
-          </article>
+          <!-- Sticky MacBook with 3 changing screens -->
+          <div class="story-device">
+            <div class="macbook story-mac" role="img" aria-label="Klaw app previews: sound library, tone studio and quiet settings">
+              <div class="mac-lid">
+                <span class="mac-camera" aria-hidden="true"></span>
+                <div class="mac-screen">
+                  <!-- SCREEN 1: LIBRARY -->
+                  <div class="screen-slide">
+                    <div class="screen-ui">
+                      <div class="app app-light lib-app">
+                        <div class="app-bar">
+                          <div class="app-brand"><img src="images/koke-256.png" alt=""><span>Klaw</span><span class="hanko-ui">苔</span></div>
+                          <div class="app-tabs">
+                            <span class="app-tab"><span class="tab-glyph">≈</span><span data-i18n="ui.tabPlay">Play</span></span>
+                            <span class="app-tab active"><span class="tab-glyph">▦</span><span data-i18n="ui.tabSounds">Sounds</span></span>
+                            <span class="app-tab"><span class="tab-glyph">⇄</span><span data-i18n="ui.tabSettings">Settings</span></span>
+                          </div>
+                          <div class="app-tools">
+                            <span class="tool-dot green" aria-hidden="true">●</span>
+                            <span class="tool-dot" aria-hidden="true">♪</span>
+                            <span class="tool-dot" aria-hidden="true">≈</span>
+                            <span class="tool-dot green" aria-hidden="true"><span class="moon"></span></span>
+                          </div>
+                        </div>
+                        <div class="lib-body">
+                          <div class="lib-head">
+                            <div class="lib-title-wrap"><h3 class="lib-title" data-i18n="ui.libraryTitle">Sound library</h3><span class="lib-count" data-i18n="ui.voices">20 voices</span></div>
+                            <div class="lib-cats">
+                              <span class="lib-chip active"><span data-i18n="ui.all">All</span><span class="n">20</span></span>
+                              <span class="lib-chip"><span data-i18n="ui.keyboards">Keyboards</span><span class="n">10</span></span>
+                              <span class="lib-chip"><span data-i18n="ui.mouse">Mouse</span><span class="n">1</span></span>
+                              <span class="lib-chip"><span data-i18n="ui.nature">Nature</span><span class="n">4</span></span>
+                              <span class="lib-chip"><span data-i18n="ui.instruments">Instruments</span><span class="n">5</span></span>
+                            </div>
+                          </div>
+                          <div class="lib-grid">
+                            <div class="voice"><span class="voice-icon" style="--vc:#bf9f7d">C</span><span class="voice-name">Creamy Thock</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#5f9bd0">B</span><span class="voice-name">Cherry Blue</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#ae795a">M</span><span class="voice-name">MX Brown Tactile</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#8676bc">T</span><span class="voice-name">Topre Deep</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#879e8c">S</span><span class="voice-name">Silent ASMR</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
 
-          <article class="pack reveal">
-            <div class="pack-glow" style="background:#94A3B8" aria-hidden="true"></div>
-            <div class="pack-top">
-              <div class="pack-icon" style="background:linear-gradient(135deg,#94A3B8,#64748B);">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s-6 6.5-6 10a6 6 0 0 0 12 0c0-3.5-6-10-6-10Z"/><path d="M9 14c1.5 1 4.5 1 6 0"/></svg>
+                            <div class="voice active"><span class="voice-icon" style="--vc:#7c9b58">茶</span><span class="voice-name">Matcha Linear</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#d78fa1">桜</span><span class="voice-name">Sakura Clicky</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#66788b">墨</span><span class="voice-name">Sumi Ink</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#629781">竹</span><span class="voice-name">Take Bamboo</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#8f91a6">紙</span><span class="voice-name">Washi Origami</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+
+                            <div class="voice"><span class="voice-icon" style="--vc:#7894ae">雲</span><span class="voice-name">Kumo Click</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#6b9baa">雨</span><span class="voice-name">Ame Rain</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#4f9596">川</span><span class="voice-name">Kawa Stream</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#7d9ca6">風</span><span class="voice-name">Kaze Wind</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#91a3ba">雪</span><span class="voice-name">Yuki Snow</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+
+                            <div class="voice"><span class="voice-icon" style="--vc:#b68965">琴</span><span class="voice-name">Koto</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#ae7d96">三</span><span class="voice-name">Shamisen</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#8c9d73">笛</span><span class="voice-name">Fue</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#b88361">太</span><span class="voice-name">Taiko</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                            <div class="voice"><span class="voice-icon" style="--vc:#b39760">鈴</span><span class="voice-name">Suzu</span><span class="voice-wave" data-bars="13"></span><span class="voice-play">▶</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SCREEN 2: TUNE -->
+                  <div class="screen-slide">
+                    <div class="screen-ui">
+                      <div class="app app-dark tune-app">
+                        <div class="app-bar">
+                          <div class="app-brand"><img src="images/koke-256.png" alt=""><span>Klaw</span><span class="hanko-ui">苔</span></div>
+                          <div class="app-tabs">
+                            <span class="app-tab"><span class="tab-glyph">≈</span><span data-i18n="ui.tabPlay">Play</span></span>
+                            <span class="app-tab"><span class="tab-glyph">▦</span><span data-i18n="ui.tabSounds">Sounds</span></span>
+                            <span class="app-tab active"><span class="tab-glyph">⇌</span><span data-i18n="ui.tabTune">Tune</span></span>
+                          </div>
+                          <div class="app-tools">
+                            <span class="tool-dot green" aria-hidden="true">●</span>
+                            <span class="tool-dot" aria-hidden="true">♪</span>
+                            <span class="tool-dot" aria-hidden="true">≈</span>
+                            <span class="tool-dot" aria-hidden="true"><span class="moon"></span></span>
+                          </div>
+                        </div>
+                        <div class="tune-body">
+                          <div class="tune-panel">
+                            <div class="tune-hero">
+                              <div class="tune-koke"><img src="images/koke-256.png" alt=""></div>
+                              <div>
+                                <p class="tune-kicker" data-i18n="ui.tuneKicker">Now playing</p>
+                                <h3 class="tune-name">Matcha Linear</h3>
+                                <p class="tune-meta" data-i18n="ui.keyboardMeta">Keyboard · 22 keys</p>
+                              </div>
+                            </div>
+                            <div class="tune-wave" data-bars="30" aria-hidden="true"></div>
+                            <div class="control-row"><span data-i18n="ui.volume">Volume</span><span class="range-track"><span class="range-fill" style="width:72%"></span><span class="range-knob" style="left:72%"></span></span><output>72</output></div>
+                            <div class="control-row"><span data-i18n="ui.tone">Tone</span><span class="range-track"><span class="range-fill tone" style="width:58%"></span><span class="range-knob" style="left:58%"></span></span><output>+18</output></div>
+                            <div class="tone-scale"><span data-i18n="ui.deep">Deep</span><span data-i18n="ui.bright">Bright</span></div>
+                          </div>
+                          <div class="tune-panel">
+                            <div class="layers-head">
+                              <h3 class="layers-title" data-i18n="ui.layersTitle">Layer the room</h3>
+                              <span class="layers-badge"><span class="mini-bars" aria-hidden="true"><i style="height:45%"></i><i style="height:90%"></i><i style="height:65%"></i></span><span data-i18n="ui.layersBadge">Live mix</span></span>
+                            </div>
+                            <div class="layer-list">
+                              <div class="layer on"><span class="layer-dot" style="--vc:#6f8db0">雲</span><span class="layer-text"><span class="layer-name">Kumo Click</span><span class="layer-sub" data-i18n="ui.layerMouse">Mouse clicks &amp; wheel</span></span><span class="toggle-ui on" aria-hidden="true"></span></div>
+                              <div class="layer on"><span class="layer-dot" style="--vc:#6896a8">雨</span><span class="layer-text"><span class="layer-name">Ame Rain</span><span class="layer-sub" data-i18n="ui.layerRain">Rain ambience</span></span><span class="toggle-ui on" aria-hidden="true"></span></div>
+                              <div class="layer"><span class="layer-dot" style="--vc:#4d9291">川</span><span class="layer-text"><span class="layer-name">Kawa Stream</span><span class="layer-sub" data-i18n="ui.layerStream">Stream ambience</span></span><span class="toggle-ui" aria-hidden="true"></span></div>
+                              <div class="layer"><span class="layer-dot" style="--vc:#7a98a2">風</span><span class="layer-text"><span class="layer-name">Kaze Wind</span><span class="layer-sub" data-i18n="ui.layerWind">Wind ambience</span></span><span class="toggle-ui" aria-hidden="true"></span></div>
+                            </div>
+                            <div class="layer-mix"><span class="mix-dot" aria-hidden="true"></span><span data-i18n="ui.mix">Matcha + Kumo + Ame rain layering now</span></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- SCREEN 3: QUIET -->
+                  <div class="screen-slide">
+                    <div class="screen-ui">
+                      <div class="app app-light quiet-app">
+                        <div class="app-bar">
+                          <div class="app-brand"><img src="images/koke-256.png" alt=""><span>Klaw</span><span class="hanko-ui">苔</span></div>
+                          <div class="app-tabs">
+                            <span class="app-tab"><span class="tab-glyph">≈</span><span data-i18n="ui.tabPlay">Play</span></span>
+                            <span class="app-tab"><span class="tab-glyph">▦</span><span data-i18n="ui.tabSounds">Sounds</span></span>
+                            <span class="app-tab active"><span class="tab-glyph">⇄</span><span data-i18n="ui.tabSettings">Settings</span></span>
+                          </div>
+                          <div class="app-tools">
+                            <span class="tool-dot green" aria-hidden="true">●</span>
+                            <span class="tool-dot" aria-hidden="true">♪</span>
+                            <span class="tool-dot" aria-hidden="true">≈</span>
+                            <span class="tool-dot green" aria-hidden="true"><span class="moon"></span></span>
+                          </div>
+                        </div>
+                        <div class="quiet-body">
+                          <div class="quiet-hero">
+                            <div class="quiet-rings" aria-hidden="true"></div>
+                            <div class="quiet-koke"><img src="images/koke-256.png" alt=""></div>
+                            <span class="quiet-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="ui.quietStatus">Microphone in use</span></span>
+                            <h3 class="quiet-heading" data-i18n="ui.quietHeading">Quiet mode is on</h3>
+                            <p class="quiet-copy" data-i18n="ui.quietBody">Klaw gently fades out while your call or meeting is active.</p>
+                          </div>
+                          <div class="settings-card">
+                            <div class="set-row">
+                              <span class="set-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8 21h8"/></svg></span>
+                              <span class="set-text"><span class="set-title" data-i18n="ui.autoQuiet">Auto-quiet in calls</span><span class="set-sub" data-i18n="ui.autoQuietSub">When another app uses the microphone</span></span>
+                              <span class="toggle-ui light on" aria-hidden="true"></span>
+                            </div>
+                            <div class="set-row">
+                              <span class="set-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="6"/><path d="M12 7v4"/></svg></span>
+                              <span class="set-text"><span class="set-title" data-i18n="ui.mouseSounds">Mouse sounds</span><span class="set-sub" data-i18n="ui.mouseSub">Clicks and scroll wheel</span></span>
+                              <span class="toggle-ui light on" aria-hidden="true"></span>
+                            </div>
+                            <div class="set-row">
+                              <span class="set-icon" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v9"/><path d="M6.5 7.5a8 8 0 1 0 11 0"/></svg></span>
+                              <span class="set-text"><span class="set-title" data-i18n="ui.launchLogin">Launch at login</span><span class="set-sub" data-i18n="ui.launchSub">Lives quietly in your menu bar</span></span>
+                              <span class="toggle-ui light" aria-hidden="true"></span>
+                            </div>
+                            <div class="set-divider"></div>
+                            <p class="set-label" data-i18n="ui.language">Language</p>
+                            <div class="lang-chips" aria-hidden="true">
+                              <span class="lang-chip active">EN</span><span class="lang-chip">ไทย</span><span class="lang-chip">日本語</span><span class="lang-chip">中文</span>
+                            </div>
+                            <p class="set-label mt-1" data-i18n="ui.appearance">Appearance</p>
+                            <div class="theme-swatches" aria-hidden="true">
+                              <span class="swatch active"><span class="swatch-chip"></span><span data-i18n="ui.light">Washi light</span></span>
+                              <span class="swatch dark"><span class="swatch-chip"></span><span data-i18n="ui.dark">Sumi dark</span></span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="keycap" aria-hidden="true"></div>
+              <div class="mac-base" aria-hidden="true">
+                <div class="mac-keys"></div>
+                <div class="mac-trackpad"></div>
+              </div>
+              <div class="mac-shadow" aria-hidden="true"></div>
             </div>
-            <h3>Silent ASMR</h3>
-            <p>เบา นุ่ม เงียบละมุน</p>
-            <span class="tag">Silent / Linear</span>
-          </article>
+          </div>
+        </div>
+
+        <div class="story-progress" role="group" aria-label="Feature progress">
+          <button class="progress-step is-active" type="button" data-step="0" aria-current="step"><span class="num">01</span><span class="bar" aria-hidden="true"></span><span data-i18n="story.p1">Sound</span></button>
+          <button class="progress-step" type="button" data-step="1"><span class="num">02</span><span class="bar" aria-hidden="true"></span><span data-i18n="story.p2">Tune</span></button>
+          <button class="progress-step" type="button" data-step="2"><span class="num">03</span><span class="bar" aria-hidden="true"></span><span data-i18n="story.p3">Quiet</span></button>
         </div>
       </div>
     </section>
-    <section id="showcase">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow-sm">หน้าตาแอป</div>
-          <h2 class="section-title">กระจกใส ออโรรา<br>และคีย์แคป</h2>
-          <p class="section-lead">ภาพหน้าจอจริงจาก Klaw v2.0.0 บน macOS</p>
+
+    <!-- CTA -->
+    <section class="cta-section" id="download" aria-labelledby="cta-title">
+      <div class="cta-sun" aria-hidden="true"></div>
+      <div class="cta-enso" aria-hidden="true"></div>
+      <div class="cta-kanji" aria-hidden="true">苔</div>
+      <div class="relative z-[1] mx-auto w-full max-w-[1180px] px-5 sm:px-8">
+        <div class="cta-header" data-reveal>
+          <span class="eyebrow" data-i18n="cta.eyebrow">Koke Edition · Version 3.0.0</span>
+          <h2 class="cta-title" id="cta-title"><span data-i18n="cta.titleA">Bring a little calm</span><span class="gradient-warm" data-i18n="cta.titleB">to your keyboard.</span></h2>
+          <p class="cta-lead" data-i18n="cta.lead">Free, open source, and entirely yours. No account, no subscription, no cloud.</p>
         </div>
 
-        <div class="showcase">
-          <article class="card shot-card reveal">
-            <div class="shot-frame">
-              <img src="images/02-packs.jpg" alt="หน้าจอเลือกชุดเสียงสวิตช์ 5 ชุด ในแอป Klaw" loading="lazy" decoding="async" width="1400" height="1053">
+        <div class="cta-card" data-reveal>
+          <div class="cta-card-grid">
+            <div class="price-col">
+              <div class="price-brand"><img src="images/koke-256.png" width="29" height="29" alt=""><span>Klaw</span><span class="hanko" aria-hidden="true">苔</span></div>
+              <p class="price-label" data-i18n="cta.priceLabel">Price</p>
+              <p class="price-value" data-i18n="cta.price">Free</p>
+              <p class="price-note" data-i18n="cta.priceNote">Forever. No account needed.</p>
             </div>
-            <div class="shot-meta">
-              <h3>เลือกเสียงที่ใช่ในคลิกเดียว</h3>
-              <p>การ์ดชุดเสียงชัดเจน สลับได้ทันที พร้อมลองฟังก่อนเลือก</p>
+
+            <div class="cta-actions-col">
+              <a class="btn btn-primary" href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+                <span data-i18n="cta.dl">Download for macOS</span>
+              </a>
+              <a class="cta-github" href="https://github.com/benzz9769/klaw" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.54.12-3.21 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.67.25 2.9.12 3.21.77.84 1.23 1.92 1.23 3.23 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5Z"/></svg>
+                <span data-i18n="cta.github">View source on GitHub</span>
+              </a>
+              <div class="cta-meta"><span>v3.0.0</span><span>18 MB</span><span>macOS 14+</span><span>Apple silicon</span></div>
+              <div class="cta-updated"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="footer.updated">Updated December 2026</span><span>·</span><span>Koke Edition</span></div>
             </div>
-          </article>
 
-          <div class="stack">
-            <article class="card shot-card reveal">
-              <div class="shot-frame">
-                <img src="images/03-settings.jpg" alt="หน้าจอตั้งค่า Klaw สำหรับเปิดการฟังทั่วเครื่อง เสียงปล่อยปุ่ม และความดัง" loading="lazy" decoding="async" width="1400" height="1053">
-              </div>
-              <div class="shot-meta">
-                <h3>ตั้งค่าง่าย ไม่รก</h3>
-                <p>ทุกอย่างอยู่ในที่เดียว ปรับแล้วเห็นผลทันที</p>
-              </div>
-            </article>
-
-            <article class="card icon-card reveal">
-              <img src="images/icon-512.png" alt="ไอคอน Klaw รูปคีย์แคปตัว K" width="104" height="104" loading="lazy" decoding="async">
-              <div>
-                <h3>ไอคอนใหม่แบบ keycap</h3>
-                <p>ออกแบบเป็นปุ่มคีย์แคป 3D พร้อมตัว K และคลื่นเสียง ให้เข้ากับตัวแอปและเมนูบาร์</p>
-              </div>
-            </article>
+            <div class="cta-includes">
+              <p class="includes-title" data-i18n="cta.includes">Inside the Koke Edition</p>
+              <ul class="includes-list">
+                <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i1">20 voices plus a mouse layer</span></li>
+                <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i2">Rain, stream and wind ambience</span></li>
+                <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i3">Auto-quiet during calls</span></li>
+                <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i4">Washi light and sumi dark themes</span></li>
+                <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i5">Thai, English, Japanese and Chinese</span></li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="install">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow-sm">เริ่มใช้งาน</div>
-          <h2 class="section-title">ติดตั้งในไม่กี่ขั้นตอน</h2>
-          <p class="section-lead">ดาวน์โหลด แตกไฟล์ แล้วลากไปใส่ Applications ได้เลย</p>
-        </div>
-
-        <div class="install">
-          <div class="card steps reveal">
-            <div class="step">
-              <div class="num">1</div>
-              <div>
-                <h3>ดาวน์โหลดไฟล์</h3>
-                <p>กดปุ่ม <a href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip">ดาวน์โหลดฟรีสำหรับ macOS</a> เพื่อรับไฟล์ <code>Klaw.app.zip</code></p>
-              </div>
-            </div>
-            <div class="step">
-              <div class="num">2</div>
-              <div>
-                <h3>แตกไฟล์แล้วลากไป Applications</h3>
-                <p>ดับเบิลคลิกไฟล์ zip เพื่อแตก แล้วลาก <strong>Klaw.app</strong> ไปไว้ในโฟลเดอร์ <strong>Applications</strong> (ถ้ามีตัวเดิมอยู่ให้เลือก Replace)</p>
-              </div>
-            </div>
-            <div class="step">
-              <div class="num">3</div>
-              <div>
-                <h3>เปิดครั้งแรก</h3>
-                <p>เพราะแอปยังไม่ได้ notarize (ad-hoc signed) ให้ <strong>คลิกขวา &gt; Open</strong> แล้วกด Open อีกครั้ง หรือไปที่ <strong>System Settings &gt; Privacy &amp; Security</strong> แล้วกด <strong>Open Anyway</strong></p>
-              </div>
-            </div>
-            <div class="step">
-              <div class="num">4</div>
-              <div>
-                <h3>อนุญาตเพื่อให้ฟังเสียงนอกแอป</h3>
-                <p>ไปที่ <strong>System Settings &gt; Privacy &amp; Security &gt; Accessibility</strong> และ <strong>Input Monitoring</strong> แล้วเปิดให้ <strong>Klaw</strong> จากนั้นกลับมาแอปกด “ตรวจสถานะสิทธิ์ใหม่”</p>
-              </div>
-            </div>
-            <div class="note">
-              <strong>หมายเหตุ:</strong> ถ้ายังไม่อนุญาตสิทธิ์ แอปยังเล่นเสียงในแท็บ “เล่นเสียง” (ในแอป) ได้ตามปกติ แต่จะยังไม่ได้ยินเสียงตอนพิมพ์นอกแอป
-            </div>
+    <!-- INSTALL -->
+    <section class="install-section" id="install" aria-labelledby="install-title">
+      <div class="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
+        <div class="install-head" data-reveal>
+          <div>
+            <span class="eyebrow" data-i18n="install.eyebrow">Getting started</span>
+            <h2 class="install-title" id="install-title" data-i18n="install.title">On your Mac in a minute.</h2>
           </div>
+          <p class="install-lead" data-i18n="install.lead">No account. No setup wizard. Just quieter typing.</p>
+        </div>
 
-          <div class="card req reveal">
-            <h3>ความต้องการระบบ</h3>
-            <ul class="req-list">
-              <li>
-                <span class="ic ok" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <span><strong>macOS 14 (Sonoma)</strong> หรือใหม่กว่า</span>
-              </li>
-              <li>
-                <span class="ic ok" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <span><strong>Apple silicon</strong> (M1, M2, M3, M4 หรือใหม่กว่า)</span>
-              </li>
-              <li>
-                <span class="ic ok" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-                <span>ทำงาน <strong>ออฟไลน์ 100%</strong> ไม่ต้องเชื่อมต่ออินเทอร์เน็ต</span>
-              </li>
-              <li>
-                <span class="ic no" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
-                <span><strong>Windows ยังไม่พร้อมให้ดาวน์โหลด</strong> ในเวอร์ชันนี้ (รองรับเฉพาะ macOS)</span>
-              </li>
-            </ul>
-            <div class="divider"></div>
-            <p style="margin:0 0 16px;color:#bcc4d8;font-size:16px;line-height:1.75">ต้องการดูซอร์สโค้ดหรือ build เอง?</p>
-            <a class="btn btn-secondary" href="https://github.com/benzz9769/klaw" style="width:100%;">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.54.12-3.21 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.67.25 2.9.12 3.21.77.84 1.23 1.92 1.23 3.23 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5Z"/></svg>
-              เปิดดูที่ GitHub
-            </a>
-          </div>
+        <div class="install-grid">
+          <article class="install-card" data-jp="一" data-reveal>
+            <span class="install-num"><span class="num-line"></span><span data-i18n="install.step1">Step 01</span></span>
+            <h3 data-i18n="install.s1t">Download &amp; unzip</h3>
+            <p data-i18n="install.s1b">Open Klaw.app.zip, then drag Klaw into Applications.</p>
+          </article>
+          <article class="install-card" data-jp="二" data-reveal>
+            <span class="install-num"><span class="num-line"></span><span data-i18n="install.step2">Step 02</span></span>
+            <h3 data-i18n="install.s2t">Open with right-click</h3>
+            <p data-i18n="install.s2b">Choose Open the first time. Klaw is ad-hoc signed, not notarized.</p>
+          </article>
+          <article class="install-card" data-jp="三" data-reveal>
+            <span class="install-num"><span class="num-line"></span><span data-i18n="install.step3">Step 03</span></span>
+            <h3 data-i18n="install.s3t">Grant permissions</h3>
+            <p data-i18n="install.s3b">Allow Accessibility and Input Monitoring to hear keys in other apps. In-app play works without them.</p>
+          </article>
         </div>
-      </div>
-    </section>
 
-    <section id="faq">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div class="eyebrow-sm">คำถามที่พบบ่อย</div>
-          <h2 class="section-title">เรื่องที่อยากรู้</h2>
-        </div>
-        <div class="faq">
-          <article class="card faq-item reveal">
-            <h3>Klaw เก็บข้อมูลการพิมพ์ไหม?</h3>
-            <p>ไม่เก็บ Klaw ทำงานในเครื่อง 100% และไม่ส่งข้อมูลออกอินเทอร์เน็ต สิ่งที่บันทึกไว้มีแค่ค่าตั้งค่าของคุณ (เช่น ชุดเสียงและความดัง)</p>
-          </article>
-          <article class="card faq-item reveal">
-            <h3>ทำไมต้องให้สิทธิ์ Accessibility / Input Monitoring?</h3>
-            <p>เพราะ macOS ต้องการสิทธิ์นี้เพื่อให้แอปรับรู้การกดปุ่มจากแอปอื่นได้ ถ้าไม่ให้สิทธิ์ Klaw จะยังเล่นเสียงในช่องทดสอบในแอปได้ตามปกติ</p>
-          </article>
-          <article class="card faq-item reveal">
-            <h3>ปิดหน้าต่างแล้วเสียงหายไหม?</h3>
-            <p>ไม่หาย Klaw จะยังทำงานอยู่ที่เมนูบาร์ (ไอคอน keycap) ถ้าต้องการปิดแอปจริง ๆ ให้กด “ออกจาก Klaw” จากเมนูบาร์</p>
-          </article>
-          <article class="card faq-item reveal">
-            <h3>เสียงและฟอนต์มาจากไหน?</h3>
-            <p>เสียงสวิตช์เป็นทรัพยากร CC0 จาก ArahKarya/thock, keyslam-packs และ clatterbox (ดูรายละเอียดใน <a href="https://github.com/benzz9769/klaw/blob/main/Resources/Sounds/CREDITS.md">CREDITS.md</a>) ฟอนต์ Anuphan ใช้สัญญาอนุญาต SIL OFL 1.1</p>
-          </article>
-        </div>
+        <p class="install-note" data-reveal>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg>
+          <span data-i18n="install.note">Requires macOS 14 Sonoma or later on Apple silicon. Windows is not available.</span>
+        </p>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <div>
-        <div class="foot-brand">
-          <img src="images/icon-256.png" alt="" width="30" height="30" loading="lazy" decoding="async">
-          <span>Klaw</span>
+  <footer class="site-footer">
+    <div class="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="images/koke-256.png" width="29" height="29" alt="">
+          <div class="footer-brand-copy">
+            <div class="footer-name"><span>Klaw</span><span class="jp" lang="ja">苔</span><span class="sep">/</span><span>Koke Edition</span><span class="sep">·</span><span>v3.0.0</span></div>
+            <div class="footer-tagline" data-i18n="footer.tagline">A quieter ritual for your Mac.</div>
+          </div>
         </div>
-        <div>ASMR mechanical keyboard sounds for macOS</div>
-        <div style="margin-top:8px;">© 2026 benzz9769 · โค้ด MIT · เสียง CC0 · ฟอนต์ Anuphan (OFL)</div>
+        <div class="footer-links">
+          <a href="https://github.com/benzz9769/klaw" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/benzz9769/klaw/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">Releases</a>
+          <a href="https://github.com/benzz9769/klaw/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer.license">MIT License</a>
+          <a href="https://github.com/benzz9769/klaw/blob/main/Resources/Sounds/CREDITS.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.credits">Sound Credits</a>
+        </div>
       </div>
-      <div class="foot-links" aria-label="ลิงก์ท้ายหน้า">
-        <a href="https://github.com/benzz9769/klaw">GitHub</a>
-        <a href="https://github.com/benzz9769/klaw/releases/latest">Releases</a>
-        <a href="https://github.com/benzz9769/klaw/issues">Issues</a>
-        <a href="https://github.com/benzz9769/klaw/blob/main/LICENSE">License</a>
-        <a href="https://github.com/benzz9769/klaw/blob/main/Resources/Sounds/CREDITS.md">Credits</a>
+      <div class="footer-bottom">
+        <span data-i18n="footer.rights">© 2026 Klaw. Code MIT · Sounds CC0 · Inter &amp; Anuphan fonts under OFL.</span>
+        <a href="#top" data-i18n="footer.top">Back to top</a>
       </div>
     </div>
   </footer>
-  <script>
-    (function () {
-      document.documentElement.classList.add('js');
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
-      // Hero reveals must be visible on load (no scroll dependency).
-      items.forEach(function (el) {
-        if (el.closest('.hero')) el.classList.add('visible');
-      });
-
-      if (!reduce && 'IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              io.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.01, rootMargin: '0px 0px -10% 0px' });
-
-        items.forEach(function (el, i) {
-          if (el.classList.contains('visible')) return;
-          el.style.transitionDelay = (Math.min(i % 6, 5) * 0.04) + 's';
-          io.observe(el);
-          // If already in viewport on load, reveal immediately.
-          var r = el.getBoundingClientRect();
-          if (r.top < window.innerHeight && r.bottom > 0) {
-            el.classList.add('visible');
-            io.unobserve(el);
-          }
-        });
-      } else {
-        items.forEach(function (el) { el.classList.add('visible'); });
-      }
-
-      // subtle pointer tilt for device on desktop
-      var stage = document.querySelector('.stage');
-      var device = document.getElementById('device');
-      if (stage && device && !reduce && window.matchMedia('(pointer:fine)').matches) {
-        stage.addEventListener('mousemove', function (e) {
-          var r = stage.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width - 0.5;
-          var y = (e.clientY - r.top) / r.height - 0.5;
-          device.style.transform = 'rotateX(' + (7 - y * 6).toFixed(2) + 'deg) rotateY(' + (-6 + x * 8).toFixed(2) + 'deg) translateY(-4px)';
-        });
-        stage.addEventListener('mouseleave', function () {
-          device.style.transform = '';
-        });
-      }
-    })();
-  </script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/i18n.js" defer></script>
+  <script src="assets/site.js" defer></script>
 </body>
 </html>

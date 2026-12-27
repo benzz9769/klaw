@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://benzz9769.github.io/klaw/sitemap.xml

@@ -1,58 +1,133 @@
-# Klaw
+<h1 align="center">Klaw <span>苔</span></h1>
 
 <p align="center">
-  <img src="Resources/IconSources/keycap-master-1024.png" width="160" alt="Klaw icon — keycap">
+  <img src="Resources/IconSources/koke-master-1024.png" width="180" alt="Koke, the jade keycap forest spirit of Klaw">
 </p>
 
 <p align="center">
-  <strong>เสียงสวิตช์คีย์บอร์ดเชิงกลแบบ ASMR สำหรับ Mac</strong><br>
-  Mechanical-switch / ASMR keyboard sounds for macOS — 100% offline.
+  <strong>A little ritual in every keystroke.</strong><br>
+  ASMR keyboard, mouse, nature and instrument sounds for macOS. Japanese-minimal, 100% on-device and offline.
 </p>
 
 <p align="center">
-  <a href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip"><strong>ดาวน์โหลด Klaw v2.0.0 (macOS)</strong></a>
-  · <a href="https://benzz9769.github.io/klaw/">หน้าเว็บดาวน์โหลด</a>
-  · <a href="README-th.md">คู่มือภาษาไทย</a>
+  <a href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip"><strong>Download Klaw v3.0.0 for macOS</strong></a>
+  &nbsp;·&nbsp; <a href="https://benzz9769.github.io/klaw/">Website</a>
+  &nbsp;·&nbsp; <a href="README-th.md">ภาษาไทย</a>
 </p>
 
 <p align="center">
-  <img src="screenshots/01-play.png" width="760" alt="Klaw app screenshot">
+  <img src="screenshots/01-play.jpg" width="780" alt="Klaw v3.0.0 playing Matcha Linear with Koke the jade forest spirit">
 </p>
 
-## ฟีเจอร์
-- **5 ชุดเสียงสวิตช์เชิงกล/ASMR (CC0)** — Creamy Thock, Cherry MX Blue, MX Brown Tactile, Topre Deep, Silent ASMR (มีเสียงกดลง+ปล่อย)
-- **ทำงานเบื้องหลังได้** — ปิดหน้าต่างแล้วยังเล่นเสียงต่อ พร้อมไอคอนเมนูบาร์ keycap (เปิด/ปิดเสียง/เลือกแพ็ก/ออก)
-- **UI แบบ aurora glass** — ดีไซน์กระจกพรีเมียม ฟอนต์ไทย Anuphan (OFL) แอนิเมชันนุ่ม และรองรับ Reduced Motion
-- **ไอคอน keycap ใหม่** — สร้างด้วยสคริปต์
-- **100% ออฟไลน์** — ไม่ส่งข้อมูลออกเน็ต ไม่เก็บข้อมูลการพิมพ์ (เก็บแค่ค่าตั้งค่าในเครื่อง)
+## Koke Edition · v3.0.0
 
-## ดาวน์โหลดและติดตั้ง
-**ความต้องการระบบ:** macOS 14 (Sonoma) ขึ้นไป · Apple silicon (M1 หรือใหม่กว่า)  
-> เวอร์ชันนี้ยังไม่มี build สำหรับ Windows
+Klaw is a small macOS app that turns typing into a calm, tactile ritual. **Koke (こけ / 苔)** is its original mascot: a jade keycap forest spirit with a red torii gate, moss, a sprout and a tiny waterfall. The app keeps the quiet washi-paper feel of a Japanese stationery shop while staying fast and unobtrusive on your Mac.
 
-1. ดาวน์โหลด [`Klaw.app.zip`](https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip) แล้วแตกไฟล์
-2. ลาก `Klaw.app` ไปใส่โฟลเดอร์ `Applications` (ถ้ามีตัวเดิมให้เลือก Replace)
-3. เปิดครั้งแรก: คลิกขวาที่แอป > **Open** (หรือไปที่ System Settings > Privacy & Security แล้วกด **Open Anyway**) เพราะแอปยังไม่ได้ notarize (ad-hoc signed)
-4. เพื่อให้เล่นเสียงนอกแอปได้: ไปที่ System Settings > Privacy & Security > **Accessibility** และ **Input Monitoring** แล้วเปิดให้ `Klaw` จากนั้นกลับมาแอปกด “ตรวจสถานะสิทธิ์ใหม่”
+### What’s new in v3.0.0
 
-ถ้ายังไม่อนุญาตสิทธิ์ แอปยังเล่นเสียงในแท็บ “เล่นเสียง” (ในแอป) ได้ตามปกติ
+- **Japanese-minimal redesign** with a warm washi-light default, a sumi-dark mode, 20 per-sound accent palettes and a brand-new Koke app icon.
+- **20 voices in five families:** 10 keyboards, 1 mouse layer, 4 nature sounds and 5 musical instruments.
+- **Mouse sounds:** `Kumo Click` gives soft left/right clicks and a scroll-wheel tick. Enable it from the Play page, Settings or the cursor card in the library.
+- **Live tone shaping:** master volume and a deep-to-bright tone slider drive a native EQ in real time.
+- **Ambience loops:** rain (`Ame Rain`), stream (`Kawa Stream`) and wind (`Kaze Wind`) can play underneath your keys with their own volume.
+- **Auto-quiet in calls:** when another app starts using the default microphone, Klaw fades out and shows a quiet indicator. Manual mute is always available.
+- **Four in-app languages:** Thai, English, Japanese and Simplified Chinese, switchable in Settings without restarting.
+- **Smoother pages:** Play, Sounds and Settings slide along a horizontal rail, with wheel and two-finger swipe navigation and gently animated accent colours.
+- **Koke comes alive:** the mascot reacts to key presses, previews and sound changes.
+- **Always local:** no account, no network calls, no typing history. Klaw only stores your preferences on this Mac.
 
-## Build จากซอร์ส
+<p align="center">
+  <img src="screenshots/02-sound-library.jpg" width="48%" alt="Klaw sound library with 20 voices">
+  <img src="screenshots/03-ambience.jpg" width="48%" alt="Klaw ambience selector with rain, stream and wind">
+</p>
+
+## The 20 voices
+
+| Family | Voices |
+|---|---|
+| Keyboards · 10 | Creamy Thock, Cherry Blue, MX Brown Tactile, Topre Deep, Silent ASMR, Matcha Linear, Sakura Clicky, Sumi Ink, Take Bamboo, Washi Origami |
+| Mouse · 1 | Kumo Click (clicks and scroll wheel) |
+| Nature · 4 | Ame Rain, Kawa Stream, Kaze Wind, Yuki Snow |
+| Instruments · 5 | Koto, Shamisen, Fue, Taiko, Suzu (notes shaped around the Japanese Yo scale: D E G A B) |
+
+Keyboard and mouse samples are WAV 48 kHz mono. Ambience loops are stereo and crossfaded for seamless looping. See [Resources/Sounds/CREDITS.md](Resources/Sounds/CREDITS.md) for exact sources and licenses.
+
+**Sound honesty note:** the nature voices, instruments and ambience loops are original offline procedural synthesis, not recordings of real rain or concert instruments. The original five keyboard packs are unchanged CC0 source samples; the five new keyboards and Kumo Click are derived from CC0 ArahKarya/thock material. Listen and judge the timbre yourself before using them for a release.
+
+## Download and install
+
+**Requirements:** macOS 14 Sonoma or later · Apple silicon (M1 or newer) · arm64 build · Windows is not available.
+
+1. Download [`Klaw.app.zip`](https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip) (v3.0.0, about 18 MB) and unzip it.
+2. Drag **Klaw.app** into **Applications**. Choose Replace if you already have an older version.
+3. For the first launch, right-click **Klaw** and choose **Open**. The app is ad-hoc signed but not notarized, so macOS may ask you to confirm via **System Settings → Privacy & Security → Open Anyway**.
+4. To hear keys and mouse clicks from other apps, allow Klaw in **System Settings → Privacy & Security → Accessibility** and **Input Monitoring**, then press the refresh button in the app. In-app preview on the Play page works without these permissions.
+
+Version 3 uses fresh preference keys, so the redesigned interface starts with its own washi-light defaults. You can change the language, sound, theme and volume in Settings at any time.
+
+## Website
+
+The GitHub Pages site at **https://benzz9769.github.io/klaw/** has been rebuilt for v3.0.0:
+
+- Japanese-minimal dark design (`#09090b`, jade and vermilion accents, Koke artwork, Japanese typographic details).
+- **English by default** on first visit, with instant switching to **ไทย / 日本語 / 中文**. The chosen language is remembered locally.
+- Apple-style scrollytelling: a hero MacBook, then a pinned MacBook whose screen changes through three HTML/CSS app scenes while feature cards slide in from the sides, followed by a free-download CTA and a short install guide.
+- Built with semantic HTML, **Tailwind CSS 3.4**, **GSAP 3.15 + ScrollTrigger**, self-hosted Inter and Anuphan fonts, and local assets only. No CDN or tracking scripts.
+- Responsive layouts tested for desktop, tablet and mobile. `prefers-reduced-motion` shows a static, fully readable version with all three feature descriptions.
+
+Site files live in [`docs/`](docs/). The Tailwind source is [`site-src/site.css`](site-src/site.css); copy lives in [`docs/assets/i18n.js`](docs/assets/i18n.js).
+
+```bash
+# rebuild the Tailwind stylesheet after editing docs/ or site-src/site.css
+bash scripts/build-site.sh
+# or run a local preview
+python3 -m http.server 8765 --directory docs
+```
+
+## Build the app from source
+
+Requires Xcode Command Line Tools (Swift) and macOS 14+:
+
 ```bash
 git clone https://github.com/benzz9769/klaw.git
 cd klaw
 bash scripts/build.sh
-# ได้แอปที่ dist/Klaw.app
+open dist/Klaw.app
 ```
-ต้องมี Command Line Tools (`swiftc`) บน macOS 14+ (arm64)
 
-## เครดิต / License
-- โค้ดและ UI/ไอคอนต้นฉบับ: [MIT License](LICENSE) © 2026 benzz9769
-- เสียงใน `Resources/Sounds/`: CC0 (ดูรายละเอียดแหล่งที่มาใน [Resources/Sounds/CREDITS.md](Resources/Sounds/CREDITS.md))
-- ฟอนต์ Anuphan: SIL Open Font License 1.1 (ดู [Resources/Fonts/OFL.txt](Resources/Fonts/OFL.txt))
+The build script compiles `Sources/main.swift` for arm64, copies `Resources/` including the 20 sound packs and ambience loops, and ad-hoc signs the bundle.
 
-## ลิงก์
-- เว็บไซต์: https://benzz9769.github.io/klaw/
+Optional asset tools:
+
+- Regenerate the eight v3 sound sets and ambience loops with `python3 scripts/generate_sounds_v3.py` (Python 3, numpy). It reads the CC0 reference files in `scripts/vendor/arah/`.
+- Rebuild the Koke icon from the mascot SVG with `node scripts/make_icon_v3.js` (Playwright Core + Chrome) followed by `python3 scripts/build_iconset_v3.py` (Pillow, macOS `iconutil`).
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `Sources/main.swift` | Native app, menu bar, keyboard/mouse monitors, AVAudioEngine graph, EQ, ambience, auto-quiet |
+| `Resources/index.html` | In-app interface, Koke SVG, 20 themes, Thai/English/Japanese/Chinese copy, WebKit bridge |
+| `Resources/Sounds/` | 20 voice folders, `ambience/`, generated `manifest.json`, `CREDITS.md` |
+| `Resources/AppIcon.icns`, `Resources/IconSources/` | Koke app icon and master artwork |
+| `docs/` | Published GitHub Pages site (the only folder served publicly) |
+| `site-src/site.css` | Tailwind input and custom v3 landing-page design system |
+| `scripts/` | App build, sound generation, icon pipeline and site build |
+| `screenshots/` | Current v3 screenshots used in this README |
+| `dist/Klaw.app.zip` | Release archive matching the v3.0.0 release |
+
+## Credits and licenses
+
+- Klaw code, original UI and Koke artwork: [MIT License](LICENSE) © 2026 benzz9769.
+- Sounds: CC0 / original synthesis. Sources, transformations and licenses are documented in [Resources/Sounds/CREDITS.md](Resources/Sounds/CREDITS.md).
+- In-app Anuphan font and website Inter font: SIL Open Font License 1.1 (`Resources/Fonts/OFL.txt`, `docs/fonts/Inter-OFL.txt`).
+- GSAP and ScrollTrigger are bundled locally under GreenSock’s standard “no charge” license; see `docs/assets/vendor/GSAP-README.md` and https://gsap.com/standard-license.
+- Tailwind CSS is used as a build tool under the MIT License.
+
+## Links
+
+- Website: https://benzz9769.github.io/klaw/
 - Source: https://github.com/benzz9769/klaw
-- Issues: https://github.com/benzz9769/klaw/issues
 - Releases: https://github.com/benzz9769/klaw/releases
+- Issues: https://github.com/benzz9769/klaw/issues
+- Thai documentation: [README-th.md](README-th.md)
