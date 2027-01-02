@@ -1,4 +1,50 @@
 {
+  "aluminium_clack": {
+    "backspace_press": [
+      "backspace_press.caf"
+    ],
+    "backspace_release": [
+      "backspace_release.caf"
+    ],
+    "enter_press": [
+      "enter_press.caf"
+    ],
+    "enter_release": [
+      "enter_release.caf"
+    ],
+    "letter_press": [
+      "letter_press_1.caf",
+      "letter_press_2.caf",
+      "letter_press_3.caf",
+      "letter_press_4.caf",
+      "letter_press_5.caf",
+      "letter_press_6.caf"
+    ],
+    "letter_release": [
+      "letter_release_1.caf",
+      "letter_release_2.caf",
+      "letter_release_3.caf",
+      "letter_release_4.caf"
+    ],
+    "modifier_press": [
+      "modifier_press.caf"
+    ],
+    "modifier_release": [
+      "modifier_release.caf"
+    ],
+    "punct_press": [
+      "punct_press.caf"
+    ],
+    "punct_release": [
+      "punct_release.caf"
+    ],
+    "space_press": [
+      "space_press.caf"
+    ],
+    "space_release": [
+      "space_release.caf"
+    ]
+  },
   "ambience": {
     "rain": [
       "rain.wav"
@@ -56,6 +102,38 @@
     ],
     "space_release": [
       "space_release.wav"
+    ]
+  },
+  "arcade_pulse": {
+    "mouse_left_press": [
+      "mouse_left_press_1.caf",
+      "mouse_left_press_2.caf",
+      "mouse_left_press_3.caf",
+      "mouse_left_press_4.caf"
+    ],
+    "mouse_left_release": [
+      "mouse_left_release_1.caf",
+      "mouse_left_release_2.caf"
+    ],
+    "mouse_right_press": [
+      "mouse_right_press_1.caf",
+      "mouse_right_press_2.caf",
+      "mouse_right_press_3.caf",
+      "mouse_right_press_4.caf"
+    ],
+    "mouse_right_release": [
+      "mouse_right_release_1.caf",
+      "mouse_right_release_2.caf"
+    ],
+    "mouse_wheel_down": [
+      "mouse_wheel_down_1.caf",
+      "mouse_wheel_down_2.caf",
+      "mouse_wheel_down_3.caf"
+    ],
+    "mouse_wheel_up": [
+      "mouse_wheel_up_1.caf",
+      "mouse_wheel_up_2.caf",
+      "mouse_wheel_up_3.caf"
     ]
   },
   "brown_tactile": {
@@ -202,6 +280,17 @@
       "space_release.wav"
     ]
   },
+  "cutscene": {
+    "voice_take1": [
+      "voice_take1.wav"
+    ],
+    "voice_take2": [
+      "voice_take2.wav"
+    ],
+    "voice_take3": [
+      "voice_take3.wav"
+    ]
+  },
   "fue": {
     "backspace_press": [
       "backspace_press.wav"
@@ -229,6 +318,236 @@
     ],
     "space_press": [
       "space_press.wav"
+    ]
+  },
+  "gasket_velvet": {
+    "backspace_press": [
+      "backspace_press.caf"
+    ],
+    "backspace_release": [
+      "backspace_release.caf"
+    ],
+    "enter_press": [
+      "enter_press.caf"
+    ],
+    "enter_release": [
+      "enter_release.caf"
+    ],
+    "letter_press": [
+      "letter_press_1.caf",
+      "letter_press_2.caf",
+      "letter_press_3.caf",
+      "letter_press_4.caf",
+      "letter_press_5.caf",
+      "letter_press_6.caf"
+    ],
+    "letter_release": [
+      "letter_release_1.caf",
+      "letter_release_2.caf",
+      "letter_release_3.caf",
+      "letter_release_4.caf"
+    ],
+    "modifier_press": [
+      "modifier_press.caf"
+    ],
+    "modifier_release": [
+      "modifier_release.caf"
+    ],
+    "punct_press": [
+      "punct_press.caf"
+    ],
+    "punct_release": [
+      "punct_release.caf"
+    ],
+    "space_press": [
+      "space_press.caf"
+    ],
+    "space_release": [
+      "space_release.caf"
+    ]
+  },
+  "glass_harp_bells": {
+    "mouse_left_press": [
+      "mouse_left_press_1.caf",
+      "mouse_left_press_2.caf",
+      "mouse_left_press_3.caf"
+    ],
+    "mouse_left_release": [
+      "mouse_left_release_1.caf",
+      "mouse_left_release_2.caf",
+      "mouse_left_release_3.caf"
+    ],
+    "mouse_right_press": [
+      "mouse_right_press_1.caf",
+      "mouse_right_press_2.caf",
+      "mouse_right_press_3.caf"
+    ],
+    "mouse_right_release": [
+      "mouse_right_release_1.caf",
+      "mouse_right_release_2.caf",
+      "mouse_right_release_3.caf"
+    ],
+    "mouse_wheel_down": [
+      "mouse_wheel_down_1.caf",
+      "mouse_wheel_down_2.caf"
+    ],
+    "mouse_wheel_up": [
+      "mouse_wheel_up_1.caf",
+      "mouse_wheel_up_2.caf"
+    ]
+  },
+  "hall_effect": {
+    "backspace_press": [
+      "backspace_press.caf"
+    ],
+    "backspace_release": [
+      "backspace_release.caf"
+    ],
+    "enter_press": [
+      "enter_press.caf"
+    ],
+    "enter_release": [
+      "enter_release.caf"
+    ],
+    "letter_press": [
+      "letter_press_1.caf",
+      "letter_press_2.caf",
+      "letter_press_3.caf",
+      "letter_press_4.caf",
+      "letter_press_5.caf",
+      "letter_press_6.caf"
+    ],
+    "letter_release": [
+      "letter_release_1.caf",
+      "letter_release_2.caf",
+      "letter_release_3.caf",
+      "letter_release_4.caf"
+    ],
+    "modifier_press": [
+      "modifier_press.caf"
+    ],
+    "modifier_release": [
+      "modifier_release.caf"
+    ],
+    "punct_press": [
+      "punct_press.caf"
+    ],
+    "punct_release": [
+      "punct_release.caf"
+    ],
+    "space_press": [
+      "space_press.caf"
+    ],
+    "space_release": [
+      "space_release.caf"
+    ]
+  },
+  "heavy_alloy": {
+    "mouse_left_press": [
+      "mouse_left_press_1.caf",
+      "mouse_left_press_2.caf",
+      "mouse_left_press_3.caf",
+      "mouse_left_press_4.caf"
+    ],
+    "mouse_left_release": [
+      "mouse_left_release_1.caf",
+      "mouse_left_release_2.caf"
+    ],
+    "mouse_right_press": [
+      "mouse_right_press_1.caf",
+      "mouse_right_press_2.caf",
+      "mouse_right_press_3.caf",
+      "mouse_right_press_4.caf"
+    ],
+    "mouse_right_release": [
+      "mouse_right_release_1.caf",
+      "mouse_right_release_2.caf"
+    ],
+    "mouse_wheel_down": [
+      "mouse_wheel_down_1.caf",
+      "mouse_wheel_down_2.caf",
+      "mouse_wheel_down_3.caf"
+    ],
+    "mouse_wheel_up": [
+      "mouse_wheel_up_1.caf",
+      "mouse_wheel_up_2.caf",
+      "mouse_wheel_up_3.caf"
+    ]
+  },
+  "ivory_marbly": {
+    "backspace_press": [
+      "backspace_press.caf"
+    ],
+    "backspace_release": [
+      "backspace_release.caf"
+    ],
+    "enter_press": [
+      "enter_press.caf"
+    ],
+    "enter_release": [
+      "enter_release.caf"
+    ],
+    "letter_press": [
+      "letter_press_1.caf",
+      "letter_press_2.caf",
+      "letter_press_3.caf",
+      "letter_press_4.caf",
+      "letter_press_5.caf",
+      "letter_press_6.caf"
+    ],
+    "letter_release": [
+      "letter_release_1.caf",
+      "letter_release_2.caf",
+      "letter_release_3.caf",
+      "letter_release_4.caf"
+    ],
+    "modifier_press": [
+      "modifier_press.caf"
+    ],
+    "modifier_release": [
+      "modifier_release.caf"
+    ],
+    "punct_press": [
+      "punct_press.caf"
+    ],
+    "punct_release": [
+      "punct_release.caf"
+    ],
+    "space_press": [
+      "space_press.caf"
+    ],
+    "space_release": [
+      "space_release.caf"
+    ]
+  },
+  "kalimba_tap": {
+    "mouse_left_press": [
+      "mouse_left_press_1.caf",
+      "mouse_left_press_2.caf",
+      "mouse_left_press_3.caf"
+    ],
+    "mouse_left_release": [
+      "mouse_left_release_1.caf",
+      "mouse_left_release_2.caf",
+      "mouse_left_release_3.caf"
+    ],
+    "mouse_right_press": [
+      "mouse_right_press_1.caf",
+      "mouse_right_press_2.caf",
+      "mouse_right_press_3.caf"
+    ],
+    "mouse_right_release": [
+      "mouse_right_release_1.caf",
+      "mouse_right_release_2.caf",
+      "mouse_right_release_3.caf"
+    ],
+    "mouse_wheel_down": [
+      "mouse_wheel_down_1.caf",
+      "mouse_wheel_down_2.caf"
+    ],
+    "mouse_wheel_up": [
+      "mouse_wheel_up_1.caf",
+      "mouse_wheel_up_2.caf"
     ]
   },
   "kawa_stream": {
@@ -367,6 +686,36 @@
       "mouse_wheel_2.wav"
     ]
   },
+  "marimba_pop": {
+    "mouse_left_press": [
+      "mouse_left_press_1.caf",
+      "mouse_left_press_2.caf",
+      "mouse_left_press_3.caf"
+    ],
+    "mouse_left_release": [
+      "mouse_left_release_1.caf",
+      "mouse_left_release_2.caf",
+      "mouse_left_release_3.caf"
+    ],
+    "mouse_right_press": [
+      "mouse_right_press_1.caf",
+      "mouse_right_press_2.caf",
+      "mouse_right_press_3.caf"
+    ],
+    "mouse_right_release": [
+      "mouse_right_release_1.caf",
+      "mouse_right_release_2.caf",
+      "mouse_right_release_3.caf"
+    ],
+    "mouse_wheel_down": [
+      "mouse_wheel_down_1.caf",
+      "mouse_wheel_down_2.caf"
+    ],
+    "mouse_wheel_up": [
+      "mouse_wheel_up_1.caf",
+      "mouse_wheel_up_2.caf"
+    ]
+  },
   "matcha_linear": {
     "backspace_press": [
       "backspace_press.wav"
@@ -413,6 +762,306 @@
     ],
     "space_release": [
       "space_release.wav"
+    ]
+  },
+  "mechanical_crisp": {
+    "mouse_left_press": [
+      "mouse_left_press_1.caf",
+      "mouse_left_press_2.caf",
+      "mouse_left_press_3.caf",
+      "mouse_left_press_4.caf"
+    ],
+    "mouse_left_release": [
+      "mouse_left_release_1.caf",
+      "mouse_left_release_2.caf"
+    ],
+    "mouse_right_press": [
+      "mouse_right_press_1.caf",
+      "mouse_right_press_2.caf",
+      "mouse_right_press_3.caf",
+      "mouse_right_press_4.caf"
+    ],
+    "mouse_right_release": [
+      "mouse_right_release_1.caf",
+      "mouse_right_release_2.caf"
+    ],
+    "mouse_wheel_down": [
+      "mouse_wheel_down_1.caf",
+      "mouse_wheel_down_2.caf",
+      "mouse_wheel_down_3.caf"
+    ],
+    "mouse_wheel_up": [
+      "mouse_wheel_up_1.caf",
+      "mouse_wheel_up_2.caf",
+      "mouse_wheel_up_3.caf"
+    ]
+  },
+  "night_stealth": {
+    "mouse_left_press": [
+      "mouse_left_press_1.caf",
+      "mouse_left_press_2.caf",
+      "mouse_left_press_3.caf",
+      "mouse_left_press_4.caf"
+    ],
+    "mouse_left_release": [
+      "mouse_left_release_1.caf",
+      "mouse_left_release_2.caf"
+    ],
+    "mouse_right_press": [
+      "mouse_right_press_1.caf",
+      "mouse_right_press_2.caf",
+      "mouse_right_press_3.caf",
+      "mouse_right_press_4.caf"
+    ],
+    "mouse_right_release": [
+      "mouse_right_release_1.caf",
+      "mouse_right_release_2.caf"
+    ],
+    "mouse_wheel_down": [
+      "mouse_wheel_down_1.caf",
+      "mouse_wheel_down_2.caf",
+      "mouse_wheel_down_3.caf"
+    ],
+    "mouse_wheel_up": [
+      "mouse_wheel_up_1.caf",
+      "mouse_wheel_up_2.caf",
+      "mouse_wheel_up_3.caf"
+    ]
+  },
+  "nylon_guitar": {
+    "backspace_press": [
+      "backspace_press.caf"
+    ],
+    "backspace_release": [
+      "backspace_release.caf"
+    ],
+    "enter_press": [
+      "enter_press.caf"
+    ],
+    "enter_release": [
+      "enter_release.caf"
+    ],
+    "letter_press": [
+      "letter_press_1.caf",
+      "letter_press_10.caf",
+      "letter_press_11.caf",
+      "letter_press_12.caf",
+      "letter_press_2.caf",
+      "letter_press_3.caf",
+      "letter_press_4.caf",
+      "letter_press_5.caf",
+      "letter_press_6.caf",
+      "letter_press_7.caf",
+      "letter_press_8.caf",
+      "letter_press_9.caf"
+    ],
+    "letter_release": [
+      "letter_release_1.caf",
+      "letter_release_10.caf",
+      "letter_release_11.caf",
+      "letter_release_12.caf",
+      "letter_release_2.caf",
+      "letter_release_3.caf",
+      "letter_release_4.caf",
+      "letter_release_5.caf",
+      "letter_release_6.caf",
+      "letter_release_7.caf",
+      "letter_release_8.caf",
+      "letter_release_9.caf"
+    ],
+    "modifier_press": [
+      "modifier_press.caf"
+    ],
+    "modifier_release": [
+      "modifier_release.caf"
+    ],
+    "punct_press": [
+      "punct_press.caf"
+    ],
+    "punct_release": [
+      "punct_release.caf"
+    ],
+    "space_press": [
+      "space_press.caf"
+    ],
+    "space_release": [
+      "space_release.caf"
+    ]
+  },
+  "optical_snap": {
+    "mouse_left_press": [
+      "mouse_left_press_1.caf",
+      "mouse_left_press_2.caf",
+      "mouse_left_press_3.caf",
+      "mouse_left_press_4.caf"
+    ],
+    "mouse_left_release": [
+      "mouse_left_release_1.caf",
+      "mouse_left_release_2.caf"
+    ],
+    "mouse_right_press": [
+      "mouse_right_press_1.caf",
+      "mouse_right_press_2.caf",
+      "mouse_right_press_3.caf",
+      "mouse_right_press_4.caf"
+    ],
+    "mouse_right_release": [
+      "mouse_right_release_1.caf",
+      "mouse_right_release_2.caf"
+    ],
+    "mouse_wheel_down": [
+      "mouse_wheel_down_1.caf",
+      "mouse_wheel_down_2.caf",
+      "mouse_wheel_down_3.caf"
+    ],
+    "mouse_wheel_up": [
+      "mouse_wheel_up_1.caf",
+      "mouse_wheel_up_2.caf",
+      "mouse_wheel_up_3.caf"
+    ]
+  },
+  "ranad_ek": {
+    "backspace_press": [
+      "backspace_press.caf"
+    ],
+    "backspace_release": [
+      "backspace_release.caf"
+    ],
+    "enter_press": [
+      "enter_press.caf"
+    ],
+    "enter_release": [
+      "enter_release.caf"
+    ],
+    "letter_press": [
+      "letter_press_1.caf",
+      "letter_press_10.caf",
+      "letter_press_11.caf",
+      "letter_press_12.caf",
+      "letter_press_2.caf",
+      "letter_press_3.caf",
+      "letter_press_4.caf",
+      "letter_press_5.caf",
+      "letter_press_6.caf",
+      "letter_press_7.caf",
+      "letter_press_8.caf",
+      "letter_press_9.caf"
+    ],
+    "letter_release": [
+      "letter_release_1.caf",
+      "letter_release_10.caf",
+      "letter_release_11.caf",
+      "letter_release_12.caf",
+      "letter_release_2.caf",
+      "letter_release_3.caf",
+      "letter_release_4.caf",
+      "letter_release_5.caf",
+      "letter_release_6.caf",
+      "letter_release_7.caf",
+      "letter_release_8.caf",
+      "letter_release_9.caf"
+    ],
+    "modifier_press": [
+      "modifier_press.caf"
+    ],
+    "modifier_release": [
+      "modifier_release.caf"
+    ],
+    "note_01_hard": [
+      "note_01_hard.caf"
+    ],
+    "note_01_soft": [
+      "note_01_soft.caf"
+    ],
+    "note_02_hard": [
+      "note_02_hard.caf"
+    ],
+    "note_02_soft": [
+      "note_02_soft.caf"
+    ],
+    "note_03_hard": [
+      "note_03_hard.caf"
+    ],
+    "note_03_soft": [
+      "note_03_soft.caf"
+    ],
+    "note_04_hard": [
+      "note_04_hard.caf"
+    ],
+    "note_04_soft": [
+      "note_04_soft.caf"
+    ],
+    "note_05_hard": [
+      "note_05_hard.caf"
+    ],
+    "note_05_soft": [
+      "note_05_soft.caf"
+    ],
+    "note_06_hard": [
+      "note_06_hard.caf"
+    ],
+    "note_06_soft": [
+      "note_06_soft.caf"
+    ],
+    "note_07_hard": [
+      "note_07_hard.caf"
+    ],
+    "note_07_soft": [
+      "note_07_soft.caf"
+    ],
+    "note_08_hard": [
+      "note_08_hard.caf"
+    ],
+    "note_08_soft": [
+      "note_08_soft.caf"
+    ],
+    "note_09_hard": [
+      "note_09_hard.caf"
+    ],
+    "note_09_soft": [
+      "note_09_soft.caf"
+    ],
+    "note_10_hard": [
+      "note_10_hard.caf"
+    ],
+    "note_10_soft": [
+      "note_10_soft.caf"
+    ],
+    "note_11_hard": [
+      "note_11_hard.caf"
+    ],
+    "note_11_soft": [
+      "note_11_soft.caf"
+    ],
+    "note_12_hard": [
+      "note_12_hard.caf"
+    ],
+    "note_12_soft": [
+      "note_12_soft.caf"
+    ],
+    "note_13_hard": [
+      "note_13_hard.caf"
+    ],
+    "note_13_soft": [
+      "note_13_soft.caf"
+    ],
+    "note_14_hard": [
+      "note_14_hard.caf"
+    ],
+    "note_14_soft": [
+      "note_14_soft.caf"
+    ],
+    "punct_press": [
+      "punct_press.caf"
+    ],
+    "punct_release": [
+      "punct_release.caf"
+    ],
+    "space_press": [
+      "space_press.caf"
+    ],
+    "space_release": [
+      "space_release.caf"
     ]
   },
   "sakura_clicky": {
@@ -740,6 +1389,112 @@
     ],
     "space_release": [
       "space_release.wav"
+    ]
+  },
+  "upright_piano": {
+    "backspace_press": [
+      "backspace_press.caf"
+    ],
+    "backspace_release": [
+      "backspace_release.caf"
+    ],
+    "enter_press": [
+      "enter_press.caf"
+    ],
+    "enter_release": [
+      "enter_release.caf"
+    ],
+    "letter_press": [
+      "letter_press_1.caf",
+      "letter_press_10.caf",
+      "letter_press_11.caf",
+      "letter_press_12.caf",
+      "letter_press_2.caf",
+      "letter_press_3.caf",
+      "letter_press_4.caf",
+      "letter_press_5.caf",
+      "letter_press_6.caf",
+      "letter_press_7.caf",
+      "letter_press_8.caf",
+      "letter_press_9.caf"
+    ],
+    "letter_release": [
+      "letter_release_1.caf",
+      "letter_release_10.caf",
+      "letter_release_11.caf",
+      "letter_release_12.caf",
+      "letter_release_2.caf",
+      "letter_release_3.caf",
+      "letter_release_4.caf",
+      "letter_release_5.caf",
+      "letter_release_6.caf",
+      "letter_release_7.caf",
+      "letter_release_8.caf",
+      "letter_release_9.caf"
+    ],
+    "modifier_press": [
+      "modifier_press.caf"
+    ],
+    "modifier_release": [
+      "modifier_release.caf"
+    ],
+    "punct_press": [
+      "punct_press.caf"
+    ],
+    "punct_release": [
+      "punct_release.caf"
+    ],
+    "space_press": [
+      "space_press.caf"
+    ],
+    "space_release": [
+      "space_release.caf"
+    ]
+  },
+  "walnut_tactile": {
+    "backspace_press": [
+      "backspace_press.caf"
+    ],
+    "backspace_release": [
+      "backspace_release.caf"
+    ],
+    "enter_press": [
+      "enter_press.caf"
+    ],
+    "enter_release": [
+      "enter_release.caf"
+    ],
+    "letter_press": [
+      "letter_press_1.caf",
+      "letter_press_2.caf",
+      "letter_press_3.caf",
+      "letter_press_4.caf",
+      "letter_press_5.caf",
+      "letter_press_6.caf"
+    ],
+    "letter_release": [
+      "letter_release_1.caf",
+      "letter_release_2.caf",
+      "letter_release_3.caf",
+      "letter_release_4.caf"
+    ],
+    "modifier_press": [
+      "modifier_press.caf"
+    ],
+    "modifier_release": [
+      "modifier_release.caf"
+    ],
+    "punct_press": [
+      "punct_press.caf"
+    ],
+    "punct_release": [
+      "punct_release.caf"
+    ],
+    "space_press": [
+      "space_press.caf"
+    ],
+    "space_release": [
+      "space_release.caf"
     ]
   },
   "washi_origami": {

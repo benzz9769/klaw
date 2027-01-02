@@ -19,6 +19,15 @@
   <img src="screenshots/01-play.jpg" width="780" alt="Klaw v3.0.0 playing Matcha Linear with Koke the jade forest spirit">
 </p>
 
+## v3.2.0
+
+- **16 new sound sets:** five gaming mice with separate left click, right click and scroll; three instrument mice; five premium keyboards; upright piano, nylon guitar and ranad ek. Sources are CC0 or original synthesis. See [Resources/Sounds/CREDITS.md](Resources/Sounds/CREDITS.md).
+- **Independent volumes:** keyboard and mouse sliders sit side by side on the main screen.
+- **Compact window:** 740 × 500 pt. Existing windows are resized once, then remember the size you choose.
+- **Keycap mascot:** the black keycap with two white capsule eyes replaces Koke in the app, README and site. Each sound has its own effect, and premium sets add a prop.
+- **Ranad cutscene:** the first time you choose ranad ek, an original Choed-idiom solo plays on the same synthesised ranad. Esc skips it. Settings can turn it off or replay it. The spoken line “เรียกข้างั้นเหรอ” is the owner’s own recording.
+- v3.1 features stay: louder mouse clicks, call quiet, the GitHub Releases updater, and the keycap app icon.
+
 ## v3.1.0
 
 - **Louder mouse clicks:** Kumo Click samples are raised with makeup gain and a peak limiter, and Settings has a separate mouse-volume slider.

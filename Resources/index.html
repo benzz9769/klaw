@@ -1,1508 +1,484 @@
 <!doctype html>
-<html lang="th" data-mode="light" data-pack="matcha_linear">
+<html lang="th" data-mode="dark" data-pack="walnut_tactile">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Klaw 苔</title>
+<title>Klaw</title>
 <style>
-  @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-Regular.ttf') format('truetype'); font-weight:400; font-style:normal; font-display:swap; }
-  @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-Medium.ttf') format('truetype'); font-weight:500; font-style:normal; font-display:swap; }
-  @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-SemiBold.ttf') format('truetype'); font-weight:600; font-style:normal; font-display:swap; }
-  @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-Bold.ttf') format('truetype'); font-weight:700; font-style:normal; font-display:swap; }
-
+  @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-Regular.ttf') format('truetype'); font-weight:400; font-display:swap; }
+  @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-Medium.ttf') format('truetype'); font-weight:500; font-display:swap; }
+  @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-SemiBold.ttf') format('truetype'); font-weight:600; font-display:swap; }
+  @font-face { font-family:'Anuphan'; src:url('Fonts/Anuphan-Bold.ttf') format('truetype'); font-weight:700; font-display:swap; }
   :root{
-    --font-ui:'Anuphan','Hiragino Sans','Hiragino Sans GB','PingFang SC','Noto Sans CJK JP',-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;
-    --font-jp:'Hiragino Mincho ProN','Songti SC','Noto Serif CJK JP','Yu Mincho',serif;
-    --seal:#C4472F;
-    --r:28px;
-    --accent:#6F8F3F; --accent-strong:#5A7531; --on-accent:#F8FBF2;
-    --accent-soft:#EEF4E1; --accent-glow:rgba(111,143,63,.22); --accent-rgb:111,143,63;
-    --amb-a:rgba(205,220,170,.4); --amb-b:rgba(245,241,228,.6);
-    --cap-base:#B6C98A; --cap-hi:#F0F6DB; --cap-edge:rgba(50,75,30,.22); --cap-ink:#364619; --cap-shadow:rgba(80,110,45,.25);
-    --tab-index:0;
+    --font:'Anuphan','Hiragino Sans','PingFang SC',-apple-system,sans-serif;
+    --accent:#3EBEB0; --accent-2:#E0B15A; --ink:#F4F1EA; --muted:#A7B0A8;
+    --bg:#121614; --panel:#1A211E; --panel-2:#222B27; --line:rgba(255,255,255,.08);
+    --key:#2A3330; --on:#0C1210; --shadow:0 18px 40px rgba(0,0,0,.28);
   }
   html[data-mode="light"]{
-    color-scheme:light;
-    --bg-top:#F7F3EA; --bg:#ECE7DB;
-    --surface:rgba(255,253,248,.82); --surface-solid:#FCFAF4;
-    --surface-2:rgba(255,252,245,.60); --surface-3:#EBE5D7;
-    --ink:#21261F; --ink-2:#454C42; --muted:#6E766B; --faint:#999F92;
-    --line:rgba(38,48,38,.09); --line-strong:rgba(38,48,38,.17);
-    --shadow:0 30px 70px rgba(52,48,35,.10), 0 2px 8px rgba(52,48,35,.04);
-    --shadow-soft:0 10px 28px rgba(52,48,35,.06);
-    --inset:inset 0 1px 0 rgba(255,255,255,.86);
-    --well:rgba(225,219,205,.52);
-    --key-bg:#FFFEFA; --key-bg2:#F2EDE2; --key-border:rgba(60,54,40,.13);
-    --key-text:#363A32; --key-hi:rgba(255,255,255,.95);
-    --key-shadow:0 2px 0 rgba(80,68,48,.14), 0 5px 10px rgba(80,68,48,.06);
-    --toggle-off:#D8D1C2;
-    --ok:#2F8068; --warn:#B5763A; --ok-soft:rgba(47,128,104,.10); --ok-line:rgba(47,128,104,.22);
-    --focus-ring:rgba(90,120,80,.22);
-    --launch-bg:#F3EFE4; --tab-bg:rgba(255,252,246,.62);
-    --grain-opacity:.055; --grain-blend:multiply;
+    --ink:#1C2420; --muted:#5E6A64; --bg:#F3F0E8; --panel:#FBFAF6; --panel-2:#EFEBE2;
+    --line:rgba(28,36,32,.1); --key:#E7E1D6; --on:#F7FFFC; --shadow:0 16px 36px rgba(50,46,34,.1);
   }
-  html[data-mode="dark"]{
-    color-scheme:dark;
-    --bg-top:#151A16; --bg:#0A0D0B;
-    --surface:rgba(23,29,25,.84); --surface-solid:#151B17;
-    --surface-2:rgba(255,255,255,.04); --surface-3:#202720;
-    --ink:#EDF0E7; --ink-2:#CFD5C8; --muted:#98A195; --faint:#6D786E;
-    --line:rgba(255,255,255,.075); --line-strong:rgba(255,255,255,.15);
-    --shadow:0 34px 76px rgba(0,0,0,.52), 0 2px 8px rgba(0,0,0,.32);
-    --shadow-soft:0 12px 30px rgba(0,0,0,.3);
-    --inset:inset 0 1px 0 rgba(255,255,255,.05);
-    --well:rgba(5,9,7,.52);
-    --key-bg:#28312B; --key-bg2:#1B221D; --key-border:rgba(255,255,255,.075);
-    --key-text:#E8ECE2; --key-hi:rgba(255,255,255,.08);
-    --key-shadow:0 2px 0 rgba(0,0,0,.45), 0 8px 14px rgba(0,0,0,.26);
-    --toggle-off:#343D36;
-    --ok:#6FD6B0; --warn:#E8A66B; --ok-soft:rgba(111,214,176,.10); --ok-line:rgba(111,214,176,.22);
-    --focus-ring:rgba(210,230,205,.18);
-    --launch-bg:#0C100D; --tab-bg:rgba(23,30,26,.72);
-    --grain-opacity:.04; --grain-blend:overlay;
-  }
-
   *{box-sizing:border-box}
-  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--ink);font-family:var(--font-ui);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-  button{font:inherit;color:inherit;background:none;border:none;padding:0;margin:0;cursor:pointer}
-  button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  ::selection{background:var(--accent-soft)}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+  button,input{font:inherit;color:inherit}
+  button{background:none;border:none;padding:0;cursor:pointer}
+  button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   [hidden]{display:none !important}
-  [data-icon]{display:inline-grid;place-items:center;line-height:0;flex-shrink:0}
-  [data-icon] svg{display:block;width:1em;height:1em}
-
-  /* ---------- shell & atmosphere ---------- */
-  .app{position:relative;isolation:isolate;width:100%;height:100%;padding:12px 28px 16px;display:flex;flex-direction:column;overflow:hidden;
-    background:
-      radial-gradient(760px 520px at 2% -10%, var(--amb-a), transparent 64%),
-      radial-gradient(720px 520px at 102% 0%, var(--amb-b), transparent 60%),
-      linear-gradient(166deg, var(--bg-top), var(--bg));
-    transition:background .6s ease,color .3s ease}
-  .ambient{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
-  .ambient span{position:absolute;border-radius:50%;filter:blur(74px);opacity:.55;will-change:transform}
-  .ambient .a1{width:430px;height:430px;left:-150px;top:-190px;background:var(--amb-a)}
-  .ambient .a2{width:480px;height:480px;right:-170px;top:-200px;background:var(--amb-b)}
-  .ambient .enso{left:auto;right:8%;top:auto;bottom:-280px;width:460px;height:460px;border-radius:50%;border:1px solid var(--line-strong);background:radial-gradient(circle at 45% 40%, var(--accent-soft), transparent 66%);filter:blur(2px);opacity:.5}
-  .grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--grain-opacity);mix-blend-mode:var(--grain-blend);
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
-    background-size:180px 180px}
-  @media (prefers-reduced-motion:no-preference){
-    .ambient .a1{animation:float1 22s ease-in-out infinite alternate}
-    .ambient .a2{animation:float2 28s ease-in-out infinite alternate}
-    .ambient .enso{animation:ensoBreath 14s ease-in-out infinite alternate}
-  }
-  @keyframes float1{from{transform:translate(0,0)}to{transform:translate(44px,26px)}}
-  @keyframes float2{from{transform:translate(0,0)}to{transform:translate(-36px,30px)}}
-  @keyframes ensoBreath{from{transform:scale(1);opacity:.42}to{transform:scale(1.05);opacity:.56}}
-
-  .content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;min-height:0;max-width:1240px;width:100%;margin:0 auto}
-
-  /* ---------- header ---------- */
-  .header{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 2px 62px;-webkit-app-region:drag;min-height:44px}
-  .header button,.header .no-drag{-webkit-app-region:no-drag}
-  .brand{display:flex;align-items:center;gap:8px;min-width:0;user-select:none;-webkit-user-select:none}
-  .brand-mark{width:34px;height:34px;display:grid;place-items:center;flex-shrink:0}
-  .wordmark{font-size:22px;line-height:1;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
-  .hanko{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--seal);color:#FFF6EC;font-family:var(--font-jp);font-size:14px;font-weight:700;line-height:1;box-shadow:0 2px 6px rgba(150,45,25,.26);transform:rotate(-3deg);flex-shrink:0}
-  .hanko.small{width:19px;height:19px;font-size:12px;border-radius:5px;margin-left:1px;opacity:.95}
-  .header-actions{display:flex;align-items:center;gap:8px}
-  .orb{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--muted);border:1px solid var(--line);background:var(--surface-2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:color .2s ease,border-color .2s ease,background .3s ease,transform .15s ease;position:relative}
-  .orb:hover{color:var(--ink);border-color:var(--line-strong);transform:translateY(-1px)}
-  .orb:active{transform:scale(.95)}
-  .orb [data-icon] svg{width:16px;height:16px}
-  .orb .slash{display:none;position:absolute;right:7px;top:7px;width:11px;height:11px;color:var(--accent-strong);pointer-events:none}
-  .orb.muted{color:var(--accent-strong);background:var(--accent-soft);border-color:transparent}
-  .orb.muted .slash{display:block}
-  .orb.active{color:var(--accent-strong);background:var(--accent-soft);border-color:transparent}
-  .orb .orb-dot{display:none;position:absolute;right:3px;bottom:3px;width:7px;height:7px;border-radius:50%;background:var(--accent);border:1.5px solid var(--surface-solid)}
-  .orb.active .orb-dot{display:block}
-  .status-dot{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 3px rgba(181,118,58,.14);flex-shrink:0;transition:background .3s ease,box-shadow .3s ease}
-  .status-dot.ok{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
-
-  /* theme switch */
-  .theme-switch{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);transition:border-color .25s ease,background .3s ease}
-  .theme-switch:hover{border-color:var(--line-strong)}
-  .theme-switch [data-icon] svg{width:14px;height:14px;color:var(--faint);transition:color .25s ease,transform .3s ease}
-  html[data-mode="light"] .theme-switch .ico-sun svg{color:var(--accent)}
-  html[data-mode="dark"] .theme-switch .ico-moon svg{color:var(--accent)}
-  .switch-track{position:relative;width:32px;height:18px;border-radius:999px;background:var(--toggle-off);transition:background .28s ease}
-  .switch-knob{position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#FFFDF8;box-shadow:0 1px 4px rgba(0,0,0,.22);transition:transform .3s cubic-bezier(.2,.9,.2,1),background .25s ease}
-  html[data-mode="dark"] .switch-track{background:var(--accent)}
-  html[data-mode="dark"] .switch-knob{transform:translateX(14px);background:var(--on-accent)}
-
-  /* ---------- tabs ---------- */
-  .tabbar{position:relative;display:inline-flex;margin-top:8px;padding:4px;border-radius:999px;background:var(--tab-bg);border:1px solid var(--line);width:fit-content;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-  .tab-indicator{position:absolute;top:4px;left:4px;bottom:4px;width:calc((100% - 8px) / 3);border-radius:999px;background:var(--accent);box-shadow:0 6px 16px var(--accent-glow);transition:transform .5s cubic-bezier(.22,1,.36,1),background .45s ease,box-shadow .45s ease;pointer-events:none;transform:translateX(calc(var(--tab-index) * 100%))}
-  .tab{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;width:118px;padding:8px 10px;border-radius:999px;color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap;transition:color .25s ease,transform .15s ease}
-  .tab [data-icon] svg{width:16px;height:16px}
-  .tab:hover:not(.active){color:var(--ink)}
-  .tab.active{color:var(--on-accent)}
-  .tab:active{transform:scale(.98)}
-
-  /* ---------- sliding pages ---------- */
-  .page-wrap{margin-top:10px;flex:1;min-height:0;position:relative;overflow:hidden}
-  .pages-track{display:flex;width:300%;height:100%;will-change:transform;transition:transform .62s cubic-bezier(.22,1,.36,1)}
-  .page{width:33.333333%;height:100%;overflow-y:auto;overflow-x:hidden;padding:0 4px 10px;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
-  .page::-webkit-scrollbar{width:6px}
-  .page::-webkit-scrollbar-track{background:transparent}
-  .page::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:999px}
-  #page-play{display:flex;flex-direction:column}
-
-  /* ---------- shared buttons ---------- */
-  .round-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);flex-shrink:0;transition:color .2s ease,border-color .2s ease,transform .16s ease,background .3s ease}
-  .round-btn:hover{color:var(--ink);border-color:var(--line-strong);transform:translateY(-1px)}
-  .round-btn:active{transform:scale(.95)}
-  .round-btn [data-icon] svg{width:16px;height:16px}
-  .play-btn{height:40px;padding:0 22px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--on-accent);font-family:var(--font-ui);font-size:12.5px;font-weight:600;box-shadow:0 9px 20px var(--accent-glow);transition:transform .16s ease,filter .2s ease,background .45s ease,color .45s ease,box-shadow .45s ease}
-  .play-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}
-  .play-btn:active{transform:scale(.97)}
-  .play-btn [data-icon] svg{width:12px;height:12px;margin-left:1px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 12px;border-radius:12px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);transition:all .2s ease;white-space:nowrap}
-  .btn:hover{border-color:var(--line-strong);color:var(--ink);transform:translateY(-1px)}
-  .btn:active{transform:scale(.98)}
-  .btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent;box-shadow:0 6px 14px var(--accent-glow)}
-  .btn.primary:hover{filter:brightness(1.05)}
-  .btn [data-icon] svg{width:13px;height:13px}
-
-  /* ---------- play page ---------- */
-  .stage{position:relative;isolation:isolate;margin:auto;width:100%;max-width:1200px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;padding:24px 26px;border-radius:30px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow),var(--inset);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overflow:hidden;transition:background .45s ease,border-color .45s ease}
-  .stage::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(400px 250px at 0% 0%,var(--accent-soft),transparent 70%),radial-gradient(340px 250px at 100% 100%,var(--accent-soft),transparent 72%);opacity:.55;pointer-events:none;transition:background .5s ease}
-  .voice-panel{position:relative;z-index:1;min-width:0;padding-right:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
-  .hero-top{display:flex;align-items:center;gap:14px;min-width:0}
-  .mascot-wrap{position:relative;flex-shrink:0;width:clamp(104px,11.4vw,148px);aspect-ratio:1;display:grid;place-items:center}
-  .mascot-halo{position:absolute;inset:-15%;border-radius:50%;background:radial-gradient(circle at 50% 46%,var(--accent-soft) 0%,transparent 68%);filter:blur(3px);opacity:.95;transition:background .6s ease}
-  .mascot-halo::after{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid var(--line);opacity:.85}
-  .koke{position:relative;z-index:1;display:block}
-  .brand-mark.koke{width:34px;height:34px}
-  .launch-koke.koke{width:150px;height:142px}
-  #kokeMascot.koke{width:100%;height:100%}
-  .koke svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 15px 16px rgba(10,50,38,.20))}
-  .koke-eyes{transform-box:fill-box;transform-origin:center;animation:kokeBlink 5.8s infinite}
-  .koke-sprout{transform-box:view-box;transform-origin:84px 32px;animation:sproutSway 4.6s ease-in-out infinite alternate}
-  .koke-sparkles{animation:sparkle 3.8s ease-in-out infinite alternate}
-  @keyframes kokeBlink{0%,93%,100%{transform:scaleY(1)}96%,98%{transform:scaleY(.1)}}
-  @keyframes sproutSway{from{transform:rotate(-3.4deg)}to{transform:rotate(4deg)}}
-  @keyframes sparkle{from{opacity:.45}to{opacity:1}}
-  @keyframes kokeBop{0%{transform:translateY(0) scale(1)}28%{transform:translateY(5px) scale(1.035,.965)}58%{transform:translateY(-7px) scale(.985,1.02)}100%{transform:translateY(0) scale(1)}}
-  @keyframes haloPulse{0%{transform:scale(1);opacity:.9}45%{transform:scale(1.1);opacity:1}100%{transform:scale(1);opacity:.9}}
-  .mascot-wrap.react .koke svg{animation:kokeBop .38s cubic-bezier(.3,1.25,.5,1)}
-  .mascot-wrap.react .mascot-halo{animation:haloPulse .5s ease}
-  .voice-info{min-width:0;flex:1}
-  .hero-line{display:flex;align-items:center;gap:10px;min-width:0}
-  .hero-crest{width:38px;height:38px;border-radius:13px;flex-shrink:0;display:grid;place-items:center;color:var(--cap-ink);background:linear-gradient(145deg,var(--cap-hi),var(--cap-base));border:1px solid var(--cap-edge);box-shadow:0 8px 18px var(--cap-shadow),inset 0 1px 0 rgba(255,255,255,.55);transition:background .45s ease,color .45s ease,border-color .45s ease,box-shadow .45s ease}
-  .hero-crest svg{width:20px;height:20px}
-  .hero-name{margin:0;font-size:clamp(20px,2.15vw,31px);font-weight:700;letter-spacing:-.025em;line-height:1.1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
-  .hero-meta{display:flex;align-items:center;gap:9px;margin-top:7px;min-width:0}
-  .hero-kanji{font-family:var(--font-jp);font-size:15px;font-weight:600;color:var(--accent-strong);letter-spacing:.08em;white-space:nowrap;line-height:1.2;transition:color .4s ease}
-  .hero-cat{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .hero-cat [data-icon] svg{width:13px;height:13px;color:var(--faint)}
-
-  .viz-wrap{margin-top:12px;height:64px;border-radius:18px;overflow:hidden;background:var(--well);border:1px solid var(--line);position:relative;transition:background .45s ease}
-  #viz{width:100%;height:100%;display:block}
-  .transport{display:flex;align-items:center;gap:10px;margin-top:12px}
-  .sliders{margin-top:12px;display:flex;flex-direction:column;gap:8px}
-  .slider-row{display:flex;align-items:center;gap:9px;min-width:0}
-  .s-icon{width:18px;height:18px;color:var(--faint);flex-shrink:0}
-  .s-icon svg{width:16px;height:16px}
-  .slider-row input[type="range"]{flex:1;min-width:0}
-  .s-val{font-size:11px;font-weight:600;color:var(--muted);min-width:24px;text-align:right;font-variant-numeric:tabular-nums}
-  input[type="range"]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent) var(--pct,50%),var(--toggle-off) var(--pct,50%),var(--toggle-off) 100%);outline:none;cursor:pointer;margin:0}
-  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#FFFDF8;border:2px solid var(--accent);box-shadow:0 2px 6px rgba(0,0,0,.18);cursor:pointer;transition:transform .15s ease}
-  input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.12)}
-  input[type="range"]:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
-
-  .play-panel{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
-  .kb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:30px}
-  .last-key{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:11px;font-weight:600;color:var(--accent-strong);background:var(--accent-soft);padding:4px 10px;border-radius:8px;min-width:40px;text-align:center;line-height:1.4;transition:background .4s ease,color .4s ease}
-  .kb-meta{display:flex;align-items:center;gap:6px}
-  .meta-item{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;padding:5px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);line-height:1.3}
-  .meta-item [data-icon] svg{width:13px;height:13px;opacity:.8}
-  .meta-toggle{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--faint);border:1px solid var(--line);background:var(--surface-2);position:relative;transition:color .2s ease,background .3s ease,border-color .2s ease,transform .15s ease}
-  .meta-toggle:hover{color:var(--ink);border-color:var(--line-strong)}
-  .meta-toggle:active{transform:scale(.94)}
-  .meta-toggle [data-icon] svg{width:15px;height:15px}
-  .meta-toggle.active{color:var(--accent-strong);background:var(--accent-soft);border-color:transparent}
-  .meta-toggle::after{content:"";position:absolute;right:2px;bottom:2px;width:6px;height:6px;border-radius:50%;background:var(--toggle-off);border:1.5px solid var(--surface-solid);transition:background .25s ease}
-  .meta-toggle.active::after{background:var(--accent)}
-
-  .kbd{margin-top:10px;padding:11px;border-radius:22px;background:var(--well);border:1px solid var(--line);box-shadow:inset 0 2px 8px rgba(60,50,30,.07);transition:background .45s ease}
-  html[data-mode="dark"] .kbd{box-shadow:inset 0 2px 10px rgba(0,0,0,.32)}
-  .kbd-row{display:flex;gap:6px;margin-bottom:6px}
-  .kbd-row:last-child{margin-bottom:0}
-  .keycap{height:clamp(38px,4.1vw,48px);min-width:24px;flex:1;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--key-bg),var(--key-bg2));border:1px solid var(--key-border);color:var(--key-text);font-family:var(--font-ui);font-size:clamp(11px,1.05vw,13px);font-weight:500;box-shadow:var(--key-shadow),inset 0 1px 0 var(--key-hi);transition:transform .1s ease,background .14s ease,color .14s ease,box-shadow .14s ease,border-color .14s ease;user-select:none;-webkit-user-select:none;padding:0 2px;touch-action:none}
-  .keycap:hover{filter:brightness(1.03);transform:translateY(-1px)}
-  .keycap:active,.keycap.pressed{background:var(--accent);color:var(--on-accent);border-color:transparent;transform:translateY(2px) scale(.975);box-shadow:inset 0 2px 4px rgba(0,0,0,.18);filter:none}
-  .keycap.wide{flex:1.45;font-size:11.5px}.keycap.space{flex:3.6}.keycap.wider{flex:1.6;font-size:11.5px}
-  .haiku-box{margin-top:12px;display:flex;align-items:center;gap:9px;padding:0 12px;height:42px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line);transition:border-color .2s ease,box-shadow .2s ease,background .3s ease}
-  .haiku-box.focused{border-color:var(--accent);box-shadow:0 0 0 3px var(--focus-ring);background:var(--surface-solid)}
-  .haiku-box>[data-icon] svg{width:15px;height:15px;color:var(--faint)}
-  .haiku-box input{flex:1;min-width:0;border:none;background:transparent;outline:none;color:var(--ink);font-family:var(--font-ui);font-size:13.5px;font-weight:400;height:100%}
-  .haiku-box input:focus-visible{outline:none}
-  .haiku-box input::placeholder{color:var(--faint)}
-  .tiny-btn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--faint);flex-shrink:0;transition:color .18s ease,background .18s ease}
-  .tiny-btn:hover{color:var(--ink);background:var(--surface-3)}
-  .tiny-btn [data-icon] svg{width:12px;height:12px}
-  .panel-foot{margin-top:10px;min-height:20px;display:flex;align-items:center;justify-content:flex-end;gap:8px}
-  .quiet-chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--accent-strong);padding:3px 9px;border-radius:999px;background:var(--accent-soft);line-height:1.3}
-  .quiet-chip [data-icon] svg{width:12px;height:12px}
-
-  /* ---------- sounds library ---------- */
-  .sounds-wrap,.settings-wrap{width:100%;max-width:1200px;margin:0 auto;padding:6px 2px 20px}
-  .sounds-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:2px 4px 0}
-  .section-title{display:flex;align-items:center;gap:9px}
-  .jp-deco{font-family:var(--font-jp);font-size:29px;line-height:1;color:var(--accent-strong);font-weight:600;opacity:.92;transition:color .4s ease}
-  .section-title h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
-  .count-badge{font-size:11px;font-weight:600;color:var(--muted);padding:3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-variant-numeric:tabular-nums}
-  .cat-row{display:flex;align-items:center;gap:4px;padding:4px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);max-width:100%;overflow-x:auto;scrollbar-width:none}
-  .cat-row::-webkit-scrollbar{display:none}
-  .cat-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;color:var(--muted);font-size:11.5px;font-weight:600;white-space:nowrap;transition:color .22s ease,background .3s ease,box-shadow .3s ease}
-  .cat-chip [data-icon] svg{width:14px;height:14px}
-  .cat-chip .n{font-size:10px;opacity:.65;font-variant-numeric:tabular-nums}
-  .cat-chip:hover{color:var(--ink)}
-  .cat-chip.active{background:var(--accent);color:var(--on-accent);box-shadow:0 4px 12px var(--accent-glow)}
-  .packs-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
-  .pack-card{position:relative;isolation:isolate;display:flex;flex-direction:column;padding:12px 13px 11px;border-radius:20px;min-height:122px;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow-soft),var(--inset);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);cursor:pointer;overflow:hidden;transition:transform .22s cubic-bezier(.2,.9,.2,1),box-shadow .25s ease,border-color .25s ease,background .35s ease}
-  .pack-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(220px 130px at 10% 0%,var(--accent-soft),transparent 72%);opacity:.44;transition:opacity .25s ease}
-  .pack-card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 16px 32px rgba(45,42,28,.11),var(--inset)}
-  html[data-mode="dark"] .pack-card:hover{box-shadow:0 18px 36px rgba(0,0,0,.36),var(--inset)}
-  .pack-card.selected{border-color:var(--accent);background:linear-gradient(170deg,var(--accent-soft),var(--surface) 78%);box-shadow:0 14px 30px var(--accent-glow),var(--inset)}
-  .pack-card.selected::before{opacity:.9}
-  .pack-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .pack-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-  .pack-art{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;position:relative;color:var(--cap-ink);background:linear-gradient(145deg,var(--cap-hi) 0%,var(--cap-base) 75%);border:1px solid var(--cap-edge);box-shadow:0 8px 16px var(--cap-shadow),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(0,0,0,.06);transition:transform .25s ease}
-  .pack-card:hover .pack-art{transform:rotate(-3deg) scale(1.04)}
-  .pack-art svg{width:22px;height:22px;position:relative;z-index:1;display:block}
-  .pack-card.selected .pack-art::after{content:"✓";position:absolute;right:-5px;bottom:-5px;width:16px;height:16px;border-radius:50%;background:var(--seal);color:#FFF7EC;font-size:10px;font-weight:700;display:grid;place-items:center;border:1.5px solid var(--surface-solid);line-height:1;font-family:var(--font-ui)}
-  .card-play{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;color:var(--faint);background:var(--surface-2);border:1px solid var(--line);transition:color .2s ease,background .3s ease,border-color .2s ease}
-  .card-play svg{width:10px;height:10px;margin-left:1px;display:block}
-  .pack-card:hover .card-play{color:var(--on-accent);background:var(--accent);border-color:transparent}
-  .pack-name{margin-top:10px;font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pack-sub{display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:8px;min-height:20px}
-  .wave-mini{display:flex;align-items:center;gap:2px;height:20px;color:var(--accent);opacity:.82;flex:1;min-width:0;overflow:hidden}
-  .wave-mini i{display:block;width:2px;border-radius:999px;background:currentColor;opacity:.5;flex-shrink:0}
-  .wave-mini i.hot{opacity:1}
-  .pack-cat-ico{color:var(--faint);opacity:.8;display:grid;place-items:center;flex-shrink:0}
-  .pack-cat-ico svg{width:13px;height:13px;display:block}
-
-  /* ---------- settings ---------- */
-  .settings-head{display:flex;align-items:center;gap:9px;padding:2px 4px 0;margin-bottom:14px}
-  .settings-head h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
-  .settings-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;align-items:start}
-  .settings-col{display:flex;flex-direction:column;gap:14px;min-width:0}
-  .setting-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:16px 18px;box-shadow:var(--shadow-soft),var(--inset);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-  .setting-head{display:flex;align-items:center;gap:9px;margin-bottom:6px}
-  .setting-ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-strong);flex-shrink:0}
-  .setting-ico svg{width:15px;height:15px}
-  .setting-head h3{margin:0;font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.005em}
-  .setting-head .space{flex:1}
-  .segmented{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--well);border:1px solid var(--line);margin-top:2px}
-  .lang-btn{flex:1;padding:8px 6px;border-radius:12px;font-size:12px;font-weight:600;color:var(--muted);transition:color .22s ease,background .3s ease,box-shadow .3s ease;white-space:nowrap;font-family:var(--font-ui)}
-  .lang-btn:hover{color:var(--ink)}
-  .lang-btn.active{background:var(--accent);color:var(--on-accent);box-shadow:0 4px 12px var(--accent-glow)}
-  .toggle-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-  .toggle-row:last-child{border-bottom:none;padding-bottom:2px}
-  .toggle-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex-shrink:0;color:var(--faint);background:var(--surface-2);border:1px solid var(--line);transition:color .2s ease,background .3s ease,border-color .2s ease}
-  .toggle-ico svg{width:14px;height:14px}
-  .toggle-ico.on{color:var(--accent-strong);background:var(--accent-soft);border-color:transparent}
-  .toggle-label{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--ink-2);font-family:var(--font-ui)}
-  .switch{position:relative;width:38px;height:22px;flex-shrink:0}
-  .switch input{position:absolute;opacity:0;width:0;height:0}
-  .toggle-track{position:absolute;inset:0;border-radius:999px;background:var(--toggle-off);transition:background .24s cubic-bezier(.2,.9,.2,1);cursor:pointer}
-  .toggle-track::after{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#FFFDF8;transition:transform .26s cubic-bezier(.2,.9,.2,1),background .22s ease;box-shadow:0 1px 4px rgba(0,0,0,.26)}
-  .switch input:checked + .toggle-track{background:var(--accent)}
-  .switch input:checked + .toggle-track::after{transform:translateX(16px);background:var(--on-accent)}
-  .switch input:focus-visible + .toggle-track{outline:2px solid var(--accent);outline-offset:2px}
-  .status-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
-  .status-badge.ok{background:var(--ok-soft);border-color:var(--ok-line);color:var(--ok)}
-  .perm-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-  .perm-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);flex-shrink:0;transition:all .25s ease}
-  .perm-ico svg{width:14px;height:14px}
-  .perm-ico.ok{color:var(--ok);background:var(--ok-soft);border-color:transparent}
-  .perm-name{flex:1;min-width:0;font-size:12.5px;font-weight:600;color:var(--ink-2);font-family:var(--font-ui)}
-  .perm-state{font-size:11px;font-weight:600;color:var(--faint);white-space:nowrap;font-family:var(--font-ui)}
-  .perm-state.ok{color:var(--ok)}
-  .btn-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-  .mouse-vol{display:flex;align-items:center;gap:8px;padding:10px 0 4px}
-  .mouse-vol[hidden]{display:none !important}
-  .mouse-vol .toggle-label{flex:0 0 auto}
-  .mouse-vol input[type="range"]{flex:1;min-width:0}
-  .mouse-vol output{font-size:10.5px;font-weight:600;color:var(--muted);min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
-  .update-status{margin-top:10px;min-height:18px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.45;transition:opacity .28s ease,transform .32s cubic-bezier(.22,1,.36,1),color .25s ease}
-  .update-status.swap{opacity:.2;transform:translateY(4px)}
-  .update-status.ok{color:var(--ok)}
-  .update-status.warn{color:var(--warn)}
-  .update-status.bad{color:var(--seal)}
-  .version-line{margin-top:4px;font-size:11px;font-weight:600;color:var(--faint)}
-
-  /* ---------- ambience popover ---------- */
-  .amb-pop{position:absolute;top:50px;right:0;z-index:40;width:300px;padding:14px;border-radius:22px;background:var(--surface-solid);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;transform:translateY(-6px) scale(.97);transform-origin:top right;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.9,.2,1)}
-  .amb-pop.open{opacity:1;transform:none;pointer-events:auto}
-  .amb-head{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:10px}
-  .amb-head [data-icon]{color:var(--accent-strong)}
-  .amb-head [data-icon] svg{width:15px;height:15px}
-  .amb-scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .amb-scene{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 3px;border-radius:13px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);font-family:var(--font-ui);font-size:10.5px;font-weight:600;transition:color .2s ease,background .3s ease,border-color .2s ease,box-shadow .3s ease}
-  .amb-scene [data-icon] svg{width:17px;height:17px}
-  .amb-scene:hover{color:var(--ink);border-color:var(--line-strong)}
-  .amb-scene.active{background:var(--accent);border-color:transparent;color:var(--on-accent);box-shadow:0 6px 14px var(--accent-glow)}
-  .amb-volume{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
-  .amb-volume [data-icon]{color:var(--faint)}
-  .amb-volume [data-icon] svg{width:15px;height:15px}
-  .amb-volume input[type="range"]{flex:1;min-width:0}
-  .amb-volume output{font-size:10.5px;font-weight:600;color:var(--muted);min-width:22px;text-align:right;font-variant-numeric:tabular-nums}
-
-  /* ---------- launch ---------- */
-  .launch{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(620px 420px at 50% 36%,var(--accent-soft),transparent 65%),var(--launch-bg);transition:opacity .55s ease,visibility .55s ease}
-  .launch.hide{opacity:0;visibility:hidden;pointer-events:none}
-  .launch-inner{display:flex;flex-direction:column;align-items:center;gap:8px;transform:translateY(0);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .45s ease}
-  .launch.hide .launch-inner{transform:translateY(-8px) scale(.97);opacity:0}
-  .launch-koke{width:150px;height:142px}
-  .launch-word{display:flex;align-items:center;gap:9px}
-  .launch-word .wordmark{font-size:30px;font-weight:700;letter-spacing:-.025em;color:var(--ink)}
-  .launch-word .hanko{width:24px;height:24px;font-size:15px}
-
-  /* ---------- responsive ---------- */
-  @media (max-width:1120px){
-    .app{padding:10px 22px 14px}
-    .header{padding-left:58px}
-    .tab{width:110px;padding:8px 8px}
-    .stage{padding:20px;gap:18px;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
-    .voice-panel{padding-right:18px}
-    .hero-top{gap:11px}
-    .mascot-wrap{width:clamp(96px,11.2vw,128px)}
-    .hero-name{font-size:clamp(19px,2.35vw,26px)}
-    .packs-grid{gap:10px}
-    .pack-card{padding:11px 11px 10px}
-    .pack-name{font-size:13px}
-  }
-  @media (max-width:860px){
-    .packs-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-    .settings-grid{grid-template-columns:1fr}
-    .stage{grid-template-columns:1fr}
-    .voice-panel{border-right:none;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:16px}
-  }
+  .app{height:100%;padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px;background:
+    radial-gradient(420px 240px at 0% 0%, rgba(62,190,176,.16), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 88%, #000), var(--bg));}
+  .header{display:flex;align-items:center;gap:8px;min-height:36px;padding-left:62px;-webkit-app-region:drag}
+  .header button,.no-drag{-webkit-app-region:no-drag}
+  .brand{display:flex;align-items:center;gap:8px;margin-right:auto}
+  .brand-mark{width:28px;height:28px}
+  .wordmark{font-size:18px;font-weight:700;letter-spacing:-.03em}
+  .tabs{display:flex;gap:4px;padding:3px;border-radius:999px;background:var(--panel-2);position:relative}
+  .tab{position:relative;z-index:1;min-width:78px;height:28px;padding:0 10px;border-radius:999px;color:var(--muted);font-size:12px;font-weight:650}
+  .tab.active{color:var(--on)}
+  .tab-ind{position:absolute;top:3px;bottom:3px;left:3px;width:78px;border-radius:999px;background:var(--accent);transition:transform .38s cubic-bezier(.22,1,.36,1)}
+  .status{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px;font-weight:650}
+  .dot{width:7px;height:7px;border-radius:50%;background:#D0893A}
+  .dot.ok{background:#3EBEB0}
+  .iconbtn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--panel)}
+  .iconbtn.on{color:var(--accent)}
+  .pages{flex:1;min-height:0;position:relative}
+  .page{position:absolute;inset:0;display:none;min-height:0}
+  .page.active{display:flex;flex-direction:column;gap:8px}
+  .top{display:grid;grid-template-columns:210px 1fr;gap:8px;min-height:168px}
+  .mascot-card,.keys-card,.col{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  .mascot-card{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:
+    radial-gradient(120px 90px at 50% 30%, rgba(62,190,176,.18), transparent 70%), #16332F}
+  html[data-mode="light"] .mascot-card{background:radial-gradient(120px 90px at 50% 30%, rgba(62,190,176,.16), transparent 70%), #E7F3F0}
+  .mascot-stage{position:relative;width:148px;height:118px}
+  .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .preview{position:absolute;right:8px;bottom:8px;height:26px;padding:0 10px;border-radius:999px;background:rgba(0,0,0,.35);color:#F4F1EA;font-size:11px;font-weight:700}
+  .keys-card{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+  .pack-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .pack-title h2{margin:0;font-size:15px;font-weight:700}
+  .pack-title span{color:var(--accent-2);font-size:12px;font-weight:700}
+  .kbd{display:flex;flex-direction:column;gap:4px}
+  .krow{display:flex;gap:4px}
+  .keycap{flex:1;height:28px;border-radius:7px;background:var(--key);color:var(--ink);font-size:11px;font-weight:650;display:grid;place-items:center}
+  .keycap.wide{flex:1.6}.keycap.space{flex:3.2}
+  .keycap.pressed{background:var(--accent);color:var(--on);transform:translateY(1px)}
+  .typebox{height:30px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);padding:0 10px;width:100%}
+  .bottom{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .col{padding:8px;display:flex;flex-direction:column;min-height:0}
+  .col-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+  .col-head h3{margin:0;font-size:13px}
+  .link{color:var(--muted);font-size:11px;font-weight:650}
+  .chips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+  .chip{height:24px;padding:0 8px;border-radius:999px;background:var(--panel-2);color:var(--muted);font-size:11px;font-weight:650}
+  .chip.active{background:var(--accent);color:var(--on)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:6px;overflow:auto;min-height:0}
+  .card{display:flex;gap:8px;align-items:center;padding:6px;border-radius:12px;border:1px solid var(--line);background:var(--panel-2);text-align:left;min-height:42px}
+  .card.selected{border-color:var(--accent);background:color-mix(in srgb, var(--accent) 16%, var(--panel))}
+  .swatch{width:22px;height:22px;border-radius:7px;flex-shrink:0}
+  .card b{display:block;font-size:12px;line-height:1.15}
+  .card small{color:var(--muted);font-size:10px}
+  .vol{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:11px;font-weight:700;color:var(--muted)}
+  .vol input{flex:1}
+  input[type="range"]{-webkit-appearance:none;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--accent) var(--pct,50%), var(--panel-2) var(--pct,50%))}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--accent)}
+  .library,.settings{overflow:auto;padding:2px}
+  .lib-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .set{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+  .set h3{margin:0 0 8px;font-size:13px}
+  .row{display:flex;align-items:center;gap:8px;min-height:30px;font-size:12px}
+  .row span{flex:1}
+  .seg{display:flex;gap:4px}
+  .seg button{flex:1;height:28px;border-radius:8px;background:var(--panel-2);font-size:11px;font-weight:700}
+  .seg button.active{background:var(--accent);color:var(--on)}
+  .launch{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:var(--bg)}
+  .launch.hide{opacity:0;pointer-events:none;transition:opacity .4s ease}
+  .launch-inner{display:flex;flex-direction:column;align-items:center;gap:8px}
+  .cut{position:absolute;inset:0;z-index:50;display:none;background:#050706;color:#F6E7C1;overflow:hidden}
+  .cut.show{display:block}
+  .bar{position:absolute;left:0;right:0;height:28px;background:#000}
+  .bar.top{top:0}.bar.bot{bottom:0}
+  .cut-stage{position:absolute;inset:28px 0;display:grid;place-items:center}
+  .cut-title{position:absolute;left:24px;top:42%;font-size:28px;font-weight:800;letter-spacing:.08em}
+  .caption{position:absolute;left:0;right:0;bottom:40px;text-align:center;font-size:16px;font-weight:700}
+  .skip{position:absolute;right:16px;top:36px;z-index:2;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:12px}
+  .speed{position:absolute;inset:0;background:repeating-linear-gradient(115deg, transparent 0 18px, rgba(196,48,42,.35) 18px 22px, transparent 22px 40px, rgba(224,177,90,.28) 40px 43px);opacity:0}
+  .cut.speed .speed{opacity:1;animation:rush .8s ease}
+  @keyframes rush{from{transform:scale(1.4);opacity:0}to{transform:scale(1);opacity:1}}
+  .bars{display:flex;gap:3px;align-items:flex-end;height:28px;margin-top:4px}
+  .bars i{width:8px;background:#C4472F;border-radius:2px 2px 0 0;opacity:.45}
+  .bars i.hot{opacity:1;background:#E0B15A}
+  .note{position:absolute;font-size:14px;color:#E0B15A;animation:floatn .8s ease forwards}
+  @keyframes floatn{to{transform:translateY(-28px);opacity:0}}
+  .particle{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;animation:pop .55s ease forwards}
+  @keyframes pop{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+  .mascot-svg{width:100%;height:100%;overflow:visible}
+  .eye{transform-box:fill-box;transform-origin:center}
+  .blink .eye{animation:blink .28s ease}
+  @keyframes blink{50%{transform:scaleY(.08)}}
   @media (prefers-reduced-motion:reduce){
-    .ambient span,.koke-eyes,.koke-sprout,.koke-sparkles,.mascot-wrap.react .koke svg,.mascot-wrap.react .mascot-halo{animation:none !important}
-    .pages-track,.tab-indicator,.pack-card,.orb,.play-btn,.round-btn,.theme-switch,.switch-knob,.toggle-track,.toggle-track::after,.launch,.launch-inner{transition:none !important}
+    .tab-ind,.launch,.particle,.note,.speed{animation:none !important;transition:none !important}
   }
 </style>
 </head>
 <body>
 <div class="app" id="app">
-  <div class="ambient" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="enso"></span></div>
-  <div class="grain" aria-hidden="true"></div>
-
-  <div class="launch" id="launchOverlay" aria-hidden="true">
-    <div class="launch-inner">
-      <div class="koke launch-koke" data-koke="launch"></div>
-      <div class="launch-word"><span class="wordmark">Klaw</span><span class="hanko">苔</span></div>
-    </div>
+  <div class="launch" id="launch">
+    <div class="launch-inner" id="launchMascot"></div>
   </div>
 
-  <div class="content">
-    <header class="header">
-      <div class="brand">
-        <div class="brand-mark koke" data-koke="brand" aria-hidden="true"></div>
-        <span class="wordmark">Klaw</span>
-        <span class="hanko small" aria-hidden="true">苔</span>
-      </div>
-      <div class="header-actions no-drag">
-        <button class="orb" id="permOrb" type="button" data-tabjump="settings"><span class="status-dot" id="permDot"></span></button>
-        <button class="orb" id="muteBtn" type="button" aria-pressed="false">
-          <span data-icon="volume"></span>
-          <span class="slash" data-icon="x" aria-hidden="true"></span>
-        </button>
-        <button class="orb" id="ambBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ambPop">
-          <span data-icon="wave"></span><span class="orb-dot" aria-hidden="true"></span>
-        </button>
-        <button class="theme-switch" id="themeToggle" type="button" role="switch" aria-checked="false">
-          <span class="ico-sun" data-icon="sun" aria-hidden="true"></span>
-          <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
-          <span class="ico-moon" data-icon="moon" aria-hidden="true"></span>
-        </button>
-      </div>
-    </header>
-
-    <nav class="tabbar no-drag" id="tabbar" aria-label="Main">
-      <span class="tab-indicator" aria-hidden="true"></span>
-      <button class="tab active" type="button" role="tab" data-tab="play" aria-selected="true"><span data-icon="wave" aria-hidden="true"></span><span data-i18n="tabPlay">เล่นเสียง</span></button>
-      <button class="tab" type="button" role="tab" data-tab="sounds" aria-selected="false"><span data-icon="grid" aria-hidden="true"></span><span data-i18n="tabSounds">เสียง</span></button>
-      <button class="tab" type="button" role="tab" data-tab="settings" aria-selected="false"><span data-icon="sliders" aria-hidden="true"></span><span data-i18n="tabSettings">ตั้งค่า</span></button>
+  <header class="header">
+    <div class="brand"><div class="brand-mark" id="brandMark"></div><div class="wordmark" id="launchWord">Klaw</div></div>
+    <nav class="tabs no-drag" id="tabs">
+      <span class="tab-ind" id="tabInd"></span>
+      <button class="tab active" data-tab="play" data-i18n="tabPlay">เล่นเสียง</button>
+      <button class="tab" data-tab="sounds" data-i18n="tabSounds">เสียงทั้งหมด</button>
+      <button class="tab" data-tab="settings" data-i18n="tabSettings">ตั้งค่า</button>
     </nav>
+    <div class="status no-drag"><span class="dot" id="permDot"></span><span id="statusText">เปิด</span></div>
+    <button class="iconbtn no-drag" id="muteBtn" title="ปิดเสียง">♪</button>
+    <button class="iconbtn no-drag" id="ambBtn" title="บรรยากาศ">〰</button>
+  </header>
 
-    <div class="page-wrap" id="pageWrap">
-      <div class="pages-track" id="pagesTrack">
-
-        <!-- ================= PLAY ================= -->
-        <section class="page" id="page-play" role="tabpanel">
-          <div class="stage">
-            <div class="voice-panel">
-              <div class="hero-top">
-                <div class="mascot-wrap" id="mascotWrap">
-                  <div class="mascot-halo" aria-hidden="true"></div>
-                  <div class="koke" id="kokeMascot" role="img" aria-label="Koke"></div>
-                </div>
-                <div class="voice-info">
-                  <div class="hero-line">
-                    <div class="hero-crest" id="heroArt" aria-hidden="true"></div>
-                    <h2 class="hero-name" id="heroName">Matcha Linear</h2>
-                  </div>
-                  <div class="hero-meta">
-                    <span class="hero-kanji" id="heroKanji">抹茶</span>
-                    <span class="hero-cat"><span data-icon="keyboard" id="heroCatIcon" aria-hidden="true"></span><span id="heroCat">Keyboard</span></span>
-                  </div>
-                </div>
-              </div>
-              <div class="viz-wrap"><canvas id="viz"></canvas></div>
-              <div class="transport">
-                <button class="round-btn" id="prevPackBtn" type="button" data-i18n-title="prevPack" data-i18n-aria="prevPack"><span data-icon="chevronLeft" aria-hidden="true"></span></button>
-                <button class="play-btn" id="heroPreviewBtn" type="button"><span data-icon="playFill" aria-hidden="true"></span><span data-i18n="preview">ฟังตัวอย่าง</span></button>
-                <button class="round-btn" id="nextPackBtn" type="button" data-i18n-title="nextPack" data-i18n-aria="nextPack"><span data-icon="chevronRight" aria-hidden="true"></span></button>
-              </div>
-              <div class="sliders">
-                <div class="slider-row">
-                  <span class="s-icon" data-icon="volume" data-i18n-title="volume" aria-hidden="true"></span>
-                  <input type="range" id="volume" min="0" max="100" step="1" value="72" data-i18n-aria="volume" />
-                  <output class="s-val" id="volPct">72</output>
-                </div>
-                <div class="slider-row">
-                  <span class="s-icon" data-icon="tuning" data-i18n-title="tone" aria-hidden="true"></span>
-                  <input type="range" id="tone" min="-100" max="100" step="1" value="0" data-i18n-aria="tone" />
-                  <output class="s-val" id="tonePct">0</output>
-                </div>
-              </div>
-            </div>
-
-            <div class="play-panel">
-              <div class="kb-head">
-                <span class="last-key" id="lastKey" aria-live="polite">–</span>
-                <div class="kb-meta">
-                  <span class="meta-item" data-i18n-title="keyPresses"><span data-icon="hash" aria-hidden="true"></span><span id="statTotal">0</span></span>
-                  <button class="meta-toggle" id="mouseToggleBtn" type="button" aria-pressed="true" data-i18n-title="mouseLayer" data-i18n-aria="mouseLayer"><span data-icon="mouse" aria-hidden="true"></span></button>
-                </div>
-              </div>
-              <div class="kbd no-drag" id="simKeyboard" data-i18n-aria="keyboardAria" role="group">
-                <div class="kbd-row">
-                  <button class="keycap" type="button" data-kind="letter" data-label="Q">Q</button><button class="keycap" type="button" data-kind="letter" data-label="W">W</button><button class="keycap" type="button" data-kind="letter" data-label="E">E</button><button class="keycap" type="button" data-kind="letter" data-label="R">R</button><button class="keycap" type="button" data-kind="letter" data-label="T">T</button><button class="keycap" type="button" data-kind="letter" data-label="Y">Y</button><button class="keycap" type="button" data-kind="letter" data-label="U">U</button><button class="keycap" type="button" data-kind="letter" data-label="I">I</button><button class="keycap" type="button" data-kind="letter" data-label="O">O</button><button class="keycap" type="button" data-kind="letter" data-label="P">P</button>
-                </div>
-                <div class="kbd-row">
-                  <button class="keycap" type="button" data-kind="letter" data-label="A">A</button><button class="keycap" type="button" data-kind="letter" data-label="S">S</button><button class="keycap" type="button" data-kind="letter" data-label="D">D</button><button class="keycap" type="button" data-kind="letter" data-label="F">F</button><button class="keycap" type="button" data-kind="letter" data-label="G">G</button><button class="keycap" type="button" data-kind="letter" data-label="H">H</button><button class="keycap" type="button" data-kind="letter" data-label="J">J</button><button class="keycap" type="button" data-kind="letter" data-label="K">K</button><button class="keycap" type="button" data-kind="letter" data-label="L">L</button><button class="keycap" type="button" data-kind="punct" data-label=";">;</button>
-                </div>
-                <div class="kbd-row">
-                  <button class="keycap" type="button" data-kind="letter" data-label="Z">Z</button><button class="keycap" type="button" data-kind="letter" data-label="X">X</button><button class="keycap" type="button" data-kind="letter" data-label="C">C</button><button class="keycap" type="button" data-kind="letter" data-label="V">V</button><button class="keycap" type="button" data-kind="letter" data-label="B">B</button><button class="keycap" type="button" data-kind="letter" data-label="N">N</button><button class="keycap" type="button" data-kind="letter" data-label="M">M</button><button class="keycap" type="button" data-kind="punct" data-label=",">,</button><button class="keycap" type="button" data-kind="punct" data-label=".">.</button><button class="keycap" type="button" data-kind="punct" data-label="/">/</button>
-                </div>
-                <div class="kbd-row">
-                  <button class="keycap wide" type="button" data-kind="modifier" data-label="Shift">⇧ Shift</button><button class="keycap space" type="button" data-kind="space" data-label="Space">Space</button><button class="keycap wide" type="button" data-kind="backspace" data-label="Delete">⌫</button><button class="keycap wider" type="button" data-kind="enter" data-label="Return">⏎</button>
-                </div>
-              </div>
-              <div class="haiku-box" id="taWrap">
-                <span data-icon="pen" aria-hidden="true"></span>
-                <input type="text" id="testInput" class="no-drag" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-i18n-placeholder="haikuPlaceholder" data-i18n-aria="testInputAria" placeholder="พิมพ์เบา ๆ ที่นี่…" />
-                <button class="tiny-btn no-drag" id="clearTextBtn" type="button" data-i18n-title="clear" data-i18n-aria="clear"><span data-icon="x" aria-hidden="true"></span></button>
-              </div>
-              <div class="panel-foot">
-                <span class="quiet-chip" id="quietChip" hidden><span data-icon="moon" aria-hidden="true"></span><span data-i18n="quietBadge">เงียบอยู่</span></span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ================= SOUNDS ================= -->
-        <section class="page" id="page-sounds" role="tabpanel">
-          <div class="sounds-wrap">
-            <div class="sounds-head">
-              <div class="section-title"><span class="jp-deco" aria-hidden="true">音</span><h2 data-i18n="soundsTitle">เสียง</h2><span class="count-badge" id="soundCount">20</span></div>
-              <div class="cat-row" id="catRow" role="tablist" data-i18n-aria="ariaGroup">
-                <button class="cat-chip active" type="button" role="tab" data-cat="all"><span data-icon="grid" aria-hidden="true"></span><span data-i18n="catAll">ทั้งหมด</span><span class="n" data-count="all">20</span></button>
-                <button class="cat-chip" type="button" role="tab" data-cat="keyboard"><span data-icon="keyboard" aria-hidden="true"></span><span data-i18n="catKeyboard">คีย์บอร์ด</span><span class="n" data-count="keyboard">10</span></button>
-                <button class="cat-chip" type="button" role="tab" data-cat="mouse"><span data-icon="mouse" aria-hidden="true"></span><span data-i18n="catMouse">เมาส์</span><span class="n" data-count="mouse">1</span></button>
-                <button class="cat-chip" type="button" role="tab" data-cat="nature"><span data-icon="leaf" aria-hidden="true"></span><span data-i18n="catNature">ธรรมชาติ</span><span class="n" data-count="nature">4</span></button>
-                <button class="cat-chip" type="button" role="tab" data-cat="instrument"><span data-icon="note" aria-hidden="true"></span><span data-i18n="catInstrument">เครื่องดนตรี</span><span class="n" data-count="instrument">5</span></button>
-              </div>
-            </div>
-            <div class="packs-grid" id="packsGrid"></div>
-          </div>
-        </section>
-
-        <!-- ================= SETTINGS ================= -->
-        <section class="page" id="page-settings" role="tabpanel">
-          <div class="settings-wrap">
-            <div class="settings-head"><span class="jp-deco" aria-hidden="true">設</span><h2 data-i18n="settingsTitle">ตั้งค่า</h2></div>
-            <div class="settings-grid">
-              <div class="settings-col">
-                <div class="setting-card">
-                  <div class="setting-head"><span class="setting-ico" data-icon="globe" aria-hidden="true"></span><h3 data-i18n="language">ภาษา</h3></div>
-                  <div class="segmented" id="langSeg" role="radiogroup" data-i18n-aria="language">
-                    <button class="lang-btn active" type="button" role="radio" data-lang="th" aria-checked="true">ไทย</button>
-                    <button class="lang-btn" type="button" role="radio" data-lang="en" aria-checked="false">EN</button>
-                    <button class="lang-btn" type="button" role="radio" data-lang="ja" aria-checked="false">日本語</button>
-                    <button class="lang-btn" type="button" role="radio" data-lang="zh" aria-checked="false">中文</button>
-                  </div>
-                </div>
-
-                <div class="setting-card">
-                  <div class="setting-head">
-                    <span class="setting-ico" data-icon="shield" aria-hidden="true"></span>
-                    <h3 data-i18n="permissions">สิทธิ์การใช้งาน</h3>
-                    <span class="space"></span>
-                    <span class="status-badge" id="permBadge" aria-live="polite"><span id="permBadgeText">ยังไม่พร้อม</span></span>
-                  </div>
-                  <div class="perm-row">
-                    <span class="perm-ico" id="axIcon" data-icon="shield" aria-hidden="true"></span>
-                    <span class="perm-name" data-i18n="permAx">Accessibility</span>
-                    <span class="perm-state" id="axState">ยังไม่พร้อม</span>
-                  </div>
-                  <div class="perm-row" style="border-bottom:none">
-                    <span class="perm-ico" id="imIcon" data-icon="keyboard" aria-hidden="true"></span>
-                    <span class="perm-name" data-i18n="permIm">Input Monitoring</span>
-                    <span class="perm-state" id="imState">ยังไม่พร้อม</span>
-                  </div>
-                  <div class="btn-row">
-                    <button class="btn primary" id="openAxBtn" type="button"><span data-i18n="openAx">เปิด Accessibility</span><span data-icon="external" aria-hidden="true"></span></button>
-                    <button class="btn" id="openImBtn" type="button"><span data-i18n="openIm">เปิด Input Monitoring</span><span data-icon="external" aria-hidden="true"></span></button>
-                    <button class="btn" id="recheckBtn" type="button" data-i18n-title="recheck" data-i18n-aria="recheck"><span data-icon="refresh" aria-hidden="true"></span></button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="settings-col">
-                <div class="setting-card">
-                  <div class="setting-head"><span class="setting-ico" data-icon="sliders" aria-hidden="true"></span><h3 data-i18n="soundSection">เสียงและการฟัง</h3></div>
-                  <div class="toggle-row">
-                    <span class="toggle-ico on" id="icoGlobal" data-icon="keyboard" aria-hidden="true"></span>
-                    <span class="toggle-label" data-i18n="globalListen">ฟังคีย์ทั่วเครื่อง</span>
-                    <label class="switch"><input type="checkbox" id="toggleGlobal" checked /><span class="toggle-track"></span></label>
-                  </div>
-                  <div class="toggle-row">
-                    <span class="toggle-ico" id="icoRepeat" data-icon="repeat" aria-hidden="true"></span>
-                    <span class="toggle-label" data-i18n="repeatHold">เล่นซ้ำเมื่อกดค้าง</span>
-                    <label class="switch"><input type="checkbox" id="toggleRepeat" /><span class="toggle-track"></span></label>
-                  </div>
-                  <div class="toggle-row">
-                    <span class="toggle-ico on" id="icoSpecial" data-icon="command" aria-hidden="true"></span>
-                    <span class="toggle-label" data-i18n="specialKeys">เสียงปุ่มพิเศษ</span>
-                    <label class="switch"><input type="checkbox" id="toggleSpecial" checked /><span class="toggle-track"></span></label>
-                  </div>
-                  <div class="toggle-row">
-                    <span class="toggle-ico on" id="icoRelease" data-icon="arrowUp" aria-hidden="true"></span>
-                    <span class="toggle-label" data-i18n="releaseSounds">เสียงปล่อยปุ่ม</span>
-                    <label class="switch"><input type="checkbox" id="toggleRelease" checked /><span class="toggle-track"></span></label>
-                  </div>
-                  <div class="toggle-row">
-                    <span class="toggle-ico on" id="icoMouse" data-icon="mouse" aria-hidden="true"></span>
-                    <span class="toggle-label" data-i18n="mouseEnabled">เสียงเมาส์</span>
-                    <label class="switch"><input type="checkbox" id="toggleMouse" checked /><span class="toggle-track"></span></label>
-                  </div>
-                  <div class="mouse-vol" id="mouseVolRow">
-                    <span class="toggle-label" data-i18n="mouseVolume">ความดังเมาส์</span>
-                    <input type="range" id="mouseVol" min="0" max="100" step="1" value="100" data-i18n-aria="mouseVolume" />
-                    <output id="mouseVolPct">100</output>
-                  </div>
-                  <div class="toggle-row">
-                    <span class="toggle-ico on" id="icoQuiet" data-icon="moon" aria-hidden="true"></span>
-                    <span class="toggle-label" data-i18n="autoQuiet">เงียบระหว่างสาย</span>
-                    <label class="switch"><input type="checkbox" id="toggleAutoQuiet" checked /><span class="toggle-track"></span></label>
-                  </div>
-                </div>
-
-                <div class="setting-card">
-                  <div class="setting-head"><span class="setting-ico" data-icon="refresh" aria-hidden="true"></span><h3 data-i18n="updateSection">อัปเดต</h3></div>
-                  <div class="version-line" id="appVersionLine">Klaw 3.1.0</div>
-                  <div class="update-status" id="updateStatus" aria-live="polite"></div>
-                  <div class="btn-row">
-                    <button class="btn primary" id="checkUpdateBtn" type="button"><span data-i18n="checkUpdate">ตรวจหาอัปเดต</span></button>
-                    <button class="btn" id="installUpdateBtn" type="button" hidden><span data-i18n="installUpdate">ติดตั้งอัปเดต</span></button>
-                    <button class="btn" id="openReleaseBtn" type="button" hidden><span data-i18n="openRelease">เปิดหน้ารีลีส</span></button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
+  <main class="pages">
+    <section class="page active" id="page-play">
+      <div class="top">
+        <div class="mascot-card" id="mascotCard">
+          <div class="mascot-stage" id="mascotStage"><div class="fx" id="fx"></div><div id="mascot"></div></div>
+          <button class="preview no-drag" id="previewBtn" data-i18n="preview">ฟังตัวอย่าง</button>
+        </div>
+        <div class="keys-card">
+          <div class="pack-title"><h2 id="heroName">Walnut Tactile</h2><span id="heroTier">Premium</span></div>
+          <div class="kbd no-drag" id="kbd"></div>
+          <input class="typebox no-drag" id="testInput" placeholder="ลองพิมพ์ที่นี่…" />
+        </div>
       </div>
+      <div class="bottom">
+        <div class="col">
+          <div class="col-head"><h3 data-i18n="keyboardCol">คีย์บอร์ด</h3><button class="link" data-jump="sounds" id="kbAll">ดูทั้งหมด 27 →</button></div>
+          <div class="chips" id="kbChips"></div>
+          <div class="cards" id="kbCards"></div>
+          <label class="vol"><span data-i18n="kbVol">เสียงคีย์บอร์ด</span><input id="volume" type="range" min="0" max="100" value="72" /><output id="volPct">72%</output></label>
+        </div>
+        <div class="col">
+          <div class="col-head"><h3 data-i18n="mouseCol">เมาส์</h3><button class="link" data-jump="sounds" id="msAll">ดูทั้งหมด 9 →</button></div>
+          <div class="chips" id="msChips"></div>
+          <div class="cards" id="msCards"></div>
+          <label class="vol"><span data-i18n="msVol">เสียงเมาส์</span><input id="mouseVol" type="range" min="0" max="100" value="85" /><output id="mouseVolPct">85%</output></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="page library" id="page-sounds">
+      <div class="col-head"><h3 data-i18n="soundsTitle">เสียงทั้งหมด</h3><input class="typebox" id="search" placeholder="ค้นหา" style="width:180px" /></div>
+      <div class="chips" id="libChips"></div>
+      <div class="lib-grid" id="libGrid"></div>
+    </section>
+
+    <section class="page settings" id="page-settings">
+      <div class="settings-grid">
+        <div class="set">
+          <h3 data-i18n="language">ภาษา</h3>
+          <div class="seg" id="langSeg">
+            <button data-lang="th" class="active">ไทย</button><button data-lang="en">EN</button><button data-lang="ja">日本語</button><button data-lang="zh">中文</button>
+          </div>
+          <h3 style="margin-top:10px" data-i18n="look">ธีมและเอฟเฟกต์</h3>
+          <div class="row"><span data-i18n="theme">ธีมมืด</span><input type="checkbox" id="themeToggle" /></div>
+          <label class="vol"><span data-i18n="tone">โทนเสียง</span><input id="tone" type="range" min="-100" max="100" value="0" /><output id="tonePct">0</output></label>
+          <label class="vol"><span data-i18n="fxLevel">ระดับเอฟเฟกต์</span><input id="fxLevel" type="range" min="0" max="100" value="80" /><output id="fxPct">80%</output></label>
+          <div class="row"><span data-i18n="keysCount">จำนวนครั้งที่กด</span><b id="statTotal">0</b></div>
+        </div>
+        <div class="set">
+          <h3 data-i18n="soundSection">เสียงและการฟัง</h3>
+          <div class="row"><span data-i18n="globalListen">ฟังคีย์ทั่วเครื่อง</span><input type="checkbox" id="toggleGlobal" checked /></div>
+          <div class="row"><span data-i18n="repeatHold">เล่นซ้ำเมื่อกดค้าง</span><input type="checkbox" id="toggleRepeat" /></div>
+          <div class="row"><span data-i18n="specialKeys">เสียงปุ่มพิเศษ</span><input type="checkbox" id="toggleSpecial" checked /></div>
+          <div class="row"><span data-i18n="releaseSounds">เสียงปล่อยปุ่ม</span><input type="checkbox" id="toggleRelease" checked /></div>
+          <div class="row"><span data-i18n="mouseEnabled">เสียงเมาส์</span><input type="checkbox" id="toggleMouse" checked /></div>
+          <div class="row"><span data-i18n="autoQuiet">เงียบระหว่างสาย</span><input type="checkbox" id="toggleAutoQuiet" checked /></div>
+          <div class="row"><span data-i18n="cutscene">ฉากระนาดเอกครั้งแรก</span><input type="checkbox" id="toggleCutscene" checked /></div>
+          <div class="row"><span data-i18n="voiceLine">เสียงพูดในฉาก</span><input type="checkbox" id="toggleVoice" checked /></div>
+          <div class="row"><button class="chip" id="replayCut" data-i18n="replay">เล่นฉากระนาดอีกครั้ง</button></div>
+          <h3 style="margin-top:10px" data-i18n="permissions">สิทธิ์</h3>
+          <div class="row"><span>Accessibility</span><b id="axState">—</b></div>
+          <div class="row"><button class="chip" id="openAxBtn">เปิด Accessibility</button><button class="chip" id="openImBtn">Input Monitoring</button><button class="chip" id="recheckBtn">ตรวจใหม่</button></div>
+          <h3 style="margin-top:10px" data-i18n="updateSection">อัปเดต</h3>
+          <div class="row"><span id="appVersionLine">Klaw 3.2.0</span></div>
+          <div class="row" id="updateStatus"></div>
+          <div class="row"><button class="chip" id="checkUpdateBtn">ตรวจหาอัปเดต</button><button class="chip" id="installUpdateBtn" hidden>ติดตั้ง</button><button class="chip" id="openReleaseBtn" hidden>หน้ารีลีส</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cut" id="cutscene" aria-live="polite">
+    <div class="bar top"></div><div class="bar bot"></div>
+    <div class="speed"></div>
+    <button class="skip" id="skipCut">ข้าม · Esc</button>
+    <div class="cut-stage">
+      <div class="cut-title" id="cutTitle">ระนาดเอก</div>
+      <div id="cutMascot" style="width:180px;height:150px"></div>
+      <div class="bars" id="ranadBars"></div>
     </div>
-
-    <div class="amb-pop" id="ambPop" role="dialog" data-i18n-aria="ambience">
-      <div class="amb-head"><span data-icon="wave" aria-hidden="true"></span><span data-i18n="ambience">บรรยากาศ</span></div>
-      <div class="amb-scenes">
-        <button class="amb-scene active" type="button" data-scene="none"><span data-icon="x" aria-hidden="true"></span><span data-i18n="ambOff">ปิด</span></button>
-        <button class="amb-scene" type="button" data-scene="rain"><span data-icon="rain" aria-hidden="true"></span><span data-i18n="ambRain">ฝน</span></button>
-        <button class="amb-scene" type="button" data-scene="stream"><span data-icon="stream" aria-hidden="true"></span><span data-i18n="ambStream">ลำธาร</span></button>
-        <button class="amb-scene" type="button" data-scene="wind"><span data-icon="wind" aria-hidden="true"></span><span data-i18n="ambWind">สายลม</span></button>
-      </div>
-      <div class="amb-volume">
-        <span data-icon="volume" aria-hidden="true"></span>
-        <input type="range" id="ambVol" min="0" max="100" step="1" value="40" data-i18n-aria="ambVolume" />
-        <output id="ambVolPct">40</output>
-      </div>
-    </div>
+    <div class="caption" id="cutCaption"></div>
   </div>
 </div>
-
 <script>
 (() => {
-  'use strict';
-
-  /* ============================================================
-     i18n — ไทย / English / 日本語 / 中文
-     ============================================================ */
-  const LANGS = ['th','en','ja','zh'];
   const STR = {
-    th: {
-      tabPlay:'เล่นเสียง', tabSounds:'เสียง', tabSettings:'ตั้งค่า',
-      preview:'ฟังตัวอย่าง', prevPack:'เสียงก่อนหน้า', nextPack:'เสียงถัดไป',
-      volume:'ความดัง', tone:'โทนเสียง', keyboardAria:'แป้นพิมพ์จำลอง',
-      testInputAria:'ช่องทดสอบการพิมพ์', haikuPlaceholder:'พิมพ์เบา ๆ ที่นี่…', clear:'ล้างข้อความ',
-      keyPresses:'จำนวนครั้งที่กด', lastKey:'คีย์ล่าสุด', mouseLayer:'เสียงเมาส์', quietBadge:'เงียบอยู่',
-      themeToDark:'เปลี่ยนเป็นธีมมืด', themeToLight:'เปลี่ยนเป็นธีมสว่าง', mute:'ปิดเสียง', unmute:'เปิดเสียง',
-      ambience:'บรรยากาศ', ambOff:'ปิด', ambRain:'ฝน', ambStream:'ลำธาร', ambWind:'สายลม', ambVolume:'ระดับเสียงบรรยากาศ',
-      soundsTitle:'เสียง', catAll:'ทั้งหมด', catKeyboard:'คีย์บอร์ด', catMouse:'เมาส์', catNature:'ธรรมชาติ', catInstrument:'เครื่องดนตรี',
-      ariaChoose:'เลือกเสียง {name}', ariaUseSound:'ใช้เสียง {name} และฟังตัวอย่าง', ariaGroup:'หมวดเสียง',
-      settingsTitle:'ตั้งค่า', language:'ภาษา', permissions:'สิทธิ์การใช้งาน', soundSection:'เสียงและการฟัง',
-      globalListen:'ฟังคีย์ทั่วเครื่อง', repeatHold:'เล่นซ้ำเมื่อกดค้าง', specialKeys:'เสียงปุ่มพิเศษ',
-      releaseSounds:'เสียงปล่อยปุ่ม', mouseEnabled:'เสียงเมาส์', mouseVolume:'ความดังเมาส์', autoQuiet:'เงียบระหว่างสาย',
-      updateSection:'อัปเดต', checkUpdate:'ตรวจหาอัปเดต', installUpdate:'ติดตั้งอัปเดต', openRelease:'เปิดหน้ารีลีส',
-      permReady:'พร้อมแล้ว', permNeeded:'ยังไม่พร้อม', permAx:'Accessibility', permIm:'Input Monitoring',
-      openAx:'เปิด Accessibility', openIm:'เปิด Input Monitoring', recheck:'ตรวจสอบอีกครั้ง',
-      statusReady:'พร้อมฟังทั่วเครื่อง', statusNeed:'ใช้ในแอปได้ก่อน',
-      catNames:{keyboard:'คีย์บอร์ด', mouse:'เมาส์', nature:'ธรรมชาติ', instrument:'เครื่องดนตรี'}
-    },
-    en: {
-      tabPlay:'Play', tabSounds:'Sounds', tabSettings:'Settings',
-      preview:'Preview', prevPack:'Previous sound', nextPack:'Next sound',
-      volume:'Volume', tone:'Tone', keyboardAria:'On-screen keyboard',
-      testInputAria:'Typing test field', haikuPlaceholder:'type softly here…', clear:'Clear text',
-      keyPresses:'Key presses', lastKey:'Last key', mouseLayer:'Mouse sounds', quietBadge:'Quiet',
-      themeToDark:'Switch to dark theme', themeToLight:'Switch to light theme', mute:'Mute', unmute:'Unmute',
-      ambience:'Ambience', ambOff:'Off', ambRain:'Rain', ambStream:'Stream', ambWind:'Wind', ambVolume:'Ambience volume',
-      soundsTitle:'Sounds', catAll:'All', catKeyboard:'Keyboards', catMouse:'Mouse', catNature:'Nature', catInstrument:'Instruments',
-      ariaChoose:'Choose {name}', ariaUseSound:'Use {name} and preview', ariaGroup:'Sound categories',
-      settingsTitle:'Settings', language:'Language', permissions:'Permissions', soundSection:'Sound & listening',
-      globalListen:'Listen system-wide', repeatHold:'Repeat while held', specialKeys:'Modifier keys',
-      releaseSounds:'Key release sounds', mouseEnabled:'Mouse sounds', mouseVolume:'Mouse volume', autoQuiet:'Quiet during calls',
-      updateSection:'Updates', checkUpdate:'Check for updates', installUpdate:'Install update', openRelease:'Open release page',
-      permReady:'Ready', permNeeded:'Not ready', permAx:'Accessibility', permIm:'Input Monitoring',
-      openAx:'Open Accessibility', openIm:'Open Input Monitoring', recheck:'Check again',
-      statusReady:'Listening system-wide', statusNeed:'Works inside Klaw first',
-      catNames:{keyboard:'Keyboards', mouse:'Mouse', nature:'Nature', instrument:'Instruments'}
-    },
-    ja: {
-      tabPlay:'再生', tabSounds:'音', tabSettings:'設定',
-      preview:'試聴', prevPack:'前の音', nextPack:'次の音',
-      volume:'音量', tone:'音色', keyboardAria:'画面上のキーボード',
-      testInputAria:'タイピングテスト', haikuPlaceholder:'そっと、ここに…', clear:'入力を消す',
-      keyPresses:'キー入力', lastKey:'最後のキー', mouseLayer:'マウス音', quietBadge:'静か',
-      themeToDark:'ダークテーマに切り替える', themeToLight:'ライトテーマに切り替える', mute:'ミュート', unmute:'ミュートを解除',
-      ambience:'環境音', ambOff:'オフ', ambRain:'雨', ambStream:'小川', ambWind:'風', ambVolume:'環境音の音量',
-      soundsTitle:'音の棚', catAll:'すべて', catKeyboard:'キーボード', catMouse:'マウス', catNature:'自然', catInstrument:'楽器',
-      ariaChoose:'「{name}」を選ぶ', ariaUseSound:'「{name}」を使って試聴', ariaGroup:'音のカテゴリー',
-      settingsTitle:'設定', language:'言語', permissions:'権限', soundSection:'サウンドと入力',
-      globalListen:'システム全体で聴く', repeatHold:'長押しで連打', specialKeys:'修飾キー',
-      releaseSounds:'キーを離す音', mouseEnabled:'マウス音', mouseVolume:'マウス音量', autoQuiet:'通話中は静かに',
-      updateSection:'アップデート', checkUpdate:'アップデートを確認', installUpdate:'アップデートを入れる', openRelease:'リリースページを開く',
-      permReady:'準備完了', permNeeded:'未設定', permAx:'アクセシビリティ', permIm:'入力監視',
-      openAx:'アクセシビリティを開く', openIm:'入力監視を開く', recheck:'再確認',
-      statusReady:'どこでも聴いています', statusNeed:'まずはアプリ内で使えます',
-      catNames:{keyboard:'キーボード', mouse:'マウス', nature:'自然', instrument:'楽器'}
-    },
-    zh: {
-      tabPlay:'播放', tabSounds:'声音', tabSettings:'设置',
-      preview:'试听', prevPack:'上一个声音', nextPack:'下一个声音',
-      volume:'音量', tone:'音色', keyboardAria:'屏幕键盘',
-      testInputAria:'打字测试输入框', haikuPlaceholder:'在这里轻轻输入…', clear:'清空文字',
-      keyPresses:'按键次数', lastKey:'最近按键', mouseLayer:'鼠标声音', quietBadge:'安静中',
-      themeToDark:'切换到深色主题', themeToLight:'切换到浅色主题', mute:'静音', unmute:'取消静音',
-      ambience:'氛围', ambOff:'关闭', ambRain:'雨', ambStream:'溪流', ambWind:'微风', ambVolume:'环境音量',
-      soundsTitle:'声音', catAll:'全部', catKeyboard:'键盘', catMouse:'鼠标', catNature:'自然', catInstrument:'乐器',
-      ariaChoose:'选择 {name}', ariaUseSound:'使用 {name} 并试听', ariaGroup:'声音分类',
-      settingsTitle:'设置', language:'语言', permissions:'权限', soundSection:'声音与监听',
-      globalListen:'全局监听按键', repeatHold:'按住时连发', specialKeys:'修饰键',
-      releaseSounds:'松键声音', mouseEnabled:'鼠标声音', mouseVolume:'鼠标音量', autoQuiet:'通话时自动静音',
-      updateSection:'更新', checkUpdate:'检查更新', installUpdate:'安装更新', openRelease:'打开发布页',
-      permReady:'已就绪', permNeeded:'未就绪', permAx:'辅助功能', permIm:'输入监控',
-      openAx:'打开辅助功能', openIm:'打开输入监控', recheck:'重新检查',
-      statusReady:'全局监听中', statusNeed:'可先在应用内使用',
-      catNames:{keyboard:'键盘', mouse:'鼠标', nature:'自然', instrument:'乐器'}
-    }
+    th:{tabPlay:'เล่นเสียง',tabSounds:'เสียงทั้งหมด',tabSettings:'ตั้งค่า',preview:'ฟังตัวอย่าง',keyboardCol:'คีย์บอร์ด',mouseCol:'เมาส์',kbVol:'เสียงคีย์บอร์ด',msVol:'เสียงเมาส์',soundsTitle:'เสียงทั้งหมด',language:'ภาษา',look:'ธีมและเอฟเฟกต์',theme:'ธีมมืด',tone:'โทนเสียง',fxLevel:'ระดับเอฟเฟกต์',keysCount:'จำนวนครั้งที่กด',soundSection:'เสียงและการฟัง',globalListen:'ฟังคีย์ทั่วเครื่อง',repeatHold:'เล่นซ้ำเมื่อกดค้าง',specialKeys:'เสียงปุ่มพิเศษ',releaseSounds:'เสียงปล่อยปุ่ม',mouseEnabled:'เสียงเมาส์',autoQuiet:'เงียบระหว่างสาย',cutscene:'ฉากระนาดเอกครั้งแรก',voiceLine:'เสียงพูดในฉาก',replay:'เล่นฉากระนาดอีกครั้ง',permissions:'สิทธิ์',updateSection:'อัปเดต'},
+    en:{tabPlay:'Play',tabSounds:'All sounds',tabSettings:'Settings',preview:'Preview',keyboardCol:'Keyboard',mouseCol:'Mouse',kbVol:'Keyboard volume',msVol:'Mouse volume',soundsTitle:'All sounds',language:'Language',look:'Theme and effects',theme:'Dark theme',tone:'Tone',fxLevel:'Effect level',keysCount:'Key presses',soundSection:'Sound and listening',globalListen:'Listen system-wide',repeatHold:'Repeat while held',specialKeys:'Modifier sounds',releaseSounds:'Release sounds',mouseEnabled:'Mouse sounds',autoQuiet:'Quiet during calls',cutscene:'Ranad cutscene on first pick',voiceLine:'Cutscene voice',replay:'Replay ranad scene',permissions:'Permissions',updateSection:'Updates'},
+    ja:{tabPlay:'再生',tabSounds:'すべての音',tabSettings:'設定',preview:'試聴',keyboardCol:'キーボード',mouseCol:'マウス',kbVol:'キーボード音量',msVol:'マウス音量',soundsTitle:'すべての音',language:'言語',look:'テーマと効果',theme:'ダークテーマ',tone:'音色',fxLevel:'効果の強さ',keysCount:'キー入力',soundSection:'サウンド',globalListen:'全体で聴く',repeatHold:'長押し連打',specialKeys:'修飾キー',releaseSounds:'リリース音',mouseEnabled:'マウス音',autoQuiet:'通話中は静か',cutscene:'初回のラナート演出',voiceLine:'演出の声',replay:'演出をもう一度',permissions:'権限',updateSection:'更新'},
+    zh:{tabPlay:'播放',tabSounds:'全部声音',tabSettings:'设置',preview:'试听',keyboardCol:'键盘',mouseCol:'鼠标',kbVol:'键盘音量',msVol:'鼠标音量',soundsTitle:'全部声音',language:'语言',look:'主题与效果',theme:'深色主题',tone:'音色',fxLevel:'效果强度',keysCount:'按键次数',soundSection:'声音',globalListen:'全局监听',repeatHold:'按住连发',specialKeys:'修饰键',releaseSounds:'松键声音',mouseEnabled:'鼠标声音',autoQuiet:'通话时静音',cutscene:'首次选择ระนาดเอก时播放过场',voiceLine:'过场语音',replay:'重播ระนาด过场',permissions:'权限',updateSection:'更新'}
   };
+  const PACKS = [
+    ['creamy_thock','Creamy Thock','keyboard','#C4A574','ครีมมี่'],['cherry_blue','Cherry Blue','keyboard','#4C8DDB','คลิกฟ้า'],['brown_tactile','MX Brown Tactile','keyboard','#A56B45','แทกไทล์'],['topre_depth','Topre Deep','keyboard','#6E5AD6','ทุ้มลึก'],['silent_cream','Silent ASMR','keyboard','#7AA394','เงียบนุ่ม'],
+    ['matcha_linear','Matcha Linear','keyboard','#7E9A4A','มัทฉะ'],['sakura_clicky','Sakura Clicky','keyboard','#D97890','ซากุระ'],['sumi_ink','Sumi Ink','keyboard','#5C6977','หมึก'],['take_bamboo','Take Bamboo','keyboard','#3E8A78','ไม้ไผ่'],['washi_origami','Washi Origami','keyboard','#8AA0B8','กระดาษ'],
+    ['walnut_tactile','Walnut Tactile','keyboard','#C4A574','แทกไทล์ไม้',1],['ivory_marbly','Ivory Marbly','keyboard','#E6D7B8','กลมใส เด้งรับ',1],['aluminium_clack','Aluminium Clack','keyboard','#C5CED6','คลักใส คมชัด',1],['gasket_velvet','Gasket Velvet','keyboard','#8FBFB4','ทุ้มลึก เงียบนุ่ม',1],['hall_effect','Hall Effect','keyboard','#E08AAA','เร็ว เบา แม่เหล็ก',1],
+    ['ame_rain','Ame Rain','nature','#4E97B5','ฝน'],['kawa_stream','Kawa Stream','nature','#3EAAA4','ลำธาร'],['kaze_wind','Kaze Wind','nature','#7EA0B0','ลม'],['yuki_snow','Yuki Snow','nature','#9AADD0','หิมะ'],
+    ['koto','Koto','instrument','#C46A4A','琴'],['shamisen','Shamisen','instrument','#C48496','三味線'],['fue','Fue','instrument','#A3B56A','笛'],['taiko','Taiko','instrument','#C46A45','太鼓'],['suzu','Suzu','instrument','#D2B15A','鈴'],
+    ['upright_piano','Upright Piano','instrument','#D9D3C7','เปียโนตั้ง',1],['nylon_guitar','Nylon Guitar','instrument','#C9844A','กีตาร์คลาสสิก',1],['ranad_ek','ระนาดเอก','instrument','#E0B15A','ระนาดเอก',1],
+    ['kumo_click','Kumo Click','mouse','#8EA0B8','เมฆนุ่ม'],['optical_snap','Optical Snap','mouse','#5EC8C0','สั้น คม เบา'],['mechanical_crisp','Mechanical Crisp','mouse','#7F93C9','คลิกชัด มีเด้งกลับ'],['heavy_alloy','Heavy Alloy','mouse','#B59BE0','หนักแน่น เนื้อโลหะ',1],['night_stealth','Night Stealth','mouse','#8FBF9A','เงียบนุ่ม'],
+    ['arcade_pulse','Arcade Pulse','mouse','#E09A62','อิเล็กทรอนิกส์ย้อนยุค',1],['kalimba_tap','Kalimba Tap','mouse','#E0C15A','เครื่องดนตรี'],['marimba_pop','Marimba Pop','mouse','#D9844A','ไม้กลม'],['glass_harp_bells','Glass Harp Bells','mouse','#9ED0E0','กระดิ่งแก้ว',1]
+  ].map(([id,name,category,color,sub,premium])=>({id,name,category,color,sub,premium:!!premium}));
 
-  /* ============================================================
-     Icons — hand-drawn 24 px line set
-     ============================================================ */
-  const ICON_ATTRS = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-  function sakuraPaths(){
-    let out='';
-    for(const a of [0,72,144,216,288]){
-      out += `<path transform="rotate(${a} 12 12)" d="M12 12c-2-1.1-2.8-4-1.6-6.3 1.9.9 3.2 3.5 1.6 6.3Z"/>`;
-    }
-    return out + '<circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>';
-  }
-  const ICONS = {
-    cream:'<path d="M12 3.8c3 3.8 5.6 6.7 5.6 10a5.6 5.6 0 0 1-11.2 0c0-3.3 2.6-6.2 5.6-10Z"/><path d="M9.3 14.2c1.5 1.2 3.9 1.2 5.4 0"/>',
-    spark:'<path d="M11 3.5 12.8 9l5.5 1.8-5.5 2.1L11 18.2l-1.8-5.3-5.5-2.1L9.2 9 11 3.5Z"/><path d="m18.2 15.6.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"/>',
-    tactile:'<path d="M3.4 12h3.1l2.3-5.4 5.8 10.8 2.3-5.4h3.7"/>',
-    ripple:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/>',
-    moon:'<path d="M19.8 14.4A8.2 8.2 0 0 1 9.6 4.2a8.2 8.2 0 1 0 10.2 10.2Z"/><path d="m17.2 4.6.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6.6-1.4Z"/>',
-    leaf:'<path d="M5 19c-.2-8 5-13.2 14-13 .3 8.7-4.6 14-13.2 13.3"/><path d="M5 19c3.2-4.7 6.7-7.4 10.5-9.4"/>',
-    ink:'<path d="M19.3 4.2c-4.5 2-8.2 6.1-9.8 11.4-1.1-.5-2.2-.7-3.4-.5.8 3.5 3.7 5 6.9 4.4 3.8-.8 6.3-4.2 6.5-8 .1-2.4 0-4.9-.2-7.3Z"/><path d="M5.2 18.8c3.4.7 6.7.5 9.8-.6" opacity=".55"/>',
-    bamboo:'<path d="M8.2 3v18M15.8 3v18M6.8 8.4h3.2M14.4 8.4h3.2M6.8 14.2h3.2M14.4 14.2h3.2"/><path d="M8.2 5.5c-1.4-.9-2.8-1.2-4.2-1M15.8 5.5c1.4-.9 2.8-1.2 4.2-1"/>',
-    fold:'<path d="M3.6 17.8 10.2 5l3.5 6.1 6.8-2.4-4.4 9.1H3.6Z"/><path d="m10.2 5 7 6.5M10.2 5 8 14.2"/>',
-    mouse:'<rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 6.4v4.2"/><path d="M6.8 10.4h10.4" opacity=".5"/>',
-    rain:'<path d="M7 14.7a4 4 0 0 1 .4-8 5.6 5.6 0 0 1 10.6 1.4 3.4 3.4 0 0 1-.4 6.6H7Z"/><path d="m8.6 17.4-1 2.7M12.5 17.4l-1 2.7M16.4 17.4l-1 2.7"/>',
-    stream:'<path d="M3 8.2c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M3 12.8c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M3 17.4c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0"/>',
-    wind:'<path d="M3 8.2h10.6a2.7 2.7 0 1 0-2.6-3.3M3 12h15.2a2.8 2.8 0 1 1-2.6 3.4M3 15.8h7.3a2.4 2.4 0 1 1-2.3 2.8"/>',
-    snow:'<path d="M12 2.8v18.4M4 7.3l16 9.4M20 7.3 4 16.7M10.1 4.4 12 6.3l1.9-1.9M10.1 19.6 12 17.7l1.9 1.9M4.4 10.2l2.5-.8-.8-2.5M19.6 13.8l-2.5.8.8 2.5M19.6 10.2l-2.5-.8.8-2.5M4.4 13.8l2.5.8-.8 2.5"/>',
-    koto:'<path d="M4 7.5h16l-2.2 10H6.2L4 7.5Z"/><path d="M7.6 7.5v10M10.8 7.5v10M14 7.5v10M17.2 7.5v10" opacity=".65"/><path d="M8.5 12.2h1.8M12.2 12.2h1.8M15.8 12.2h1.5" opacity=".8"/>',
-    shamisen:'<rect x="4.6" y="12.2" width="11" height="8" rx="4"/><path d="M13 13.4 18.8 3.6M18 3.4l3 1.2M17.6 4.2l2.6-.4M7 12.6v7.4M13.2 12.6v7.4" opacity=".85"/>',
-    fue:'<rect x="8.2" y="2.5" width="7.6" height="19" rx="3.8"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="16" r=".9" fill="currentColor" stroke="none"/><path d="M12 3v15" opacity=".35"/>',
-    taiko:'<ellipse cx="12" cy="8.6" rx="7.2" ry="3.2"/><path d="M4.8 8.6v6c0 1.8 3.2 3.3 7.2 3.3s7.2-1.5 7.2-3.3v-6"/><path d="M8.5 19.2 6.8 21.2M15.5 19.2l1.7 2M12 5.8v1.6" opacity=".75"/>',
-    suzu:'<path d="M6.2 16.4c1.6-1.6 2.2-3.4 2.2-6.3a3.6 3.6 0 0 1 7.2 0c0 2.9.6 4.7 2.2 6.3H6.2Z"/><path d="M12 3.2v1.4"/><circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none"/><path d="M10.4 19h3.2" opacity=".7"/>',
-    playFill:'<path d="M7 4.8v14.4a1 1 0 0 0 1.5.85l12-7.2a1 1 0 0 0 0-1.7l-12-7.2A1 1 0 0 0 7 4.8Z" fill="currentColor" stroke="none"/>',
-    chevronLeft:'<path d="m15 18-6-6 6-6"/>', chevronRight:'<path d="m9 18 6-6-6-6"/>',
-    volume:'<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.4 8.7a4.8 4.8 0 0 1 0 6.6M18.4 5.8a8.8 8.8 0 0 1 0 12.4"/>',
-    tuning:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.1"/><circle cx="8" cy="17" r="2.1"/>',
-    wave:'<path d="M3 9c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M3 14.5c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0"/>',
-    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.6 2.8 15.4 0 18M12 3c-2.8 2.6-2.8 15.4 0 18"/>',
-    shield:'<path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-5"/>',
-    keyboard:'<rect x="2" y="6" width="20" height="12" rx="2.6"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>',
-    note:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
-    grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
-    hash:'<path d="M4 9h16M4 15h16M10 4 8 20M16 4l-2 16"/>',
-    x:'<path d="M6 6l12 12M18 6 6 18"/>',
-    pen:'<path d="m4 20 4.2-1 10.6-10.6a2 2 0 0 0-2.8-2.8L5.4 16.2 4 20Z"/><path d="m14.5 7 2.8 2.8"/>',
-    external:'<path d="M14 4h6v6M20 4l-9 9M10 6H5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/>',
-    refresh:'<path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/>',
-    sliders:'<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.1"/><circle cx="8" cy="17" r="2.1"/>',
-    repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
-    command:'<path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 0 0 0-6Z"/>',
-    arrowUp:'<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>'
+  const FX = {
+    creamy_thock:'cream', cherry_blue:'spark', brown_tactile:'ring', topre_depth:'ripple', silent_cream:'moon',
+    matcha_linear:'leaf', sakura_clicky:'petal', sumi_ink:'ink', take_bamboo:'bamboo', washi_origami:'paper',
+    ame_rain:'rain', kawa_stream:'bubble', kaze_wind:'wind', yuki_snow:'snow', koto:'string', shamisen:'slash',
+    fue:'ribbon', taiko:'boom', suzu:'bell', walnut_tactile:'dust', ivory_marbly:'marble', aluminium_clack:'metal',
+    gasket_velvet:'soft', hall_effect:'magnet', upright_piano:'note', nylon_guitar:'wave', ranad_ek:'gold',
+    kumo_click:'cloud', optical_snap:'laser', mechanical_crisp:'blink', heavy_alloy:'alloy', night_stealth:'mist',
+    arcade_pulse:'pixel', kalimba_tap:'drop', marimba_pop:'dot', glass_harp_bells:'crystal'
   };
-  function ICON(name){
-    if(name==='sakura') return `<svg ${ICON_ATTRS}>${sakuraPaths()}</svg>`;
-    return `<svg ${ICON_ATTRS}>${ICONS[name] || ICONS.cream}</svg>`;
-  }
+  const PROPS = {walnut_tactile:'rest', ivory_marbly:'marble', hall_effect:'magnet', heavy_alloy:'armor', arcade_pulse:'arcade', glass_harp_bells:'bell', upright_piano:'piano', nylon_guitar:'guitar', ranad_ek:'ranad'};
 
-  /* ============================================================
-     Koke — the moss-keycap spirit (original mascot)
-     ============================================================ */
-  function kokeSVG(uid){
-    return `<svg viewBox="0 0 220 208" role="img" aria-label="Koke">
-      <defs>
-        <linearGradient id="jgBody-${uid}" x1="18%" y1="4%" x2="82%" y2="100%">
-          <stop offset="0" stop-color="#D8F8E8"/><stop offset=".16" stop-color="#8DE1C4"/>
-          <stop offset=".42" stop-color="#43AE8E"/><stop offset=".72" stop-color="#1A7B64"/><stop offset="1" stop-color="#0B4B3D"/>
-        </linearGradient>
-        <radialGradient id="jgGlow-${uid}" cx="32%" cy="22%" r="62%">
-          <stop offset="0" stop-color="#FFFFFF" stop-opacity=".62"/><stop offset=".45" stop-color="#CFF8E4" stop-opacity=".14"/><stop offset="1" stop-color="#0C473A" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="jgTorii-${uid}" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#F37154"/><stop offset=".55" stop-color="#D5432D"/><stop offset="1" stop-color="#9A2518"/>
-        </linearGradient>
-        <linearGradient id="jgMoss-${uid}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#B5DD72"/><stop offset=".5" stop-color="#63AA4B"/><stop offset="1" stop-color="#245E38"/>
-        </linearGradient>
-        <linearGradient id="jgLeaf-${uid}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#D9F293"/><stop offset="1" stop-color="#4F9E52"/>
-        </linearGradient>
-        <linearGradient id="jgWater-${uid}" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#F2FFFB" stop-opacity=".72"/><stop offset=".55" stop-color="#9FE9D9" stop-opacity=".42"/><stop offset="1" stop-color="#54B8AA" stop-opacity=".05"/>
-        </linearGradient>
-        <filter id="jgBlur-${uid}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
-        <filter id="jgSoft-${uid}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
-        <clipPath id="jgClip-${uid}"><path d="M64 34 Q110 22 156 34 Q171 38 173 56 L184 157 Q186 179 164 183 L56 183 Q34 179 36 157 L47 56 Q49 38 64 34 Z"/></clipPath>
-      </defs>
-      <ellipse cx="110" cy="193" rx="62" ry="9.5" fill="rgba(14,40,30,.20)" filter="url(#jgBlur-${uid})"/>
-      <g class="koke-body">
-        <path d="M64 34 Q110 22 156 34 Q171 38 173 56 L184 157 Q186 179 164 183 L56 183 Q34 179 36 157 L47 56 Q49 38 64 34 Z" fill="url(#jgBody-${uid})"/>
-        <g clip-path="url(#jgClip-${uid})">
-          <ellipse cx="112" cy="188" rx="88" ry="36" fill="#062E28" opacity=".48" filter="url(#jgBlur-${uid})"/>
-          <path d="M132 36 C120 54 142 72 130 92 C118 112 140 126 132 146 C126 160 134 170 128 186" fill="none" stroke="url(#jgWater-${uid})" stroke-width="11" stroke-linecap="round"/>
-          <path d="M132 36 C120 54 142 72 130 92 C118 112 140 126 132 146 C126 160 134 170 128 186" fill="none" stroke="#F4FFFC" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 22 3 30"/>
-          <circle cx="140" cy="118" r="2.6" fill="#E7FFF8" opacity=".6"/>
-          <circle cx="124" cy="154" r="1.9" fill="#E7FFF8" opacity=".5"/>
-          <circle cx="143" cy="161" r="2.4" fill="#D7FFF3" opacity=".4"/>
-          <g>
-            <path d="M75 65 Q110 55 145 65 L148 72 Q110 63 72 72 Z" fill="#2A1510" opacity=".38" filter="url(#jgSoft-${uid})"/>
-            <path d="M76 62 Q110 52 144 62 L146 68 Q110 59 74 68 Z" fill="url(#jgTorii-${uid})"/>
-            <path d="M75 62.5 Q110 53 145 62.5" fill="none" stroke="#FFD7C6" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
-            <rect x="85" y="75" width="50" height="6.2" rx="2.4" fill="url(#jgTorii-${uid})"/>
-            <rect x="84" y="74.5" width="52" height="1.8" rx=".9" fill="#FFB39A" opacity=".38"/>
-            <rect x="105.5" y="68" width="9" height="9" rx="1.5" fill="#B12F20"/>
-            <path d="M92.2 76 L96 106 L102.2 106 L98 76 Z" fill="url(#jgTorii-${uid})"/>
-            <path d="M127.8 76 L124 106 L117.8 106 L122 76 Z" fill="url(#jgTorii-${uid})"/>
-            <rect x="89.5" y="102.5" width="14" height="4" rx="1.6" fill="#7E1F15"/>
-            <rect x="116.5" y="102.5" width="14" height="4" rx="1.6" fill="#7E1F15"/>
-          </g>
-          <path d="M62 47 Q110 34 158 47 Q116 43 62 55 Z" fill="#FFFFFF" opacity=".36"/>
-          <ellipse cx="88" cy="58" rx="34" ry="10" fill="#FFFFFF" opacity=".14" transform="rotate(-9 88 58)" filter="url(#jgSoft-${uid})"/>
-          <ellipse cx="77" cy="145" rx="9" ry="5" fill="#FFB7A0" opacity=".34" filter="url(#jgSoft-${uid})"/>
-          <ellipse cx="143" cy="145" rx="9" ry="5" fill="#FFB7A0" opacity=".34" filter="url(#jgSoft-${uid})"/>
-          <g class="koke-eyes">
-            <rect x="84" y="124" width="13" height="20" rx="6.5" fill="#0E2C25"/>
-            <rect x="123" y="124" width="13" height="20" rx="6.5" fill="#0E2C25"/>
-            <circle cx="88" cy="130" r="2.4" fill="#FFF9E8"/><circle cx="127" cy="130" r="2.4" fill="#FFF9E8"/>
-            <circle cx="93.5" cy="137" r="1.2" fill="#9BE3C9" opacity=".8"/><circle cx="132.5" cy="137" r="1.2" fill="#9BE3C9" opacity=".8"/>
-          </g>
-          <path d="M103 148 Q110 154 117 148" fill="none" stroke="#0B2F27" stroke-width="2.6" stroke-linecap="round" opacity=".7"/>
-          <path d="M50 168 Q110 178 170 168" fill="none" stroke="#A9F2D7" stroke-width="2.4" opacity=".28" stroke-linecap="round"/>
-          <rect x="40" y="30" width="140" height="160" fill="url(#jgGlow-${uid})"/>
-        </g>
-        <path d="M64 34 Q110 22 156 34" fill="none" stroke="#ECFFF7" stroke-opacity=".65" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M39 146 L35.5 166 Q35 177 54 182" fill="none" stroke="#8EE4C3" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
-        <g class="koke-moss">
-          <path d="M48 58 C45 45 57 34 72 33 C76 27 89 27 94 34 C105 31 114 39 111 48 C105 55 93 55 86 53 C77 59 63 61 55 67 C51 67 48 63 48 58 Z" fill="url(#jgMoss-${uid})"/>
-          <circle cx="61" cy="47" r="4" fill="#C7E889" opacity=".62"/><circle cx="77" cy="40" r="4.8" fill="#A5D36A" opacity=".58"/>
-          <circle cx="94" cy="42" r="3.6" fill="#D3ED97" opacity=".5"/><circle cx="67" cy="55" r="3" fill="#2E7040" opacity=".45"/>
-          <circle cx="87" cy="48" r="2.5" fill="#2E7040" opacity=".4"/>
-          <path d="M160 158 C171 152 182 160 181 171 C176 179 163 181 155 176 C150 171 153 162 160 158 Z" fill="url(#jgMoss-${uid})" opacity=".9"/>
-          <circle cx="168" cy="163" r="2.8" fill="#C7E889" opacity=".55"/><circle cx="162" cy="172" r="1.8" fill="#2E7040" opacity=".4"/>
-        </g>
-        <g class="koke-sprout">
-          <path d="M84 32 C83 22 86 14 92 8" fill="none" stroke="#6AAE55" stroke-width="3" stroke-linecap="round"/>
-          <path d="M88 17 C97 8 109 10 112 14 C105 22 95 23 88 17 Z" fill="url(#jgLeaf-${uid})"/>
-          <path d="M86 23 C76 15 66 16 61 20 C68 27 78 28 86 23 Z" fill="url(#jgLeaf-${uid})" opacity=".9"/>
-        </g>
-        <g class="koke-sparkles" fill="#FFF7D6">
-          <path d="M150 54l1.4 4 4 1.4-4 1.4-1.4 4-1.4-4-4-1.4 4-1.4Z" opacity=".85"/>
-          <circle cx="62" cy="112" r="1.7" opacity=".5"/><circle cx="157" cy="122" r="1.4" opacity=".5"/>
-        </g>
-      </g>
-    </svg>`;
-  }
-
-  /* ============================================================
-     Palettes & pack data (20 voices)
-     ============================================================ */
-  const PACK_SPECS = {
-    creamy_thock:{accent:'#A56A35',capBase:'#E7C9A8',capHi:'#FFF0DC',capInk:'#4A3421'},
-    cherry_blue:{accent:'#2F7DD1',capBase:'#7FB8F5',capHi:'#DCEBFF',capInk:'#12325C'},
-    brown_tactile:{accent:'#986647',capBase:'#C99573',capHi:'#F6E3D3',capInk:'#3F2617'},
-    topre_depth:{accent:'#6955D4',capBase:'#A99CEB',capHi:'#ECE8FF',capInk:'#2A205F'},
-    silent_cream:{accent:'#5F8478',capBase:'#B8D2C8',capHi:'#EFF8F4',capInk:'#2B463D'},
-    matcha_linear:{accent:'#6F8F3F',capBase:'#B6C98A',capHi:'#F0F6DB',capInk:'#364619'},
-    sakura_clicky:{accent:'#C45E7A',capBase:'#F0B7C7',capHi:'#FFE8EE',capInk:'#692B3E'},
-    sumi_ink:{accent:'#3F4A58',capBase:'#5C6977',capHi:'#B9C3CD',capInk:'#18202A',on:'#F7F9FB'},
-    take_bamboo:{accent:'#3C7B6C',capBase:'#8FC7B2',capHi:'#E3F4EA',capInk:'#1F4A3E'},
-    washi_origami:{accent:'#4E6A8E',capBase:'#D6DCE6',capHi:'#F6F8FB',capInk:'#2E3D52'},
-    kumo_click:{accent:'#5B6E8C',capBase:'#B8C2D2',capHi:'#F0F3F8',capInk:'#2D394D'},
-    ame_rain:{accent:'#357A9C',capBase:'#9BC7D9',capHi:'#E8F4F8',capInk:'#1F4354'},
-    kawa_stream:{accent:'#2C8E8A',capBase:'#8CD4CE',capHi:'#E6F7F5',capInk:'#164C49'},
-    kaze_wind:{accent:'#5D859B',capBase:'#C5D6DD',capHi:'#F0F6F8',capInk:'#2C4450'},
-    yuki_snow:{accent:'#7B8FB8',capBase:'#CAD7EE',capHi:'#F6F9FF',capInk:'#2E3B58'},
-    koto:{accent:'#A64B38',capBase:'#E1B38A',capHi:'#F9E5CE',capInk:'#512A1C'},
-    shamisen:{accent:'#8C4C5E',capBase:'#D9A6B0',capHi:'#F8E5E8',capInk:'#4A2430'},
-    fue:{accent:'#748A4C',capBase:'#CDD8A7',capHi:'#F2F6DF',capInk:'#384222'},
-    taiko:{accent:'#A8502F',capBase:'#DDA27C',capHi:'#F8E2D0',capInk:'#522919'},
-    suzu:{accent:'#B38A3A',capBase:'#E8D39A',capHi:'#FCF4DA',capInk:'#53401A'}
-  };
-  const PACK_KANJI = {creamy_thock:'濃',cherry_blue:'桜',brown_tactile:'胡桃',topre_depth:'静',silent_cream:'月',matcha_linear:'抹茶',sakura_clicky:'桜',sumi_ink:'墨',take_bamboo:'竹',washi_origami:'和紙',kumo_click:'鼠',ame_rain:'雨',kawa_stream:'川',kaze_wind:'風',yuki_snow:'雪',koto:'琴',shamisen:'三味線',fue:'笛',taiko:'太鼓',suzu:'鈴'};
-  const FALLBACK_PACKS = [
-    {id:'creamy_thock',name:'Creamy Thock',category:'keyboard',icon:'cream'},
-    {id:'cherry_blue',name:'Cherry Blue',category:'keyboard',icon:'spark'},
-    {id:'brown_tactile',name:'MX Brown Tactile',category:'keyboard',icon:'tactile'},
-    {id:'topre_depth',name:'Topre Deep',category:'keyboard',icon:'ripple'},
-    {id:'silent_cream',name:'Silent ASMR',category:'keyboard',icon:'moon'},
-    {id:'matcha_linear',name:'Matcha Linear',category:'keyboard',icon:'leaf'},
-    {id:'sakura_clicky',name:'Sakura Clicky',category:'keyboard',icon:'sakura'},
-    {id:'sumi_ink',name:'Sumi Ink',category:'keyboard',icon:'ink'},
-    {id:'take_bamboo',name:'Take Bamboo',category:'keyboard',icon:'bamboo'},
-    {id:'washi_origami',name:'Washi Origami',category:'keyboard',icon:'fold'},
-    {id:'kumo_click',name:'Kumo Click',category:'mouse',icon:'mouse'},
-    {id:'ame_rain',name:'Ame Rain',category:'nature',icon:'rain'},
-    {id:'kawa_stream',name:'Kawa Stream',category:'nature',icon:'stream'},
-    {id:'kaze_wind',name:'Kaze Wind',category:'nature',icon:'wind'},
-    {id:'yuki_snow',name:'Yuki Snow',category:'nature',icon:'snow'},
-    {id:'koto',name:'Koto',category:'instrument',icon:'koto'},
-    {id:'shamisen',name:'Shamisen',category:'instrument',icon:'shamisen'},
-    {id:'fue',name:'Fue',category:'instrument',icon:'fue'},
-    {id:'taiko',name:'Taiko',category:'instrument',icon:'taiko'},
-    {id:'suzu',name:'Suzu',category:'instrument',icon:'suzu'}
-  ];
-
-  function hexToRgb(hex){
-    const h = hex.replace('#','');
-    const full = h.length===3 ? h.split('').map(c=>c+c).join('') : h;
-    return [parseInt(full.slice(0,2),16), parseInt(full.slice(2,4),16), parseInt(full.slice(4,6),16)];
-  }
-  function rgbToHex(r,g,b){ return '#' + [r,g,b].map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join(''); }
-  function mix(a,b,t){ const A=hexToRgb(a), B=hexToRgb(b); return rgbToHex(A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t, A[2]+(B[2]-A[2])*t); }
-  function rgba(hex,a){ const [r,g,b]=hexToRgb(hex); return `rgba(${r},${g},${b},${a})`; }
-  function rgbStr(hex){ const [r,g,b]=hexToRgb(hex); return `${r},${g},${b}`; }
-  function buildPalette(spec){
-    const {accent, capBase, capHi, capInk} = spec;
-    const lightOn = spec.on || '#FFFDF8';
-    const darkAccent = mix(accent, '#FFFFFF', .38);
-    const light = {
-      accent, strong: mix(accent, '#000000', .17), on: lightOn,
-      soft: mix(accent, '#FFF9EF', .86), glow: rgba(accent, .22), rgb: rgbStr(accent),
-      ambA: rgba(mix(accent, '#FFF5E2', .45), .42), ambB: rgba(mix(capHi, '#FFFDF5', .2), .60),
-      capBase, capHi, capEdge: rgba(mix(accent, '#000000', .35), .22), capInk, capShadow: rgba(mix(accent, '#3A2A16', .5), .25)
-    };
-    const dark = {
-      accent: darkAccent, strong: mix(accent, '#FFFFFF', .5), on: mix(accent, '#0B0E0C', .82),
-      soft: rgba(darkAccent, .15), glow: rgba(darkAccent, .18), rgb: rgbStr(darkAccent),
-      ambA: rgba(accent, .22), ambB: rgba(capHi, .05),
-      capBase: mix(capBase, '#000000', .24), capHi: mix(capHi, '#000000', .16),
-      capEdge: rgba(mix(capHi, '#FFFFFF', .2), .25), capInk: mix(capInk, '#000000', .12), capShadow: 'rgba(0,0,0,.42)'
-    };
-    return {light, dark};
-  }
-  const PALETTES = {};
-  for(const [id,spec] of Object.entries(PACK_SPECS)) PALETTES[id] = buildPalette(spec);
-
-  /* ============================================================
-     State & helpers
-     ============================================================ */
-  const root = document.documentElement;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
-  const MODE_KEY = 'klaw.v3.themeMode';
-  function readStore(key, fallback){ try { return localStorage.getItem(key) ?? fallback; } catch(e){ return fallback; } }
-  function writeStore(key, val){ try { localStorage.setItem(key, val); } catch(e){} }
-  function send(msg){ try { window.webkit.messageHandlers.klaw.postMessage(msg); } catch(e){} }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const send = msg => { try { webkit.messageHandlers.klaw.postMessage(msg); } catch(e){} };
+  const state = {tab:'play', lang: localStorage.getItem('klaw.lang')||'th', mode: localStorage.getItem('klaw.v3.themeMode')||'dark', pack:'walnut_tactile', mouse:'optical_snap', volume:.72, mouseVolume:.85, tone:0, effect:.8, packs:PACKS, kbCat:'premium', msCat:'gaming', query:'', libCat:'all'};
 
-  const state = {
-    selectedPackId:'matcha_linear', volume:.72, tone:0, globalListenEnabled:true, playRepeatOnHold:false,
-    playSpecialKeys:true, playReleaseSounds:true, mouseSoundEnabled:true, mouseVolume:1, autoQuietInCalls:true,
-    callQuietActive:false, ambienceScene:'none', ambienceVolume:.4, muted:false,
-    appVersion:'3.1.0', updatePhase:'idle', updateMessage:'', updateLatestVersion:'',
-    totalKeyCount:0, totalMouseCount:0, currentPackKeyCount:0, accessibilityTrusted:false,
-    packs: FALLBACK_PACKS.slice(), lastKey:'–',
-    mode: readStore(MODE_KEY, 'light') === 'dark' ? 'dark' : 'light',
-    lang: LANGS.includes(readStore('klaw.lang','th')) ? readStore('klaw.lang','th') : 'th',
-    category:'keyboard', tab:'play'
-  };
-  function t(key, vars){
-    const dict = STR[state.lang] || STR.en;
-    let s = dict[key];
-    if(s === undefined) s = STR.en[key] ?? key;
-    if(typeof s === 'string' && vars){ for(const k of Object.keys(vars)) s = s.replace('{'+k+'}', vars[k]); }
-    return s;
-  }
-  function paletteFor(id, mode){ const p = PALETTES[id] || PALETTES.matcha_linear; return p[mode] || p.light; }
-  function packById(id){ return state.packs.find(p=>p.id===id) || FALLBACK_PACKS.find(p=>p.id===id) || FALLBACK_PACKS[5]; }
-  function currentPack(){ return packById(state.selectedPackId); }
-  function catIcon(cat){ return cat==='keyboard' ? 'keyboard' : cat==='mouse' ? 'mouse' : cat==='nature' ? 'leaf' : 'note'; }
-  function catName(cat){ return (STR[state.lang].catNames && STR[state.lang].catNames[cat]) || cat; }
-  function iconFor(pack){ return ICON(pack.icon || 'cream'); }
+  function t(k){ return (STR[state.lang]||STR.en)[k] || STR.en[k] || k; }
+  function pack(id){ return state.packs.find(p=>p.id===id) || PACKS.find(p=>p.id===id) || PACKS[0]; }
+  function kbPacks(){ return state.packs.filter(p=>p.category!=='mouse'); }
+  function msPacks(){ return state.packs.filter(p=>p.category==='mouse'); }
 
-  /* ---------- theme ---------- */
-  let vizRGB = [111,143,63];
-  function applyThemeColors(){
-    const mode = state.mode === 'dark' ? 'dark' : 'light';
-    root.dataset.mode = mode;
-    root.dataset.pack = state.selectedPackId;
-    const p = paletteFor(state.selectedPackId, mode);
-    const map = {'--accent':'accent','--accent-strong':'strong','--on-accent':'on','--accent-soft':'soft','--accent-glow':'glow','--accent-rgb':'rgb','--amb-a':'ambA','--amb-b':'ambB','--cap-base':'capBase','--cap-hi':'capHi','--cap-edge':'capEdge','--cap-ink':'capInk','--cap-shadow':'capShadow'};
-    for(const k of Object.keys(map)) root.style.setProperty(k, p[map[k]]);
-    vizRGB = p.rgb.split(',').map(n=>parseInt(n.trim(),10));
-    const tt = $('themeToggle');
-    tt.setAttribute('aria-checked', mode==='dark' ? 'true' : 'false');
-    const label = t(mode==='dark' ? 'themeToLight' : 'themeToDark');
-    tt.title = label; tt.setAttribute('aria-label', label);
+  function mascotSVG(prop, mood){
+    const eyes = mood==='sleep' ? '<rect class="eye" x="46" y="50" width="16" height="4" rx="2" fill="#F7F7F4"/><rect class="eye" x="78" y="50" width="16" height="4" rx="2" fill="#F7F7F4"/>' :
+      '<rect class="eye" x="48" y="40" width="12" height="28" rx="6" fill="#F7F7F4"/><rect class="eye" x="80" y="40" width="12" height="28" rx="6" fill="#F7F7F4"/>';
+    let extra = '';
+    if(prop==='rest') extra = '<rect x="18" y="108" width="104" height="16" rx="8" fill="#C4A574"/>';
+    if(prop==='piano') extra = '<rect x="16" y="104" width="108" height="22" rx="4" fill="#1A1A1A"/><rect x="22" y="108" width="96" height="8" fill="#F4F1EA"/>';
+    if(prop==='guitar') extra = '<ellipse cx="108" cy="92" rx="16" ry="20" fill="#C9844A"/><rect x="100" y="58" width="6" height="28" rx="2" fill="#8A5A32"/>';
+    if(prop==='ranad') extra = '<path d="M16 112 Q70 96 124 112 L118 124 Q70 112 22 124 Z" fill="#A33B32"/><rect x="28" y="104" width="8" height="14" fill="#E0B15A"/><rect x="42" y="102" width="8" height="16" fill="#E8C878"/>';
+    if(prop==='armor') extra = '<path d="M28 70 h16 v10 h-16z M96 70 h16 v10 h-16z" fill="#C5CED6"/>';
+    if(prop==='arcade') extra = '<path d="M34 34 Q70 18 106 34" fill="none" stroke="#E09A62" stroke-width="4"/>';
+    if(prop==='bell') extra = '<circle cx="112" cy="86" r="8" fill="#D7F3F7"/>';
+    if(prop==='magnet') extra = '<rect x="20" y="58" width="10" height="18" rx="3" fill="#E08AAA"/><rect x="110" y="58" width="10" height="18" rx="3" fill="#E08AAA"/>';
+    if(prop==='marble') extra = '<circle cx="30" cy="112" r="7" fill="#F4EFE4"/><circle cx="108" cy="114" r="6" fill="#E7D7C4"/>';
+    return `<svg class="mascot-svg" viewBox="0 0 140 132" aria-hidden="true"><ellipse cx="70" cy="122" rx="42" ry="6" fill="rgba(0,0,0,.28)"/>${extra}<path d="M28 46 L48 28 H92 L112 46 L104 104 H36 Z" fill="#2A2E31"/><path d="M40 40 H100 L94 78 H46 Z" fill="#3A4044"/>${eyes}</svg>`;
   }
-  function applyMode(mode, notify=true){
-    state.mode = mode === 'dark' ? 'dark' : 'light';
-    writeStore(MODE_KEY, state.mode);
-    applyThemeColors();
-    renderPacks();
-    syncUI();
-    if(notify) send({type:'setAppearance', mode:state.mode});
-  }
-  $('themeToggle').addEventListener('click', ()=>applyMode(state.mode === 'dark' ? 'light' : 'dark'));
+  function renderMascot(target, prop){ target.innerHTML = mascotSVG(prop || PROPS[state.pack] || '', 'idle'); }
 
-  /* ---------- language ---------- */
-  function applyLanguage(lang){
-    state.lang = LANGS.includes(lang) ? lang : 'th';
-    writeStore('klaw.lang', state.lang);
-    root.lang = state.lang;
-    document.querySelectorAll('[data-i18n]').forEach(el=>{ el.textContent = t(el.dataset.i18n); });
-    document.querySelectorAll('[data-i18n-title]').forEach(el=>{ el.title = t(el.dataset.i18nTitle); });
-    document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{ el.placeholder = t(el.dataset.i18nPlaceholder); });
-    document.querySelectorAll('#langSeg .lang-btn').forEach(b=>{ const on = b.dataset.lang === state.lang; b.classList.toggle('active', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
-    renderPacks(); syncUI(); applyThemeColors();
+  function morph(el, mutate){
+    if(!el || reduce){ mutate(); return; }
+    const first = el.getBoundingClientRect();
+    mutate();
+    const last = el.getBoundingClientRect();
+    const dx = first.left - last.left, dy = first.top - last.top, sx = first.width / Math.max(1,last.width), sy = first.height / Math.max(1,last.height);
+    el.animate([{transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`},{transform:'none'}], {duration:380, easing:'cubic-bezier(.22,1,.36,1)'});
   }
-  document.querySelectorAll('#langSeg .lang-btn').forEach(b=>b.addEventListener('click', ()=>applyLanguage(b.dataset.lang)));
 
-  /* ---------- tabs & sliding pages ---------- */
-  const TAB_ORDER = ['play','sounds','settings'];
-  const tabs = Array.from(document.querySelectorAll('.tab[data-tab]'));
-  const track = $('pagesTrack');
-  function switchTab(name){
-    if(!TAB_ORDER.includes(name)) return;
+  function setTab(name){
+    const order = ['play','sounds','settings'];
     state.tab = name;
-    const idx = TAB_ORDER.indexOf(name);
-    tabs.forEach(tb=>{ const on = tb.dataset.tab === name; tb.classList.toggle('active', on); tb.setAttribute('aria-selected', on ? 'true' : 'false'); });
-    $('tabbar').style.setProperty('--tab-index', idx);
-    track.style.transform = `translate3d(-${idx * 100 / 3}%,0,0)`;
-    if(name === 'play') requestAnimationFrame(resizeCanvas);
+    document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+    document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id==='page-'+name));
+    $('tabInd').style.transform = `translateX(${order.indexOf(name)*78}px)`;
   }
-  tabs.forEach(tb=>tb.addEventListener('click', ()=>switchTab(tb.dataset.tab)));
-  $('permOrb').addEventListener('click', ()=>switchTab('settings'));
-  // horizontal trackpad swipe switches pages like a rail
-  let wheelAcc = 0, wheelLock = false;
-  $('pageWrap').addEventListener('wheel', ev=>{
-    if(Math.abs(ev.deltaX) <= Math.abs(ev.deltaY) || Math.abs(ev.deltaX) < 4) return;
-    if(wheelLock) return;
-    wheelAcc += ev.deltaX;
-    if(Math.abs(wheelAcc) > 72){
-      const idx = TAB_ORDER.indexOf(state.tab);
-      const next = Math.max(0, Math.min(TAB_ORDER.length - 1, idx + (wheelAcc > 0 ? 1 : -1)));
-      if(next !== idx){ switchTab(TAB_ORDER[next]); wheelLock = true; setTimeout(()=>{ wheelLock = false; }, 700); }
-      wheelAcc = 0;
+
+  function card(p, selected){
+    const b = document.createElement('button');
+    b.className = 'card' + (selected?' selected':'');
+    b.dataset.id = p.id;
+    b.innerHTML = `<span class="swatch" style="background:${p.color}"></span><span><b>${p.name}</b><small>${p.sub||''}</small></span>`;
+    b.onclick = () => choose(p);
+    return b;
+  }
+  function choose(p){
+    if(p.category==='mouse'){
+      state.mouse = p.id;
+      send({type:'setPack', id:p.id, preview:true, user:true});
+    } else {
+      const prev = $('mascotCard');
+      morph(prev, ()=>{ state.pack = p.id; paint(); });
+      send({type:'setPack', id:p.id, preview:true, user:true});
     }
-  }, {passive:true});
+    paint();
+  }
+  function filteredKb(){
+    const all = kbPacks();
+    if(state.kbCat==='premium') return all.filter(p=>p.premium);
+    if(state.kbCat==='keyboard') return all.filter(p=>p.category==='keyboard' && !p.premium);
+    if(state.kbCat==='nature') return all.filter(p=>p.category==='nature');
+    if(state.kbCat==='instrument') return all.filter(p=>p.category==='instrument');
+    return all;
+  }
+  function filteredMs(){
+    const all = msPacks();
+    if(state.msCat==='gaming') return all.filter(p=>['optical_snap','mechanical_crisp','heavy_alloy','night_stealth','arcade_pulse','kumo_click'].includes(p.id));
+    if(state.msCat==='instrument') return all.filter(p=>['kalimba_tap','marimba_pop','glass_harp_bells'].includes(p.id));
+    return all;
+  }
+  function paint(){
+    const p = pack(state.pack);
+    $('heroName').textContent = p.name;
+    $('heroTier').textContent = p.premium ? 'Premium' : (p.category==='instrument'?'Instrument':'');
+    renderMascot($('mascot'), PROPS[p.id]);
+    $('kbCards').innerHTML = ''; filteredKb().slice(0,6).forEach(x=>$('kbCards').appendChild(card(x, x.id===state.pack)));
+    $('msCards').innerHTML = ''; filteredMs().slice(0,6).forEach(x=>$('msCards').appendChild(card(x, x.id===state.mouse)));
+    const q = state.query.trim().toLowerCase();
+    $('libGrid').innerHTML = '';
+    state.packs.filter(x => (state.libCat==='all' || x.category===state.libCat || (state.libCat==='keyboard' && x.category!=='mouse')) && (!q || x.name.toLowerCase().includes(q))).forEach(x=>{
+      $('libGrid').appendChild(card(x, x.category==='mouse'? x.id===state.mouse : x.id===state.pack));
+    });
+    $('kbAll').textContent = `ดูทั้งหมด ${kbPacks().length} →`;
+    $('msAll').textContent = `ดูทั้งหมด ${msPacks().length} →`;
+  }
+  function chips(el, items, current, set){
+    el.innerHTML = '';
+    items.forEach(([id,label])=>{
+      const b=document.createElement('button'); b.className='chip'+(current===id?' active':''); b.textContent=label;
+      b.onclick=()=>{ set(id); paint(); chips(el, items, id, set); };
+      el.appendChild(b);
+    });
+  }
 
-  /* ---------- typing notebook ---------- */
-  const ta = $('testInput'), taWrap = $('taWrap');
-  ta.addEventListener('focus', ()=>taWrap.classList.add('focused'));
-  ta.addEventListener('blur', ()=>taWrap.classList.remove('focused'));
-  $('clearTextBtn').addEventListener('click', ()=>{ ta.value=''; ta.focus(); });
-
-  /* ---------- on-screen keyboard ---------- */
-  const keycaps = Array.from(document.querySelectorAll('.keycap[data-kind]'));
-  keycaps.forEach(btn=>{
-    const down = ev=>{
-      ev.preventDefault();
-      const kind = btn.dataset.kind, label = btn.dataset.label || btn.textContent.trim();
-      btn.classList.add('pressed');
-      send({type:'play', kind, label, action:'press'});
-      try { btn.setPointerCapture(ev.pointerId); } catch(e){}
-    };
-    const up = ()=>{
-      if(!btn.classList.contains('pressed')) return;
-      btn.classList.remove('pressed');
-      send({type:'play', kind:btn.dataset.kind, label:btn.dataset.label || btn.textContent.trim(), action:'release'});
-    };
-    btn.addEventListener('pointerdown', down);
-    btn.addEventListener('pointerup', up);
-    btn.addEventListener('pointercancel', up);
-    btn.addEventListener('lostpointercapture', up);
+  const rows = [['Q','W','E','R','T','Y','U','I','O','P'],['A','S','D','F','G','H','J','K','L'],['Z','X','C','V','Space','Shift']];
+  rows.forEach(r=>{
+    const row=document.createElement('div'); row.className='krow';
+    r.forEach(label=>{
+      const k=document.createElement('button'); k.className='keycap'+(label==='Space'?' space':label==='Shift'?' wide':''); k.textContent=label;
+      const kind = label==='Space'?'space':label==='Shift'?'modifier':'letter';
+      k.onpointerdown=e=>{e.preventDefault(); k.classList.add('pressed'); send({type:'play', kind, label, action:'press'}); burst(FX[state.pack]||'spark');};
+      k.onpointerup=()=>{k.classList.remove('pressed'); send({type:'play', kind, label, action:'release'});};
+      row.appendChild(k);
+    });
+    $('kbd').appendChild(row);
   });
 
-  /* ---------- sound cards ---------- */
-  const packsGrid = $('packsGrid');
-  function waveFor(pack){
-    let seed = 0; for(const ch of String(pack.id)) seed += ch.charCodeAt(0);
-    const bars = [];
-    for(let i=0;i<22;i++){
-      const env = Math.sin((i+1)/23 * Math.PI);
-      const v = 3 + Math.abs(Math.sin(seed*.37 + i*.63) * Math.cos(i*.21 + seed)) * 15 * env + ((i*7 + seed) % 4);
-      bars.push(`<i class="${i%5===0?'hot':''}" style="height:${Math.round(Math.max(3, Math.min(20, v)))}px"></i>`);
+  function burst(kind, side){
+    if(reduce || state.effect<=0.02) return;
+    const fx=$('fx');
+    const n = Math.min(8, Math.round(3 + state.effect*5));
+    for(let i=0;i<n;i++){
+      const d=document.createElement('i'); d.className='particle';
+      d.style.left = (side==='left'?28:side==='right'?108:70)+'px'; d.style.top='58px';
+      d.style.background = kind==='gold'?'#E0B15A':kind==='laser'?'#7FE7FF':kind==='petal'?'#F0B7C7':'#E7F6F2';
+      d.style.setProperty('--dx', ((Math.random()-.5)*70)+'px');
+      d.style.setProperty('--dy', (-20-Math.random()*40)+'px');
+      fx.appendChild(d); setTimeout(()=>d.remove(), 560);
     }
-    return `<div class="wave-mini" aria-hidden="true">${bars.join('')}</div>`;
+    $('mascot').classList.remove('blink'); void $('mascot').offsetWidth; $('mascot').classList.add('blink');
   }
-  function renderPacks(){
-    if(!packsGrid) return;
-    // category counts
-    const counts = {all:state.packs.length, keyboard:0, mouse:0, nature:0, instrument:0};
-    state.packs.forEach(p=>{ if(counts[p.category] !== undefined) counts[p.category]++; });
-    document.querySelectorAll('.cat-chip').forEach(ch=>{
-      ch.classList.toggle('active', ch.dataset.cat === state.category);
-      ch.setAttribute('aria-selected', ch.dataset.cat === state.category ? 'true' : 'false');
-      const n = ch.querySelector('.n'); if(n) n.textContent = String(counts[ch.dataset.cat] ?? 0);
-    });
-    $('soundCount').textContent = String(state.packs.length);
-    const list = state.packs.filter(p=>state.category === 'all' || p.category === state.category);
-    packsGrid.innerHTML = '';
-    list.forEach(pack=>{
-      const selected = pack.category === 'mouse' ? !!state.mouseSoundEnabled : pack.id === state.selectedPackId;
-      const p = paletteFor(pack.id, state.mode);
-      const card = document.createElement('div');
-      card.className = 'pack-card' + (selected ? ' selected' : '');
-      card.dataset.pack = pack.id;
-      card.tabIndex = 0;
-      card.setAttribute('role','button');
-      card.setAttribute('aria-label', (pack.category === 'mouse' ? t('mouseLayer') + ' · ' : '') + t('ariaUseSound', {name:pack.name}) + (selected ? ' · ✓' : ''));
-      card.style.cssText = `--accent:${p.accent};--accent-strong:${p.strong};--on-accent:${p.on};--accent-soft:${p.soft};--accent-glow:${p.glow};--cap-base:${p.capBase};--cap-hi:${p.capHi};--cap-edge:${p.capEdge};--cap-ink:${p.capInk};--cap-shadow:${p.capShadow};`;
-      card.innerHTML = `
-        <div class="pack-top">
-          <div class="pack-art" aria-hidden="true">${iconFor(pack)}</div>
-          <span class="card-play" aria-hidden="true">${ICON('playFill')}</span>
-        </div>
-        <div class="pack-name">${pack.name}</div>
-        <div class="pack-sub">${waveFor(pack)}<span class="pack-cat-ico" aria-hidden="true">${ICON(catIcon(pack.category))}</span></div>`;
-      card.addEventListener('click', ()=>{
-        if(pack.category === 'mouse') selectMouse(true);
-        else selectPack(pack.id, true);
-      });
-      card.addEventListener('keydown', ev=>{
-        if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); card.click(); }
-      });
-      packsGrid.appendChild(card);
-    });
-  }
-  document.querySelectorAll('.cat-chip').forEach(ch=>ch.addEventListener('click', ()=>{ state.category = ch.dataset.cat; renderPacks(); }));
 
-  /* ---------- timers for Koke reactions ---------- */
-  let mascotTimer = null;
-  function bounceMascot(){
-    if(reduceMotion) return;
-    const wrap = $('mascotWrap');
-    wrap.classList.remove('react'); void wrap.offsetWidth; wrap.classList.add('react');
-    clearTimeout(mascotTimer);
-    mascotTimer = setTimeout(()=>wrap.classList.remove('react'), 440);
-  }
-  let swapTimer = null;
-  function swapAnimation(){
-    if(reduceMotion) return;
-    const node = document.querySelector('.voice-info');
-    node.style.transition = 'none'; node.style.opacity = '.25'; node.style.transform = 'translateX(7px)';
-    requestAnimationFrame(()=>{
-      node.style.transition = 'opacity .3s ease, transform .38s cubic-bezier(.22,1,.36,1)';
-      node.style.opacity = '1'; node.style.transform = 'translateX(0)';
-    });
-    clearTimeout(swapTimer);
-    swapTimer = setTimeout(()=>{ node.style.transition = ''; node.style.opacity = ''; node.style.transform = ''; }, 500);
-  }
-  function selectPack(id, preview=true){
-    if(!id) return;
-    state.selectedPackId = id;
-    send({type:'setPack', id, preview:!!preview});
-    applyThemeColors();
-    renderPacks();
-    syncUI();
-    swapAnimation();
-    bounceMascot();
-  }
-  function stepPack(dir){
-    const main = state.packs.filter(p=>p.category !== 'mouse');
-    if(!main.length) return;
-    const idx = main.findIndex(p=>p.id === state.selectedPackId);
-    const next = main[(idx + dir + main.length) % main.length];
-    if(next) selectPack(next.id, true);
-  }
-  function setMouseEnabled(v, preview=false){
-    state.mouseSoundEnabled = !!v;
-    send({type:'setSetting', key:'mouseSoundEnabled', value:!!v});
-    if(v && preview) send({type:'previewMouse'});
-    renderPacks();
-    syncUI();
-  }
-  function selectMouse(preview=true){
-    state.mouseSoundEnabled = true;
-    send({type:'setSetting', key:'mouseSoundEnabled', value:true});
-    if(preview) send({type:'previewMouse'});
-    renderPacks();
-    syncUI();
-  }
-  $('heroPreviewBtn').addEventListener('click', ()=>send({type:'preview'}));
-  $('prevPackBtn').addEventListener('click', ()=>stepPack(-1));
-  $('nextPackBtn').addEventListener('click', ()=>stepPack(1));
-  $('mouseToggleBtn').addEventListener('click', ()=> setMouseEnabled(!state.mouseSoundEnabled, true));
+  function fill(el, pct){ el.style.setProperty('--pct', pct+'%'); }
+  $('volume').oninput=()=>{ state.volume=+$('volume').value/100; fill($('volume'), +$('volume').value); $('volPct').textContent=$('volume').value+'%'; send({type:'setSetting', key:'volume', value:state.volume}); };
+  $('mouseVol').oninput=()=>{ state.mouseVolume=+$('mouseVol').value/100; fill($('mouseVol'), +$('mouseVol').value); $('mouseVolPct').textContent=$('mouseVol').value+'%'; send({type:'setSetting', key:'mouseVolume', value:state.mouseVolume}); };
+  $('tone').oninput=()=>{ state.tone=+$('tone').value/100; $('tonePct').textContent=$('tone').value; send({type:'setSetting', key:'tone', value:state.tone}); };
+  $('fxLevel').oninput=()=>{ state.effect=+$('fxLevel').value/100; $('fxPct').textContent=$('fxLevel').value+'%'; send({type:'setSetting', key:'effectLevel', value:state.effect}); };
+  $('previewBtn').onclick=()=>send({type:'preview'});
+  $('muteBtn').onclick=()=>send({type:'setSetting', key:'muted', value:!$('muteBtn').classList.contains('on')});
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+  document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>setTab(b.dataset.jump));
+  $('search').oninput=()=>{ state.query=$('search').value; paint(); };
+  $('themeToggle').onchange=()=>{ state.mode=$('themeToggle').checked?'dark':'light'; localStorage.setItem('klaw.v3.themeMode', state.mode); document.documentElement.dataset.mode=state.mode; send({type:'setAppearance', mode:state.mode}); };
+  document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>{
+    state.lang=b.dataset.lang; localStorage.setItem('klaw.lang', state.lang);
+    document.querySelectorAll('#langSeg button').forEach(x=>x.classList.toggle('active', x===b));
+    document.querySelectorAll('[data-i18n]').forEach(el=> el.textContent=t(el.dataset.i18n));
+  });
+  const toggles=[['toggleGlobal','globalListenEnabled'],['toggleRepeat','playRepeatOnHold'],['toggleSpecial','playSpecialKeys'],['toggleRelease','playReleaseSounds'],['toggleMouse','mouseSoundEnabled'],['toggleAutoQuiet','autoQuietInCalls'],['toggleCutscene','ranadCutsceneEnabled'],['toggleVoice','ranadVoiceEnabled']];
+  toggles.forEach(([id,key])=>$(id).onchange=()=>send({type:'setSetting', key, value:$(id).checked}));
+  $('replayCut').onclick=()=>send({type:'replayCutscene'});
+  $('skipCut').onclick=()=>send({type:'skipCutscene'});
+  $('openAxBtn').onclick=()=>send({type:'openAccessibility'});
+  $('openImBtn').onclick=()=>send({type:'openInputMonitoring'});
+  $('recheckBtn').onclick=()=>send({type:'recheck'});
+  $('checkUpdateBtn').onclick=()=>send({type:'checkUpdate'});
+  $('installUpdateBtn').onclick=()=>send({type:'installUpdate'});
+  $('openReleaseBtn').onclick=()=>send({type:'openRelease'});
+  addEventListener('keydown', e=>{ if(e.key==='Escape' && $('cutscene').classList.contains('show')){ e.preventDefault(); send({type:'skipCutscene'}); }});
 
-  /* ---------- sliders ---------- */
-  const volume = $('volume'), tone = $('tone'), volPct = $('volPct'), tonePct = $('tonePct');
-  function setRangeFill(el, pct){ el.style.setProperty('--pct', Math.max(0, Math.min(100, pct)) + '%'); }
-  volume.addEventListener('input', ()=>{
-    const pct = Number(volume.value);
-    state.volume = pct / 100;
-    setRangeFill(volume, pct); volPct.textContent = String(pct);
-    send({type:'setSetting', key:'volume', value:state.volume});
-  });
-  tone.addEventListener('input', ()=>{
-    const v = Number(tone.value);
-    state.tone = v / 100;
-    setRangeFill(tone, (v + 100) / 2);
-    tonePct.textContent = v > 0 ? '+'+v : String(v);
-    send({type:'setSetting', key:'tone', value:state.tone});
-  });
+  const bars=$('ranadBars');
+  for(let i=0;i<14;i++){ const n=document.createElement('i'); n.style.height=(10+i)+'px'; bars.appendChild(n); }
 
-  const mouseVol = $('mouseVol'), mouseVolPct = $('mouseVolPct'), mouseVolRow = $('mouseVolRow');
-  mouseVol.addEventListener('input', ()=>{
-    const pct = Number(mouseVol.value);
-    state.mouseVolume = pct / 100;
-    setRangeFill(mouseVol, pct); mouseVolPct.textContent = String(pct);
-    send({type:'setSetting', key:'mouseVolume', value:state.mouseVolume});
-  });
-  mouseVol.addEventListener('change', ()=>{
-    if(state.mouseSoundEnabled) send({type:'previewMouse'});
-  });
-
-  const updateStatus = $('updateStatus');
-  let lastUpdateMessage = '';
-  function renderUpdateStatus(){
-    const line = $('appVersionLine');
-    if(line) line.textContent = 'Klaw ' + (state.appVersion || '3.1.0');
-    const msg = state.updateMessage || '';
-    if(msg !== lastUpdateMessage){
-      lastUpdateMessage = msg;
-      if(!reduceMotion){
-        updateStatus.classList.add('swap');
-        requestAnimationFrame(()=>{
-          updateStatus.textContent = msg;
-          updateStatus.classList.remove('swap');
+  function showCut(on){ $('cutscene').classList.toggle('show', on); }
+  window.klaw = { receive(msg){
+    if(!msg) return;
+    if(msg.type==='state'){
+      if(msg.selectedPackId) state.pack=msg.selectedPackId;
+      if(msg.selectedMousePackId) state.mouse=msg.selectedMousePackId;
+      if(Array.isArray(msg.packs) && msg.packs.length){
+        state.packs = msg.packs.map(p=>{
+          const local = PACKS.find(x=>x.id===p.id) || {};
+          return Object.assign({color:'#8aa', sub:'', premium:false}, local, p);
         });
-      } else {
-        updateStatus.textContent = msg;
       }
+      if(typeof msg.volume==='number'){ state.volume=msg.volume; $('volume').value=Math.round(msg.volume*100); fill($('volume'), +$('volume').value); $('volPct').textContent=$('volume').value+'%'; }
+      if(typeof msg.mouseVolume==='number'){ state.mouseVolume=msg.mouseVolume; $('mouseVol').value=Math.round(msg.mouseVolume*100); fill($('mouseVol'), +$('mouseVol').value); $('mouseVolPct').textContent=$('mouseVol').value+'%'; }
+      if(typeof msg.tone==='number'){ $('tone').value=Math.round(msg.tone*100); $('tonePct').textContent=$('tone').value; }
+      if(typeof msg.effectLevel==='number'){ state.effect=msg.effectLevel; $('fxLevel').value=Math.round(msg.effectLevel*100); $('fxPct').textContent=$('fxLevel').value+'%'; }
+      $('statTotal').textContent=String(msg.totalKeyCount||0);
+      $('appVersionLine').textContent='Klaw '+(msg.appVersion||'3.2.0');
+      $('updateStatus').textContent=msg.updateMessage||'';
+      $('installUpdateBtn').hidden = msg.updatePhase!=='available';
+      $('openReleaseBtn').hidden = !(msg.updatePhase==='available'||msg.updatePhase==='failed');
+      $('permDot').classList.toggle('ok', !!msg.accessibilityTrusted);
+      $('axState').textContent = msg.accessibilityTrusted ? 'พร้อม' : 'ยังไม่พร้อม';
+      $('toggleGlobal').checked=!!msg.globalListenEnabled; $('toggleRepeat').checked=!!msg.playRepeatOnHold;
+      $('toggleSpecial').checked=!!msg.playSpecialKeys; $('toggleRelease').checked=!!msg.playReleaseSounds;
+      $('toggleMouse').checked=!!msg.mouseSoundEnabled; $('toggleAutoQuiet').checked=!!msg.autoQuietInCalls;
+      $('toggleCutscene').checked=!!msg.ranadCutsceneEnabled; $('toggleVoice').checked=!!msg.ranadVoiceEnabled;
+      $('muteBtn').classList.toggle('on', !!msg.muted);
+      paint();
+    } else if(msg.type==='pulse'){
+      $('statTotal').textContent=String(msg.totalKeyCount||0);
+      if(msg.kind==='mouse') burst(FX[state.mouse]||'cloud', msg.label==='Right'?'right':'left');
+      else if(msg.action!=='release') burst(FX[state.pack]||'spark');
+    } else if(msg.type==='cutscene'){
+      if(msg.phase==='start' || msg.phase==='open'){ showCut(true); renderMascot($('cutMascot'), 'ranad'); $('cutCaption').textContent=''; $('cutscene').classList.remove('speed'); }
+      if(msg.phase==='speed') $('cutscene').classList.add('speed');
+      if(msg.phase==='arrive'){ $('cutCaption').textContent = msg.caption || 'เรียกข้างั้นเหรอ'; }
+      if(msg.phase==='solo'){ $('cutCaption').textContent=''; $('cutscene').classList.remove('speed'); }
+      if(msg.phase==='note'){ [...bars.children].forEach((n,i)=>n.classList.toggle('hot', i===msg.bar-1)); }
+      if(msg.phase==='finale'){ $('cutCaption').textContent='จบ!'; }
+      if(msg.phase==='end'){ showCut(false); $('cutscene').classList.remove('speed'); }
     }
-    updateStatus.classList.toggle('ok', state.updatePhase === 'upToDate');
-    updateStatus.classList.toggle('warn', state.updatePhase === 'available' || state.updatePhase === 'checking' || state.updatePhase === 'downloading' || state.updatePhase === 'installing');
-    updateStatus.classList.toggle('bad', state.updatePhase === 'failed');
-    $('installUpdateBtn').hidden = state.updatePhase !== 'available';
-    $('openReleaseBtn').hidden = !(state.updatePhase === 'available' || state.updatePhase === 'failed');
-    $('checkUpdateBtn').disabled = state.updatePhase === 'checking' || state.updatePhase === 'downloading' || state.updatePhase === 'installing';
-  }
-  $('checkUpdateBtn').addEventListener('click', ()=>send({type:'checkUpdate'}));
-  $('installUpdateBtn').addEventListener('click', ()=>send({type:'installUpdate'}));
-  $('openReleaseBtn').addEventListener('click', ()=>send({type:'openRelease'}));
+  }};
 
-  /* ---------- settings toggles ---------- */
-  const toggleDefs = [
-    ['toggleGlobal','globalListenEnabled','icoGlobal'],
-    ['toggleRepeat','playRepeatOnHold','icoRepeat'],
-    ['toggleSpecial','playSpecialKeys','icoSpecial'],
-    ['toggleRelease','playReleaseSounds','icoRelease'],
-    ['toggleMouse','mouseSoundEnabled','icoMouse'],
-    ['toggleAutoQuiet','autoQuietInCalls','icoQuiet']
-  ];
-  toggleDefs.forEach(([id,key,ico])=>{
-    const el = $(id);
-    el.addEventListener('change', ()=>{
-      state[key] = el.checked;
-      send({type:'setSetting', key, value:el.checked});
-      $(ico).classList.toggle('on', el.checked);
-      if(key === 'mouseSoundEnabled'){ renderPacks(); }
-      syncUI();
-    });
-  });
-  $('openAxBtn').addEventListener('click', ()=>send({type:'openAccessibility'}));
-  $('openImBtn').addEventListener('click', ()=>send({type:'openInputMonitoring'}));
-  $('recheckBtn').addEventListener('click', ()=>send({type:'recheck'}));
-  $('muteBtn').addEventListener('click', ()=>{
-    state.muted = !state.muted;
-    send({type:'setSetting', key:'muted', value:state.muted});
-    syncUI();
-  });
-
-  /* ---------- ambience popover ---------- */
-  const ambPop = $('ambPop'), ambBtn = $('ambBtn'), ambVol = $('ambVol'), ambVolPct = $('ambVolPct');
-  function closeAmb(){ ambPop.classList.remove('open'); ambBtn.setAttribute('aria-expanded','false'); }
-  ambBtn.addEventListener('click', ev=>{
-    ev.stopPropagation();
-    const open = !ambPop.classList.contains('open');
-    ambPop.classList.toggle('open', open);
-    ambBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  document.addEventListener('pointerdown', ev=>{
-    if(ambPop.classList.contains('open') && !ambPop.contains(ev.target) && !ambBtn.contains(ev.target)) closeAmb();
-  });
-  document.addEventListener('keydown', ev=>{ if(ev.key === 'Escape') closeAmb(); });
-  document.querySelectorAll('.amb-scene').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const scene = btn.dataset.scene;
-      state.ambienceScene = scene;
-      send({type:'setSetting', key:'ambienceScene', value:scene});
-      syncUI();
-    });
-  });
-  ambVol.addEventListener('input', ()=>{
-    const pct = Number(ambVol.value);
-    state.ambienceVolume = pct / 100;
-    setRangeFill(ambVol, pct); ambVolPct.textContent = String(pct);
-    send({type:'setSetting', key:'ambienceVolume', value:state.ambienceVolume});
-  });
-
-  /* ---------- waveform ---------- */
-  const canvas = $('viz'), ctx = canvas.getContext('2d');
-  const pulses = [];
-  function resizeCanvas(){
-    const r = canvas.getBoundingClientRect();
-    if(r.width <= 0 || r.height <= 0) return;
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.max(1, Math.floor(r.width * dpr));
-    canvas.height = Math.max(1, Math.floor(r.height * dpr));
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-  }
-  window.addEventListener('resize', resizeCanvas);
-  function pushPulseLocal(label, kind, action){
-    const intensity = action === 'release' ? .42 : (kind === 'mouse' ? .6 : .82 + Math.random() * .18);
-    pulses.push({t:performance.now(), intensity, kind:kind||'key'});
-    if(pulses.length > 80) pulses.shift();
-    state.lastKey = label || '–';
-    $('lastKey').textContent = state.lastKey;
-  }
-  function roundRect(c,x,y,w,h,r){ r = Math.min(r,w/2,h/2); c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
-  function drawViz(now){
-    requestAnimationFrame(drawViz);
-    if(state.tab !== 'play') return;
-    const r = canvas.getBoundingClientRect(), w = r.width, h = r.height;
-    if(w <= 0 || h <= 0) return;
-    ctx.clearRect(0,0,w,h);
-    const bars = 56, gap = 3, barW = Math.max(2, (w - gap * (bars - 1)) / bars), mid = h/2;
-    let energy = 0;
-    for(let i=pulses.length-1, rank=0; i>=0 && rank<26; i--, rank++){
-      const age = (now - pulses[i].t) / 980;
-      const decay = Math.max(0, 1 - age);
-      energy += decay * pulses[i].intensity * (1 - rank * .032);
-    }
-    const boost = Math.min(1, energy * .38);
-    const [cr,cg,cb] = vizRGB;
-    // soft horizon line
-    ctx.fillStyle = `rgba(${cr},${cg},${cb},.15)`;
-    ctx.fillRect(0, mid - .5, w, 1);
-    for(let i=0;i<bars;i++){
-      const x = i * (barW + gap);
-      const centerDist = Math.abs(i - (bars - 1) / 2) / ((bars - 1) / 2);
-      const base = .09 + (1 - centerDist) * .13;
-      const wave = reduceMotion ? 0 : Math.sin(now * .0022 + i * .31) * .05;
-      const puls = Math.sin(i * .52 + now * .0021) * .045 * boost;
-      const local = pulses.length ? pulses[Math.min(pulses.length-1, Math.floor((1-centerDist)*(pulses.length-1)))] : null;
-      const hh = Math.max(3, (base + boost * (.76 - centerDist * .34) + wave + puls) * h * .84);
-      const y = mid - hh/2;
-      const alpha = .26 + boost * .62 + ((i % 5 === 0) ? .14 : 0);
-      ctx.fillStyle = `rgba(${cr},${cg},${cb},${Math.min(1, alpha)})`;
-      roundRect(ctx, x, y, barW, hh, barW/2); ctx.fill();
-      // quiet dots at baseline when idle
-      if(boost < .15 && !reduceMotion && ((i + Math.floor(now * .0016)) % 7 === 0)){
-        ctx.fillStyle = `rgba(${cr},${cg},${cb},.42)`;
-        ctx.beginPath(); ctx.arc(x + barW/2, mid, 1.4, 0, Math.PI*2); ctx.fill();
-      }
-    }
-  }
-
-  /* ---------- sync UI ---------- */
-  const icons = ['cream','spark','tactile','ripple','moon','leaf','ink','bamboo','fold','mouse','rain','stream','wind','snow','koto','shamisen','fue','taiko','suzu','sakura','playFill','chevronLeft','chevronRight','volume','tuning','wave','sun','globe','shield','keyboard','note','grid','hash','x','pen','external','refresh','sliders','repeat','command','arrowUp'];
-  function hydrateIcons(){
-    document.querySelectorAll('[data-icon]').forEach(el=>{
-      const name = el.dataset.icon;
-      if(name && ICONS[name] !== undefined || name === 'sakura') el.innerHTML = ICON(name);
-    });
-  }
-  function syncUI(){
-    const pack = currentPack();
-    $('heroArt').innerHTML = iconFor(pack);
-    $('heroName').textContent = pack.name || '';
-    $('heroName').title = pack.name || '';
-    $('heroKanji').textContent = PACK_KANJI[pack.id] || '音';
-    $('heroCat').textContent = catName(pack.category || 'keyboard');
-    $('heroCatIcon').innerHTML = ICON(catIcon(pack.category || 'keyboard'));
-    $('heroCatIcon').dataset.icon = catIcon(pack.category || 'keyboard');
-    $('statTotal').textContent = String(state.totalKeyCount);
-    $('lastKey').textContent = state.lastKey || '–';
-
-    const ok = !!state.accessibilityTrusted;
-    $('permDot').className = 'status-dot' + (ok ? ' ok' : '');
-    const statusLabel = t(ok ? 'statusReady' : 'statusNeed');
-    $('permOrb').title = statusLabel; $('permOrb').setAttribute('aria-label', statusLabel);
-    const badge = $('permBadge');
-    badge.classList.toggle('ok', ok);
-    $('permBadgeText').textContent = t(ok ? 'permReady' : 'permNeeded');
-    $('axIcon').classList.toggle('ok', ok);
-    $('imIcon').classList.toggle('ok', ok);
-    $('axState').textContent = t(ok ? 'permReady' : 'permNeeded');
-    $('axState').className = 'perm-state' + (ok ? ' ok' : '');
-    $('imState').textContent = t(ok ? 'permReady' : 'permNeeded');
-    $('imState').className = 'perm-state' + (ok ? ' ok' : '');
-
-    const muted = !!state.muted;
-    const muteBtn = $('muteBtn');
-    muteBtn.classList.toggle('muted', muted);
-    muteBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
-    const muteLabel = t(muted ? 'unmute' : 'mute');
-    muteBtn.title = muteLabel; muteBtn.setAttribute('aria-label', muteLabel);
-    $('quietChip').hidden = !(muted || state.callQuietActive);
-
-    const ambOn = state.ambienceScene !== 'none';
-    ambBtn.classList.toggle('active', ambOn);
-    ambBtn.title = t('ambience'); ambBtn.setAttribute('aria-label', t('ambience'));
-    document.querySelectorAll('.amb-scene').forEach(b=>b.classList.toggle('active', b.dataset.scene === state.ambienceScene));
-
-    const pct = Math.round(state.volume * 100);
-    volume.value = String(pct); volume.setAttribute('aria-valuetext', pct + '%');
-    setRangeFill(volume, pct); volPct.textContent = String(pct);
-    const tv = Math.round(state.tone * 100);
-    tone.value = String(tv); setRangeFill(tone, (tv + 100) / 2);
-    tonePct.textContent = tv > 0 ? '+'+tv : String(tv);
-    tone.setAttribute('aria-valuetext', tv > 0 ? t('tone') + ' +' + tv : tv < 0 ? t('tone') + ' ' + tv : t('tone') + ' 0');
-
-    const ap = Math.round(state.ambienceVolume * 100);
-    ambVol.value = String(ap); setRangeFill(ambVol, ap); ambVolPct.textContent = String(ap);
-    const mp = Math.round((state.mouseVolume ?? 1) * 100);
-    mouseVol.value = String(mp); mouseVol.setAttribute('aria-valuetext', mp + '%');
-    setRangeFill(mouseVol, mp); mouseVolPct.textContent = String(mp);
-    mouseVolRow.hidden = !state.mouseSoundEnabled;
-    renderUpdateStatus();
-
-    const map = {toggleGlobal:'globalListenEnabled', toggleRepeat:'playRepeatOnHold', toggleSpecial:'playSpecialKeys', toggleRelease:'playReleaseSounds', toggleMouse:'mouseSoundEnabled', toggleAutoQuiet:'autoQuietInCalls'};
-    for(const [id,key] of Object.entries(map)){ const el = $(id); if(el) el.checked = !!state[key]; }
-    $('icoGlobal').classList.toggle('on', !!state.globalListenEnabled);
-    $('icoRepeat').classList.toggle('on', !!state.playRepeatOnHold);
-    $('icoSpecial').classList.toggle('on', !!state.playSpecialKeys);
-    $('icoRelease').classList.toggle('on', !!state.playReleaseSounds);
-    $('icoMouse').classList.toggle('on', !!state.mouseSoundEnabled);
-    $('icoQuiet').classList.toggle('on', !!state.autoQuietInCalls);
-    const mb = $('mouseToggleBtn');
-    mb.classList.toggle('active', !!state.mouseSoundEnabled);
-    mb.setAttribute('aria-pressed', state.mouseSoundEnabled ? 'true' : 'false');
-  }
-
-  /* ---------- native bridge receive ---------- */
-  window.klaw = {
-    receive(msg){
-      if(!msg || !msg.type) return;
-      if(msg.type === 'state'){
-        const prevSelected = state.selectedPackId;
-        if(msg.selectedPackId) state.selectedPackId = msg.selectedPackId;
-        if(typeof msg.volume === 'number') state.volume = msg.volume;
-        if(typeof msg.tone === 'number') state.tone = msg.tone;
-        if(typeof msg.ambienceVolume === 'number') state.ambienceVolume = msg.ambienceVolume;
-        if(typeof msg.ambienceScene === 'string') state.ambienceScene = msg.ambienceScene;
-        state.globalListenEnabled = !!msg.globalListenEnabled;
-        state.playRepeatOnHold = !!msg.playRepeatOnHold;
-        state.playSpecialKeys = !!msg.playSpecialKeys;
-        state.playReleaseSounds = !!msg.playReleaseSounds;
-        state.mouseSoundEnabled = !!msg.mouseSoundEnabled;
-        if(typeof msg.mouseVolume === 'number') state.mouseVolume = msg.mouseVolume;
-        state.autoQuietInCalls = !!msg.autoQuietInCalls;
-        if(typeof msg.appVersion === 'string') state.appVersion = msg.appVersion;
-        if(typeof msg.updatePhase === 'string') state.updatePhase = msg.updatePhase;
-        if(typeof msg.updateMessage === 'string') state.updateMessage = msg.updateMessage;
-        if(typeof msg.updateLatestVersion === 'string') state.updateLatestVersion = msg.updateLatestVersion;
-        state.callQuietActive = !!msg.callQuietActive;
-        state.muted = !!msg.muted;
-        state.totalKeyCount = msg.totalKeyCount || 0;
-        state.totalMouseCount = msg.totalMouseCount || 0;
-        state.currentPackKeyCount = msg.currentPackKeyCount || 0;
-        state.accessibilityTrusted = !!msg.accessibilityTrusted;
-        if(Array.isArray(msg.packs) && msg.packs.length) state.packs = msg.packs;
-        applyThemeColors(); renderPacks(); syncUI();
-        if(prevSelected && prevSelected !== state.selectedPackId){ swapAnimation(); bounceMascot(); }
-      } else if(msg.type === 'pulse'){
-        if(msg.kind === 'mouse') state.totalMouseCount = msg.totalMouseCount || (state.totalMouseCount + 1);
-        else state.totalKeyCount = msg.totalKeyCount || (state.totalKeyCount + (msg.action === 'press' ? 1 : 0));
-        pushPulseLocal(msg.label || '–', msg.kind, msg.action);
-        $('statTotal').textContent = String(state.totalKeyCount);
-        if(msg.action !== 'release') bounceMascot();
-      }
+  renderMascot($('brandMark'));
+  $('launchMascot').innerHTML = mascotSVG('', 'idle') + '<div class="wordmark">Klaw</div>';
+  chips($('kbChips'), [['premium','พรีเมียม'],['keyboard','เครื่องกล'],['nature','เสียงเดิม'],['instrument','เครื่องดนตรี']], state.kbCat, id=>state.kbCat=id);
+  chips($('msChips'), [['gaming','เกมมิ่ง'],['mouse','ทั้งหมด'],['instrument','เครื่องดนตรี']], state.msCat, id=>state.msCat=id);
+  chips($('libChips'), [['all','ทั้งหมด'],['keyboard','คีย์บอร์ด'],['mouse','เมาส์']], state.libCat, id=>state.libCat=id);
+  document.documentElement.dataset.mode = state.mode;
+  $('themeToggle').checked = state.mode==='dark';
+  fill($('volume'), 72); fill($('mouseVol'), 85);
+  document.querySelectorAll('[data-i18n]').forEach(el=> el.textContent=t(el.dataset.i18n));
+  paint();
+  const launch=$('launch');
+  const go=()=>{
+    const from=$('launchMascot').getBoundingClientRect();
+    launch.classList.add('hide');
+    if(!reduce){
+      const dest=$('mascotStage').getBoundingClientRect();
+      $('mascotStage').animate([{transform:`translate(${from.left-dest.left}px,${from.top-dest.top}px) scale(1.3)`},{transform:'none'}], {duration:520, easing:'cubic-bezier(.22,1,.36,1)'});
     }
   };
-
-  /* ---------- boot ---------- */
-  hydrateIcons();
-  let kid = 0;
-  document.querySelectorAll('.koke').forEach(el=>{ el.innerHTML = kokeSVG('k' + (kid++)); });
-
-  // ambience initial range fill
-  setRangeFill(ambVol, state.ambienceVolume * 100);
-  setRangeFill(mouseVol, (state.mouseVolume ?? 1) * 100);
-  applyLanguage(state.lang);
-  applyThemeColors();
-  switchTab(state.tab);
-  syncUI(); renderPacks();
-  requestAnimationFrame(()=>{ resizeCanvas(); drawViz(performance.now()); });
-
-  const overlay = $('launchOverlay');
-  if(reduceMotion) overlay.classList.add('hide');
-  else setTimeout(()=>overlay.classList.add('hide'), 520);
-
+  if(reduce) launch.classList.add('hide'); else setTimeout(go, 640);
   send({type:'ready'});
   send({type:'setAppearance', mode:state.mode});
-  setInterval(()=>send({type:'recheck'}), 5000);
 })();
 </script>
 </body>

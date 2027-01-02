@@ -1,8 +1,8 @@
 {
   "name": "klaw-site",
   "private": true,
-  "version": "3.1.0",
-  "description": "Klaw Koke Edition landing page build",
+  "version": "3.2.0",
+  "description": "Klaw landing page build",
   "scripts": {
     "build:css": "tailwindcss -i ./site-src/site.css -o ./docs/assets/site.css --minify",
     "watch:css": "tailwindcss -i ./site-src/site.css -o ./docs/assets/site.css --watch",
