@@ -602,11 +602,14 @@ public sealed class MainForm : Form
             }
             W("dom=" + dom);
             string domText = dom ?? "";
+            // ExecuteScriptAsync returns a JSON-encoded string literal; unwrap it before matching.
+            try { var unwrapped = JsonSerializer.Deserialize<string>(domText); if (unwrapped != null) domText = unwrapped; } catch { }
             Check(domText.Contains("\"shim\":true"), "Windows shim executed before page scripts");
             Check(domText.Contains("\"captions\":3"), "caption buttons injected (3)");
             Check(domText.Contains("\"hasKlaw\":true"), "window.klaw bridge available");
             Check(domText.Contains("Klaw 3.2.0"), "page shows version 3.2.0");
             Check(domText.Contains("\"ax\":\"พร้อม\"") || domText.Contains("\"ax\":\"Ready\""), "state rendered (input hooks ready)");
+            Check(Packs.MouseIds.Contains(engine.SelectedMousePackId), "selected mouse pack resolves from mouse list (" + engine.SelectedMousePackId + ")");
             Check(hooks.Ready, "WH_KEYBOARD_LL hook installed");
             Check(hooks.MouseReady, "WH_MOUSE_LL hook installed");
 

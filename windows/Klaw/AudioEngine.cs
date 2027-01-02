@@ -294,7 +294,7 @@ public sealed class AudioEngine : IDisposable
     public bool CallActive => callActive;
     public bool IsQuiet => muted || (autoQuietInCalls && callActive);
     public string SelectedPackId => PackIdAt(selectedPackId);
-    public string SelectedMousePackId => PackIdAt(selectedMousePackId);
+    public string SelectedMousePackId => MouseIdAt(selectedMousePackId);
     public double Volume { get; private set; }
     public double MouseVolume { get; private set; }
     public double Tone { get; private set; }
@@ -309,6 +309,7 @@ public sealed class AudioEngine : IDisposable
     private static readonly string[] MainIndex = Packs.MainIds.OrderBy(x => x, StringComparer.Ordinal).ToArray();
     private static readonly string[] MouseIndex = Packs.MouseIds.OrderBy(x => x, StringComparer.Ordinal).ToArray();
     private string PackIdAt(int index) => index >= 0 && index < MainIndex.Length ? MainIndex[index] : "creamy_thock";
+    private string MouseIdAt(int index) => index >= 0 && index < MouseIndex.Length ? MouseIndex[index] : "kumo_click";
     private static int MainIndexOf(string id) { int i = Array.IndexOf(MainIndex, id); return i >= 0 ? i : Array.IndexOf(MainIndex, "creamy_thock"); }
     private static int MouseIndexOf(string id) { int i = Array.IndexOf(MouseIndex, id); return i >= 0 ? i : Array.IndexOf(MouseIndex, "kumo_click"); }
 

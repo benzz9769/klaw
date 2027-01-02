@@ -50,7 +50,6 @@ jobs:
 
       - name: GUI smoke test (WebView2 UI, shim, input hooks, preview trigger)
         id: smoke
-        continue-on-error: true
         shell: pwsh
         run: |
           $exe = "dist/win/Klaw-win-x64/Klaw.exe"
