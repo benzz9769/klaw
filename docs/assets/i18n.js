@@ -4,23 +4,23 @@
 
   var EN = {
     meta: {
-      title: 'Klaw 苔 — Koke Edition v3.1.0 | ASMR keyboard sounds for macOS',
-      desc: 'Meet Koke, a jade forest spirit who turns typing into calm. Twenty tactile, natural and musical voices. Download free for macOS. 100% on-device and offline.'
+      title: 'Klaw v3.2.0 | ASMR keyboard and mouse sounds for macOS',
+      desc: 'A black keycap mascot for quieter typing. Thirty-six keyboard, mouse, nature and instrument voices. Download free for macOS. 100% on-device and offline.'
     },
     nav: { skip: 'Skip to content', primary: 'Primary', story: 'Story', sounds: 'Sounds', install: 'Install', download: 'Download', home: 'Klaw — home', langAria: 'Choose language' },
     hero: {
-      badgeNew: 'Interactive 3D', badgeVer: 'v3.1.0 · Koke Edition',
+      badgeNew: 'Interactive 3D', badgeVer: 'v3.2.0',
       titleA: 'A little ritual', titleB: 'in every keystroke.',
-      lead: 'Meet Koke, a jade forest spirit who turns typing into calm. Twenty tactile, natural and musical voices. One quiet place to type.',
+      lead: 'Meet the keycap mascot who turns typing into calm. Thirty-six tactile, natural and musical voices. One quiet place to type.',
       dl: 'Download Now', more: 'See what’s new',
       m1: 'Free forever', m2: 'macOS 14+', m3: 'Apple silicon', m4: '100% on-device',
       scroll: 'Scroll to turn the MacBook',
-      macAria: 'Interactive 3D MacBook Pro 14-inch M5 running Klaw v3.1.0 on the Play screen with Matcha Linear and Koke.'
+      macAria: 'Interactive 3D MacBook Pro 14-inch M5 running Klaw v3.2.0 on the Play screen with Matcha Linear and the keycap mascot.'
     },
     ui: {
       greeting: 'Good evening', matcha: 'Matcha Linear', tabPlay: 'Play', tabSounds: 'Sounds', tabSettings: 'Settings', tabTune: 'Tune',
       keyboardMeta: 'Keyboard · 22 keys', preview: 'Play preview', touchKeys: 'Try the keys', live: 'Live', typing: 'Start typing here…',
-      libraryTitle: 'Sound library', voices: '20 voices', all: 'All', keyboards: 'Keyboards', mouse: 'Mouse', nature: 'Nature', instruments: 'Instruments',
+      libraryTitle: 'Sound library', voices: '36 voices', all: 'All', keyboards: 'Keyboards', mouse: 'Mouse', nature: 'Nature', instruments: 'Instruments',
       tuneKicker: 'Now playing', volume: 'Volume', tone: 'Tone', deep: 'Deep', bright: 'Bright',
       layersTitle: 'Layer the room', layersBadge: 'Live mix',
       layerMouse: 'Mouse clicks & wheel', layerRain: 'Rain ambience', layerStream: 'Stream ambience', layerWind: 'Wind ambience',
@@ -34,7 +34,7 @@
     f1: {
       kicker: '01 · Sound library', title: 'Every key finds its voice.',
       body: 'Ten keyboards, from Matcha Linear to Sumi Ink. Kumo Click for your mouse. Four nature moods and five instruments, all one click away.',
-      chip: '20 voices · 5 categories'
+      chip: '36 voices · 5 categories'
     },
     f2: {
       kicker: '02 · Tune & layer', title: 'Shape the room around you.',
@@ -47,13 +47,13 @@
       chip: 'Auto-quiet · Menu bar · 4 languages'
     },
     cta: {
-      eyebrow: 'Koke Edition · Version 3.1.0',
+      eyebrow: 'Version 3.2.0',
       titleA: 'Bring a little calm', titleB: 'to your keyboard.',
       lead: 'Free, open source, and entirely yours. No account, no subscription, no cloud.',
       priceLabel: 'Price', price: 'Free', priceNote: 'Forever. No account needed.',
       dl: 'Download for macOS', github: 'View source on GitHub',
-      includes: 'Inside the Koke Edition',
-      i1: '20 voices plus a mouse layer', i2: 'Rain, stream and wind ambience', i3: 'Auto-quiet during calls', i4: 'Washi light and sumi dark themes', i5: 'Thai, English, Japanese and Chinese'
+      includes: 'Inside Klaw 3.2',
+      i1: '36 voices, with separate mouse packs', i2: 'Rain, stream and wind ambience', i3: 'Auto-quiet during calls', i4: 'Washi light and sumi dark themes', i5: 'Thai, English, Japanese and Chinese'
     },
     install: {
       eyebrow: 'Getting started', title: 'On your Mac in a minute.', step1: 'Step 01', step2: 'Step 02', step3: 'Step 03',
@@ -72,23 +72,23 @@
 
   var TH = {
     meta: {
-      title: 'Klaw 苔 — Koke Edition v3.1.0 | เสียงคีย์บอร์ด ASMR สำหรับ macOS',
-      desc: 'รู้จัก Koke วิญญาณแห่งป่าหยกที่เปลี่ยนการพิมพ์ให้เป็นความสงบ 20 เสียง ทั้งสัมผัสธรรมชาติและเสียงดนตรี ดาวน์โหลดฟรีสำหรับ macOS ทำงานในเครื่องแบบออฟไลน์ทั้งหมด'
+      title: 'Klaw v3.2.0 | เสียงคีย์บอร์ด ASMR สำหรับ macOS',
+      desc: 'รู้จักมาสคอตคีย์แคปที่เปลี่ยนการพิมพ์ให้เป็นความสงบ 36 เสียง ทั้งสัมผัสธรรมชาติและเสียงดนตรี ดาวน์โหลดฟรีสำหรับ macOS ทำงานในเครื่องแบบออฟไลน์ทั้งหมด'
     },
     nav: { skip: 'ข้ามไปยังเนื้อหา', primary: 'เมนูหลัก', story: 'เรื่องราว', sounds: 'เสียง', install: 'วิธีติดตั้ง', download: 'ดาวน์โหลด', home: 'Klaw หน้าหลัก', langAria: 'เลือกภาษา' },
     hero: {
-      badgeNew: '3D แบบโต้ตอบ', badgeVer: 'v3.1.0 · Koke Edition',
+      badgeNew: '3D แบบโต้ตอบ', badgeVer: 'v3.2.0',
       titleA: 'พิธีเล็ก ๆ', titleB: 'ในทุกการกดปุ่ม',
-      lead: 'รู้จัก Koke วิญญาณแห่งป่าหยกที่เปลี่ยนการพิมพ์ให้เป็นความสงบ 20 เสียง ทั้งสัมผัสธรรมชาติและเสียงดนตรี อยู่ในที่เงียบ ๆ แห่งเดียวสำหรับการพิมพ์ของคุณ',
+      lead: 'รู้จักมาสคอตคีย์แคปที่เปลี่ยนการพิมพ์ให้เป็นความสงบ 36 เสียง ทั้งสัมผัสธรรมชาติและเสียงดนตรี อยู่ในที่เงียบ ๆ แห่งเดียวสำหรับการพิมพ์ของคุณ',
       dl: 'ดาวน์โหลดเลย', more: 'ดูว่าอัปเดตอะไรบ้าง',
       m1: 'ฟรีตลอดไป', m2: 'macOS 14 ขึ้นไป', m3: 'Apple silicon', m4: 'ทำงานในเครื่อง 100%',
       scroll: 'เลื่อนเพื่อหมุน MacBook',
-      macAria: 'MacBook Pro 14 นิ้ว M5 แบบ 3D แบบโต้ตอบ แสดง Klaw v3.1.0 หน้าเล่นเสียง Matcha Linear พร้อม Koke วิญญาณแห่งป่าหยก'
+      macAria: 'MacBook Pro 14 นิ้ว M5 แบบ 3D แบบโต้ตอบ แสดง Klaw v3.2.0 หน้าเล่นเสียง Matcha Linear พร้อมมาสคอตคีย์แคป'
     },
     ui: {
       greeting: 'สวัสดีตอนเย็น', matcha: 'Matcha Linear', tabPlay: 'เล่น', tabSounds: 'เสียง', tabSettings: 'ตั้งค่า', tabTune: 'ปรับเสียง',
       keyboardMeta: 'คีย์บอร์ด · 22 ปุ่ม', preview: 'ฟังตัวอย่าง', touchKeys: 'ลองกดปุ่มดู', live: 'เล่นอยู่', typing: 'เริ่มพิมพ์ตรงนี้…',
-      libraryTitle: 'คลังเสียง', voices: '20 เสียง', all: 'ทั้งหมด', keyboards: 'คีย์บอร์ด', mouse: 'เมาส์', nature: 'ธรรมชาติ', instruments: 'เครื่องดนตรี',
+      libraryTitle: 'คลังเสียง', voices: '36 เสียง', all: 'ทั้งหมด', keyboards: 'คีย์บอร์ด', mouse: 'เมาส์', nature: 'ธรรมชาติ', instruments: 'เครื่องดนตรี',
       tuneKicker: 'กำลังเล่น', volume: 'ความดัง', tone: 'โทนเสียง', deep: 'ทุ้ม', bright: 'ใส',
       layersTitle: 'เติมบรรยากาศรอบตัว', layersBadge: 'มิกซ์สด',
       layerMouse: 'คลิกและล้อเมาส์', layerRain: 'เสียงฝน', layerStream: 'เสียงลำธาร', layerWind: 'เสียงสายลม',
@@ -102,7 +102,7 @@
     f1: {
       kicker: '01 · คลังเสียง', title: 'ทุกปุ่มมีเสียงของตัวเอง',
       body: 'คีย์บอร์ด 10 แบบ ตั้งแต่ Matcha Linear ถึง Sumi Ink เมาส์ Kumo Click ธรรมชาติ 4 อารมณ์ และเครื่องดนตรีอีก 5 ชิ้น อยู่แค่คลิกเดียว',
-      chip: '20 เสียง · 5 หมวด'
+      chip: '36 เสียง · 5 หมวด'
     },
     f2: {
       kicker: '02 · ปรับและผสมเสียง', title: 'จัดบรรยากาศให้เป็นของคุณ',
@@ -115,13 +115,13 @@
       chip: 'เงียบอัตโนมัติ · เมนูบาร์ · 4 ภาษา'
     },
     cta: {
-      eyebrow: 'Koke Edition · เวอร์ชัน 3.1.0',
+      eyebrow: 'เวอร์ชัน 3.2.0',
       titleA: 'เติมความสงบ', titleB: 'ให้คีย์บอร์ดของคุณ',
       lead: 'ฟรี โอเพนซอร์ส และเป็นของคุณทั้งหมด ไม่ต้องมีบัญชี ไม่มีค่าสมาชิก ไม่ต้องใช้คลาวด์',
       priceLabel: 'ราคา', price: 'ฟรี', priceNote: 'ฟรีตลอดไป ไม่ต้องสมัครบัญชี',
       dl: 'ดาวน์โหลดสำหรับ macOS', github: 'ดูซอร์สโค้ดบน GitHub',
-      includes: 'มีอะไรใน Koke Edition',
-      i1: '20 เสียงพร้อมเลเยอร์เมาส์', i2: 'บรรยากาศฝน ลำธาร และสายลม', i3: 'เงียบอัตโนมัติระหว่างมีสาย', i4: 'ธีมวาชิสว่างและซูมิมืด', i5: 'ไทย อังกฤษ ญี่ปุ่น และจีน'
+      includes: 'มีอะไรใน Klaw 3.2',
+      i1: '36 เสียง และชุดเมาส์แยก', i2: 'บรรยากาศฝน ลำธาร และสายลม', i3: 'เงียบอัตโนมัติระหว่างมีสาย', i4: 'ธีมวาชิสว่างและซูมิมืด', i5: 'ไทย อังกฤษ ญี่ปุ่น และจีน'
     },
     install: {
       eyebrow: 'เริ่มต้นใช้งาน', title: 'พร้อมใช้บน Mac ในหนึ่งนาที', step1: 'ขั้นที่ 01', step2: 'ขั้นที่ 02', step3: 'ขั้นที่ 03',
@@ -140,23 +140,23 @@
 
   var JA = {
     meta: {
-      title: 'Klaw 苔 — Koke Edition v3.1.0 | macOSのためのASMRキーボードサウンド',
-      desc: '苔の精霊 Koke が、タイピングを静けさに変える。キーボード、マウス、自然、楽器の20の音。macOS向けに無料、すべて端末内でオフライン動作。'
+      title: 'Klaw v3.2.0 | macOSのためのASMRキーボードサウンド',
+      desc: 'キーキャップのマスコットが、タイピングを静けさに変える。キーボード、マウス、自然、楽器の36の音。macOS向けに無料、すべて端末内でオフライン動作。'
     },
     nav: { skip: '本文へスキップ', primary: 'メインメニュー', story: 'ストーリー', sounds: 'サウンド', install: 'インストール', download: 'ダウンロード', home: 'Klaw ホーム', langAria: '言語を選ぶ' },
     hero: {
-      badgeNew: 'インタラクティブ3D', badgeVer: 'v3.1.0 · Koke Edition',
+      badgeNew: 'インタラクティブ3D', badgeVer: 'v3.2.0',
       titleA: '静かな儀式を', titleB: 'ひと打ちごとに。',
-      lead: '苔の森の精霊 Koke が、タイピングを穏やかな時間に変えます。触り心地のいいキーボード、自然、楽器の20の音。静かに打てる場所は、ここにあります。',
+      lead: 'キーキャップのマスコットが、タイピングを穏やかな時間に変えます。触り心地のいいキーボード、自然、楽器の36の音。静かに打てる場所は、ここにあります。',
       dl: '今すぐダウンロード', more: '新しくなったこと',
       m1: 'ずっと無料', m2: 'macOS 14以降', m3: 'Apple silicon', m4: '100%端末内で',
       scroll: 'スクロールしてMacBookを回転',
-      macAria: 'Klaw v3.1.0のプレイ画面とKokeを映す、インタラクティブ3DのMacBook Pro 14インチ M5。'
+      macAria: 'Klaw v3.2.0のプレイ画面とキーキャップのマスコットを映す、インタラクティブ3DのMacBook Pro 14インチ M5。'
     },
     ui: {
       greeting: 'こんばんは', matcha: 'Matcha Linear', tabPlay: '再生', tabSounds: 'サウンド', tabSettings: '設定', tabTune: 'チューニング',
       keyboardMeta: 'キーボード · 22キー', preview: '試聴する', touchKeys: 'キーを試す', live: 'ライブ', typing: 'ここに入力してみて…',
-      libraryTitle: 'サウンドライブラリ', voices: '20の音', all: 'すべて', keyboards: 'キーボード', mouse: 'マウス', nature: '自然', instruments: '楽器',
+      libraryTitle: 'サウンドライブラリ', voices: '36の音', all: 'すべて', keyboards: 'キーボード', mouse: 'マウス', nature: '自然', instruments: '楽器',
       tuneKicker: '再生中', volume: '音量', tone: '音色', deep: '深く', bright: '明るく',
       layersTitle: '部屋の空気を重ねる', layersBadge: 'ライブミックス',
       layerMouse: 'クリックとスクロール', layerRain: '雨の環境音', layerStream: '小川の環境音', layerWind: '風の環境音',
@@ -170,7 +170,7 @@
     f1: {
       kicker: '01 · サウンドライブラリ', title: 'すべてのキーに、声を。',
       body: 'Matcha Linear や Sumi Ink など、10種類のキーボード。マウスには Kumo Click。4つの自然の気配と5つの楽器が、ワンクリックで呼び出せます。',
-      chip: '20の音 · 5カテゴリー'
+      chip: '36の音 · 5カテゴリー'
     },
     f2: {
       kicker: '02 · 調律とレイヤー', title: '部屋の空気を、自分好みに。',
@@ -183,13 +183,13 @@
       chip: '自動クワイエット · 4言語'
     },
     cta: {
-      eyebrow: 'Koke Edition · バージョン 3.1.0',
+      eyebrow: 'バージョン 3.2.0',
       titleA: '静けさを、', titleB: 'キーボードにも。',
       lead: '無料で、オープンソース。あなたのものです。アカウントも、サブスクリプションも、クラウドも不要。',
       priceLabel: '価格', price: '無料', priceNote: 'ずっと無料。アカウント不要。',
       dl: 'macOS版をダウンロード', github: 'GitHubでソースを見る',
-      includes: 'Koke Edition の内容',
-      i1: '20の音とマウスレイヤー', i2: '雨・小川・風の環境音', i3: '通話中の自動クワイエット', i4: '和紙ライトと墨ダークのテーマ', i5: '日本語・英語・タイ語・中国語'
+      includes: 'Klaw 3.2 の内容',
+      i1: '36の音とマウスレイヤー', i2: '雨・小川・風の環境音', i3: '通話中の自動クワイエット', i4: '和紙ライトと墨ダークのテーマ', i5: '日本語・英語・タイ語・中国語'
     },
     install: {
       eyebrow: 'はじめかた', title: '1分で、Macに。', step1: 'ステップ 01', step2: 'ステップ 02', step3: 'ステップ 03',
@@ -208,23 +208,23 @@
 
   var ZH = {
     meta: {
-      title: 'Klaw 苔 — Koke Edition v3.1.0 | 为 macOS 打造的 ASMR 键盘声音',
-      desc: '认识苔玉精灵 Koke，让每一次敲击都变得安静。20 种键盘、鼠标、自然与乐器声音。免费下载，专为 macOS，全程离线运行。'
+      title: 'Klaw v3.2.0 | 为 macOS 打造的 ASMR 键盘声音',
+      desc: '认识键帽吉祥物，让每一次敲击都变得安静。36 种键盘、鼠标、自然与乐器声音。免费下载，专为 macOS，全程离线运行。'
     },
     nav: { skip: '跳到正文', primary: '主导航', story: '故事', sounds: '声音', install: '安装', download: '下载', home: 'Klaw 主页', langAria: '选择语言' },
     hero: {
-      badgeNew: '互动 3D', badgeVer: 'v3.1.0 · Koke Edition',
+      badgeNew: '互动 3D', badgeVer: 'v3.2.0',
       titleA: '一场小小的仪式', titleB: '就在每次敲击里。',
-      lead: '认识 Koke，一位把打字变成静心的苔玉森林精灵。二十种触感、自然与乐器声音，一处安静的输入天地。',
+      lead: '认识键帽吉祥物，它把打字变成静心。三十四种触感、自然与乐器声音，一处安静的输入天地。',
       dl: '立即下载', more: '看看新变化',
       m1: '永久免费', m2: 'macOS 14 及以上', m3: 'Apple silicon', m4: '100% 本机运行',
       scroll: '滚动旋转 MacBook',
-      macAria: '可交互的 3D MacBook Pro 14 英寸 M5，正在显示 Klaw v3.1.0 播放页面、Matcha Linear 和 Koke。'
+      macAria: '可交互的 3D MacBook Pro 14 英寸 M5，正在显示 Klaw v3.2.0 播放页面、Matcha Linear 和键帽吉祥物。'
     },
     ui: {
       greeting: '晚上好', matcha: 'Matcha Linear', tabPlay: '播放', tabSounds: '声音', tabSettings: '设置', tabTune: '调音',
       keyboardMeta: '键盘 · 22 键', preview: '试听', touchKeys: '试着按一下', live: '实时', typing: '在这里输入…',
-      libraryTitle: '声音库', voices: '20 种声音', all: '全部', keyboards: '键盘', mouse: '鼠标', nature: '自然', instruments: '乐器',
+      libraryTitle: '声音库', voices: '36 种声音', all: '全部', keyboards: '键盘', mouse: '鼠标', nature: '自然', instruments: '乐器',
       tuneKicker: '正在播放', volume: '音量', tone: '音色', deep: '低沉', bright: '明亮',
       layersTitle: '叠加你的氛围', layersBadge: '实时混音',
       layerMouse: '点击与滚轮', layerRain: '雨声环境音', layerStream: '溪流环境音', layerWind: '微风环境音',
@@ -238,7 +238,7 @@
     f1: {
       kicker: '01 · 声音库', title: '每个按键，都有声音。',
       body: '十款键盘，从 Matcha Linear 到 Sumi Ink。鼠标也有 Kumo Click。四种自然气息与五件乐器，一键即得。',
-      chip: '20 种声音 · 5 大分类'
+      chip: '36 种声音 · 5 大分类'
     },
     f2: {
       kicker: '02 · 调音与叠加', title: '调出喜欢的氛围。',
@@ -251,13 +251,13 @@
       chip: '自动安静 · 菜单栏 · 4 种语言'
     },
     cta: {
-      eyebrow: 'Koke Edition · 版本 3.1.0',
+      eyebrow: '版本 3.2.0',
       titleA: '把一份宁静', titleB: '带进你的键盘。',
       lead: '免费、开源，完全属于你。无需账号，没有订阅，也不上传云端。',
       priceLabel: '价格', price: '免费', priceNote: '永久免费，无需账号。',
       dl: '下载 macOS 版', github: '在 GitHub 查看源码',
-      includes: 'Koke Edition 包含',
-      i1: '20 种声音与鼠标图层', i2: '雨、溪流与微风环境音', i3: '通话时自动安静', i4: '和纸浅色与墨色深色主题', i5: '中文、英文、日文与泰文'
+      includes: 'Klaw 3.2 包含',
+      i1: '36 种声音与鼠标图层', i2: '雨、溪流与微风环境音', i3: '通话时自动安静', i4: '和纸浅色与墨色深色主题', i5: '中文、英文、日文与泰文'
     },
     install: {
       eyebrow: '开始使用', title: '一分钟，在你的 Mac 上安家。', step1: '步骤 01', step2: '步骤 02', step3: '步骤 03',

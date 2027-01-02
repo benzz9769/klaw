@@ -10,7 +10,10 @@ enum KeyKind: String, CaseIterable, Codable {
     case letter, space, enter, backspace, modifier, punct
 }
 enum KeyAction: String { case press, release }
-enum MouseKind { case click, wheel }
+enum MouseKind: String {
+    case left, right, other, wheelUp, wheelDown
+    var isWheel: Bool { self == .wheelUp || self == .wheelDown }
+}
 
 struct PackDef: Codable {
     let id: String
@@ -46,28 +49,64 @@ final class SoundEngine {
         PackDef(id: "shamisen", name: "Shamisen", category: "instrument", icon: "shamisen"),
         PackDef(id: "fue", name: "Fue", category: "instrument", icon: "fue"),
         PackDef(id: "taiko", name: "Taiko", category: "instrument", icon: "taiko"),
-        PackDef(id: "suzu", name: "Suzu", category: "instrument", icon: "suzu")
+        PackDef(id: "suzu", name: "Suzu", category: "instrument", icon: "suzu"),
+        // v3.2 premium keyboards and instruments
+        PackDef(id: "walnut_tactile", name: "Walnut Tactile", category: "keyboard", icon: "tactile"),
+        PackDef(id: "ivory_marbly", name: "Ivory Marbly", category: "keyboard", icon: "cream"),
+        PackDef(id: "aluminium_clack", name: "Aluminium Clack", category: "keyboard", icon: "spark"),
+        PackDef(id: "gasket_velvet", name: "Gasket Velvet", category: "keyboard", icon: "moon"),
+        PackDef(id: "hall_effect", name: "Hall Effect", category: "keyboard", icon: "ripple"),
+        PackDef(id: "upright_piano", name: "Upright Piano", category: "instrument", icon: "note"),
+        PackDef(id: "nylon_guitar", name: "Nylon Guitar", category: "instrument", icon: "koto"),
+        PackDef(id: "ranad_ek", name: "Ranad Ek", category: "instrument", icon: "taiko"),
+        // v3.2 mice
+        PackDef(id: "optical_snap", name: "Optical Snap", category: "mouse", icon: "mouse"),
+        PackDef(id: "mechanical_crisp", name: "Mechanical Crisp", category: "mouse", icon: "mouse"),
+        PackDef(id: "heavy_alloy", name: "Heavy Alloy", category: "mouse", icon: "mouse"),
+        PackDef(id: "night_stealth", name: "Night Stealth", category: "mouse", icon: "mouse"),
+        PackDef(id: "arcade_pulse", name: "Arcade Pulse", category: "mouse", icon: "mouse"),
+        PackDef(id: "kalimba_tap", name: "Kalimba Tap", category: "mouse", icon: "suzu"),
+        PackDef(id: "marimba_pop", name: "Marimba Pop", category: "mouse", icon: "taiko"),
+        PackDef(id: "glass_harp_bells", name: "Glass Harp Bells", category: "mouse", icon: "spark")
     ]
 
     static let mainPackIds: [String] = [
         "creamy_thock","cherry_blue","brown_tactile","topre_depth","silent_cream",
         "matcha_linear","sakura_clicky","sumi_ink","take_bamboo","washi_origami",
         "ame_rain","kawa_stream","kaze_wind","yuki_snow",
-        "koto","shamisen","fue","taiko","suzu"
+        "koto","shamisen","fue","taiko","suzu",
+        "walnut_tactile","ivory_marbly","aluminium_clack","gasket_velvet","hall_effect",
+        "upright_piano","nylon_guitar","ranad_ek"
     ]
 
+    static let mousePackIds: [String] = [
+        "kumo_click","optical_snap","mechanical_crisp","heavy_alloy","night_stealth",
+        "arcade_pulse","kalimba_tap","marimba_pop","glass_harp_bells"
+    ]
+
+    static let pitchedPackIds: Set<String> = ["upright_piano", "nylon_guitar", "ranad_ek", "koto", "shamisen", "fue", "taiko", "suzu"]
+
     private let engine = AVAudioEngine()
-    private let submix = AVAudioMixerNode()
+    private let keyboardMixer = AVAudioMixerNode()
+    private let mouseMixer = AVAudioMixerNode()
+    private let cutsceneMixer = AVAudioMixerNode()
+    private let masterMixer = AVAudioMixerNode()
     private let eq = AVAudioUnitEQ(numberOfBands: 2)
-    private var players: [AVAudioPlayerNode] = []
-    private let playerCount = 24
-    private var playerIndex = 0
+    private var keyboardPlayers: [AVAudioPlayerNode] = []
+    private var mousePlayers: [AVAudioPlayerNode] = []
+    private var cutscenePlayers: [AVAudioPlayerNode] = []
+    private var keyboardIndex = 0
+    private var mouseIndex = 0
+    private var cutsceneIndex = 0
     private var buffers: [String: [AVAudioPCMBuffer]] = [:] // key like "letter_press"
     private var mouseBuffers: [String: [AVAudioPCMBuffer]] = [:]
+    private var ranadBuffers: [String: AVAudioPCMBuffer] = [:]
     private var letterPressCursor = 0
     private var letterReleaseCursor = 0
-    private var clickCursor = 0
-    private var wheelCursor = 0
+    private var mouseCursors: [String: Int] = [:]
+    private var lastMouseKey: String = ""
+    var windowVisible = true
+    private(set) var cutsceneActive = false
     private let queue = DispatchQueue(label: "app.klaw.audio", qos: .userInteractive)
     private let ambienceQueue = DispatchQueue(label: "app.klaw.ambience", qos: .utility)
     private var connectedFormat: AVAudioFormat?
@@ -81,16 +120,22 @@ final class SoundEngine {
     private var lastWheelTime: CFTimeInterval = 0
 
     private(set) var selectedPackId: String
-    var volume: Double { didSet { UserDefaults.standard.set(volume, forKey: "volume"); engine.mainMixerNode.outputVolume = Float(volume) } }
+    private(set) var selectedMousePackId: String
+    var volume: Double { didSet { UserDefaults.standard.set(volume, forKey: "volume"); keyboardMixer.outputVolume = Float(volume) } }
     var tone: Double { didSet { UserDefaults.standard.set(tone, forKey: "tone"); applyTone() } } // -1 deep ... +1 bright
     var globalListenEnabled: Bool { didSet { UserDefaults.standard.set(globalListenEnabled, forKey: "globalListenEnabled") } }
     var playRepeatOnHold: Bool { didSet { UserDefaults.standard.set(playRepeatOnHold, forKey: "playRepeatOnHold") } }
     var playSpecialKeys: Bool { didSet { UserDefaults.standard.set(playSpecialKeys, forKey: "playSpecialKeys") } }
     var playReleaseSounds: Bool { didSet { UserDefaults.standard.set(playReleaseSounds, forKey: "playReleaseSounds") } }
     var mouseSoundEnabled: Bool { didSet { UserDefaults.standard.set(mouseSoundEnabled, forKey: "mouseSoundEnabled") } }
-    var mouseVolume: Double { didSet { UserDefaults.standard.set(mouseVolume, forKey: "mouseVolume") } }
+    var mouseVolume: Double { didSet { UserDefaults.standard.set(mouseVolume, forKey: "mouseVolume"); mouseMixer.outputVolume = Float(mouseVolume) } }
     var autoQuietInCalls: Bool { didSet { UserDefaults.standard.set(autoQuietInCalls, forKey: "autoQuietInCalls"); refreshCallState(); syncAmbience() } }
-    var muted: Bool { didSet { UserDefaults.standard.set(muted, forKey: "muted"); syncAmbience() } }
+    var muted: Bool { didSet { UserDefaults.standard.set(muted, forKey: "muted"); syncAmbience(); if muted { CutscenePlayer.shared.skip() } } }
+    var ranadCutsceneEnabled: Bool { didSet { UserDefaults.standard.set(ranadCutsceneEnabled, forKey: "ranadCutsceneEnabled") } }
+    var ranadVoiceEnabled: Bool { didSet { UserDefaults.standard.set(ranadVoiceEnabled, forKey: "ranadVoiceEnabled") } }
+    var effectLevel: Double { didSet { UserDefaults.standard.set(effectLevel, forKey: "effectLevel") } }
+    private var mouseLoadToken = 0
+    private var savedAmbienceVolume: Double = 0.4
     var ambienceScene: String { didSet { UserDefaults.standard.set(ambienceScene, forKey: "ambienceScene"); syncAmbience() } }
     var ambienceVolume: Double { didSet { UserDefaults.standard.set(ambienceVolume, forKey: "ambienceVolume"); syncAmbience() } }
     private(set) var callActive: Bool = false
@@ -100,13 +145,16 @@ final class SoundEngine {
     var onPulse: ((String, String, String) -> Void)? // (label, kind, action)
     var onStateChange: (() -> Void)?
 
-    var isQuiet: Bool { muted || (autoQuietInCalls && callActive) }
+    var isQuiet: Bool { muted || (autoQuietInCalls && callActive) || cutsceneActive }
 
     init() {
         let d = UserDefaults.standard
         var saved = d.string(forKey: "selectedPackId") ?? "creamy_thock"
         if !Self.mainPackIds.contains(saved) { saved = "creamy_thock" }
         selectedPackId = saved
+        var savedMouse = d.string(forKey: "selectedMousePackId") ?? "kumo_click"
+        if !Self.mousePackIds.contains(savedMouse) { savedMouse = "kumo_click" }
+        selectedMousePackId = savedMouse
         volume = d.object(forKey: "volume") as? Double ?? 0.72
         tone = d.object(forKey: "tone") as? Double ?? 0.0
         globalListenEnabled = d.object(forKey: "globalListenEnabled") as? Bool ?? true
@@ -114,27 +162,54 @@ final class SoundEngine {
         playSpecialKeys = d.object(forKey: "playSpecialKeys") as? Bool ?? true
         playReleaseSounds = d.object(forKey: "playReleaseSounds") as? Bool ?? true
         mouseSoundEnabled = d.object(forKey: "mouseSoundEnabled") as? Bool ?? true
-        mouseVolume = d.object(forKey: "mouseVolume") as? Double ?? 1.0
+        let storedMouse = d.object(forKey: "mouseVolume") as? Double ?? 1.0
+        if d.object(forKey: "mouseVolumeMigratedV32") == nil, d.object(forKey: "volume") != nil {
+            // v3.1 multiplied mouse samples by master volume and mouse volume.
+            mouseVolume = max(0, min(1, volume * storedMouse))
+            d.set(true, forKey: "mouseVolumeMigratedV32")
+        } else {
+            mouseVolume = d.object(forKey: "mouseVolumeMigratedV32") == nil ? 0.85 : storedMouse
+            if d.object(forKey: "mouseVolumeMigratedV32") == nil { d.set(true, forKey: "mouseVolumeMigratedV32") }
+        }
         autoQuietInCalls = d.object(forKey: "autoQuietInCalls") as? Bool ?? true
         muted = d.object(forKey: "muted") as? Bool ?? false
+        ranadCutsceneEnabled = d.object(forKey: "ranadCutsceneEnabled") as? Bool ?? true
+        ranadVoiceEnabled = d.object(forKey: "ranadVoiceEnabled") as? Bool ?? true
+        effectLevel = d.object(forKey: "effectLevel") as? Double ?? 0.8
         let savedScene = d.string(forKey: "ambienceScene") ?? "none"
         ambienceScene = ["rain","stream","wind"].contains(savedScene) ? savedScene : "none"
         ambienceVolume = d.object(forKey: "ambienceVolume") as? Double ?? 0.4
         setupEngine()
         loadPack(saved)
-        loadMouseSounds()
+        loadMousePack(savedMouse)
         startCallTimer()
+        CutscenePlayer.shared.onEvent = { [weak self] payload in
+            self?.handleCutsceneEvent(payload)
+        }
     }
 
     var currentPack: PackDef { packs.first(where: {$0.id == selectedPackId}) ?? packs[0] }
 
     private func setupEngine() {
-        for _ in 0..<playerCount {
+        for _ in 0..<16 {
             let p = AVAudioPlayerNode()
             engine.attach(p)
-            players.append(p)
+            keyboardPlayers.append(p)
         }
-        engine.attach(submix)
+        for _ in 0..<8 {
+            let p = AVAudioPlayerNode()
+            engine.attach(p)
+            mousePlayers.append(p)
+        }
+        for _ in 0..<6 {
+            let p = AVAudioPlayerNode()
+            engine.attach(p)
+            cutscenePlayers.append(p)
+        }
+        engine.attach(keyboardMixer)
+        engine.attach(mouseMixer)
+        engine.attach(cutsceneMixer)
+        engine.attach(masterMixer)
         engine.attach(eq)
         eq.bands[0].filterType = .lowShelf
         eq.bands[0].frequency = 160
@@ -146,7 +221,11 @@ final class SoundEngine {
         eq.bands[1].bypass = false
         eq.globalGain = 0
         applyTone()
-        engine.mainMixerNode.outputVolume = Float(volume)
+        keyboardMixer.outputVolume = Float(volume)
+        mouseMixer.outputVolume = Float(mouseVolume)
+        cutsceneMixer.outputVolume = 1
+        masterMixer.outputVolume = 1
+        engine.mainMixerNode.outputVolume = 1
     }
 
     private func applyTone() {
@@ -158,14 +237,22 @@ final class SoundEngine {
     private func ensureConnected(format: AVAudioFormat) {
         if let f = connectedFormat, eqConnected, engine.isRunning, f.sampleRate == format.sampleRate && f.channelCount == format.channelCount && f.commonFormat == format.commonFormat { return }
         if engine.isRunning { engine.stop() }
-        for p in players { engine.disconnectNodeOutput(p) }
+        for p in keyboardPlayers + mousePlayers + cutscenePlayers { engine.disconnectNodeOutput(p) }
         if eqConnected {
-            engine.disconnectNodeOutput(submix)
+            engine.disconnectNodeOutput(keyboardMixer)
+            engine.disconnectNodeOutput(mouseMixer)
+            engine.disconnectNodeOutput(cutsceneMixer)
             engine.disconnectNodeOutput(eq)
+            engine.disconnectNodeOutput(masterMixer)
         }
-        for p in players { engine.connect(p, to: submix, format: format) }
-        engine.connect(submix, to: eq, format: format)
-        engine.connect(eq, to: engine.mainMixerNode, format: format)
+        for p in keyboardPlayers { engine.connect(p, to: keyboardMixer, format: format) }
+        for p in mousePlayers { engine.connect(p, to: mouseMixer, format: format) }
+        for p in cutscenePlayers { engine.connect(p, to: cutsceneMixer, format: format) }
+        engine.connect(keyboardMixer, to: eq, format: format)
+        engine.connect(eq, to: masterMixer, format: format)
+        engine.connect(mouseMixer, to: masterMixer, format: format)
+        engine.connect(cutsceneMixer, to: masterMixer, format: format)
+        engine.connect(masterMixer, to: engine.mainMixerNode, format: format)
         connectedFormat = format
         eqConnected = true
         engine.prepare()
@@ -178,6 +265,8 @@ final class SoundEngine {
         UserDefaults.standard.set(id, forKey: "selectedPackId")
         loadPack(id, previewAfterLoad: previewAfterLoad)
     }
+
+    static func soundsBaseURLForCutscene() -> URL { soundsBaseURL() }
 
     private static func soundsBaseURL() -> URL {
         if let res = Bundle.main.resourceURL {
@@ -210,7 +299,7 @@ final class SoundEngine {
         var count = 0
         let fm = FileManager.default
         guard let items = try? fm.contentsOfDirectory(at: base, includingPropertiesForKeys: nil) else { return (result, 0) }
-        let wavs = items.filter { $0.pathExtension.lowercased() == "wav" }
+        let wavs = items.filter { ["wav", "caf", "m4a"].contains($0.pathExtension.lowercased()) }
         var groups: [String: [URL]] = [:]
         for url in wavs {
             let name = url.deletingPathExtension().lastPathComponent
@@ -244,6 +333,12 @@ final class SoundEngine {
                 guard let self = self, self.loadToken == token else { return }
                 if let fmt = fmt { self.ensureConnected(format: fmt) }
                 self.buffers = newBuffers
+                self.ranadBuffers = [:]
+                if id == "ranad_ek" {
+                    for (key, arr) in newBuffers where key.hasPrefix("note_") {
+                        if let first = arr.first { self.ranadBuffers[key] = first }
+                    }
+                }
                 self.currentPackKeyCount = count
                 if previewAfterLoad { self.previewCurrentPack() }
                 self.onStateChange?()
@@ -251,15 +346,28 @@ final class SoundEngine {
         }
     }
 
-    private func loadMouseSounds() {
-        let base = Self.soundsBaseURL().appendingPathComponent("kumo_click")
+    func setMousePack(_ id: String, previewAfterLoad: Bool = false) {
+        guard Self.mousePackIds.contains(id) else { return }
+        selectedMousePackId = id
+        UserDefaults.standard.set(id, forKey: "selectedMousePackId")
+        mouseSoundEnabled = true
+        loadMousePack(id, previewAfterLoad: previewAfterLoad)
+    }
+
+    private func loadMousePack(_ id: String, previewAfterLoad: Bool = false) {
+        mouseLoadToken += 1
+        let token = mouseLoadToken
+        let base = Self.soundsBaseURL().appendingPathComponent(id)
         queue.async { [weak self] in
             let (newBuffers, _) = Self.decodeFolder(base)
             let fmt = newBuffers.values.compactMap { $0.first?.format }.first
             DispatchQueue.main.async {
-                guard let self = self else { return }
+                guard let self = self, self.mouseLoadToken == token else { return }
                 if let fmt = fmt, self.connectedFormat == nil { self.ensureConnected(format: fmt) }
                 self.mouseBuffers = newBuffers
+                self.mouseCursors = [:]
+                if previewAfterLoad { self.previewMouse() }
+                self.onStateChange?()
             }
         }
     }
@@ -278,6 +386,10 @@ final class SoundEngine {
             callClearWork = nil
             if !callActive {
                 callActive = true
+                if CutscenePlayer.shared.isPlaying {
+                    CutscenePlayer.shared.stop(notify: true)
+                    endCutscene(markSeen: false)
+                }
                 syncAmbience()
                 onStateChange?()
             }
@@ -337,7 +449,7 @@ final class SoundEngine {
         }
     }
 
-    func play(kind: KeyKind, action: KeyAction, label: String) {
+    func play(kind: KeyKind, action: KeyAction, label: String, keyCode: UInt16? = nil) {
         if isQuiet { return }
         if !playSpecialKeys && kind == .modifier { return }
         if action == .release && !playReleaseSounds { return }
@@ -348,58 +460,172 @@ final class SoundEngine {
         DispatchQueue.main.async { [weak self] in self?.onPulse?(l, kindStr, actionStr) }
         queue.async { [weak self] in
             guard let self = self else { return }
-            let key = "\(kindStr)_\(actionStr)"
-            guard let arr = self.buffers[key], !arr.isEmpty else { return }
-            let buf: AVAudioPCMBuffer
-            if kind == .letter {
-                if action == .press { buf = arr[self.letterPressCursor % arr.count]; self.letterPressCursor += 1 }
-                else { buf = arr[self.letterReleaseCursor % arr.count]; self.letterReleaseCursor += 1 }
+            let buf: AVAudioPCMBuffer?
+            if self.selectedPackId == "ranad_ek", action == .press, kind == .letter, let code = keyCode {
+                let bar = Self.ranadBar(for: code)
+                let key = String(format: "note_%02d_soft", bar)
+                buf = self.ranadBuffers[key] ?? self.buffers["letter_press"]?.first
+            } else if Self.pitchedPackIds.contains(self.selectedPackId), kind == .letter, let arr = self.buffers["letter_\(actionStr)"], !arr.isEmpty, let code = keyCode {
+                buf = arr[Self.noteIndex(for: code) % arr.count]
             } else {
-                buf = arr[0]
+                let key = "\(kindStr)_\(actionStr)"
+                guard let arr = self.buffers[key], !arr.isEmpty else { return }
+                if kind == .letter {
+                    if action == .press { buf = arr[self.letterPressCursor % arr.count]; self.letterPressCursor += 1 }
+                    else { buf = arr[self.letterReleaseCursor % arr.count]; self.letterReleaseCursor += 1 }
+                } else {
+                    buf = arr[0]
+                }
             }
-            DispatchQueue.main.async { self.schedule(buf: buf, volume: 1) }
+            guard let buf else { return }
+            DispatchQueue.main.async { self.schedule(buf: buf, bus: .keyboard, volume: 1) }
         }
     }
 
-    func playMouse(_ kind: MouseKind) {
+    func playMouse(_ kind: MouseKind, action: KeyAction = .press) {
         guard mouseSoundEnabled, !isQuiet else { return }
+        if action == .release && !playReleaseSounds { return }
         let now = CFAbsoluteTimeGetCurrent()
-        if kind == .click {
+        if kind.isWheel {
+            if now - lastWheelTime < 0.045 { return }
+            lastWheelTime = now
+        } else if action == .press {
             if now - lastMouseClickTime < 0.03 { return }
             lastMouseClickTime = now
             totalMouseCount += 1
-        } else {
-            if now - lastWheelTime < 0.045 { return }
-            lastWheelTime = now
         }
-        let label = (kind == .click) ? "Click" : "Wheel"
-        DispatchQueue.main.async { [weak self] in self?.onPulse?(label, "mouse", "press") }
+        let label = kind.isWheel ? "Wheel" : (kind == .right || kind == .other ? "Right" : "Click")
+        DispatchQueue.main.async { [weak self] in self?.onPulse?(label, "mouse", action.rawValue) }
         queue.async { [weak self] in
             guard let self = self else { return }
-            let key = (kind == .click) ? "mouse_press" : "mouse_wheel"
-            guard let arr = self.mouseBuffers[key], !arr.isEmpty else { return }
-            let buf: AVAudioPCMBuffer
-            if kind == .click {
-                buf = arr[self.clickCursor % arr.count]; self.clickCursor += 1
-            } else {
-                buf = arr[self.wheelCursor % arr.count]; self.wheelCursor += 1
-            }
-            let mouseGain = Float(max(0, min(1, self.mouseVolume)))
-            DispatchQueue.main.async { self.schedule(buf: buf, volume: mouseGain) }
+            let keys = Self.mouseKeys(kind: kind, action: action)
+            guard let key = keys.first(where: { (self.mouseBuffers[$0]?.isEmpty == false) }),
+                  let arr = self.mouseBuffers[key], !arr.isEmpty else { return }
+            let cursor = self.mouseCursors[key] ?? 0
+            var pick = cursor % arr.count
+            if arr.count > 1 && key == self.lastMouseKey { pick = (pick + 1) % arr.count }
+            self.mouseCursors[key] = cursor + 1
+            self.lastMouseKey = key
+            let gain: Float = (kind == .other) ? 0.72 : 1
+            let buf = arr[pick]
+            DispatchQueue.main.async { self.schedule(buf: buf, bus: .mouse, volume: gain) }
         }
     }
 
-    private func schedule(buf: AVAudioPCMBuffer, volume: Float = 1) {
+    private static func mouseKeys(kind: MouseKind, action: KeyAction) -> [String] {
+        let act = action.rawValue
+        switch kind {
+        case .left: return ["mouse_left_\(act)", "mouse_press", "mouse_left_press"]
+        case .right: return ["mouse_right_\(act)", "mouse_press", "mouse_right_press"]
+        case .other: return ["mouse_right_\(act)", "mouse_press"]
+        case .wheelUp: return ["mouse_wheel_up", "mouse_wheel"]
+        case .wheelDown: return ["mouse_wheel_down", "mouse_wheel"]
+        }
+    }
+
+    private static func noteIndex(for code: UInt16) -> Int {
+        // Physical key position only. The typed character is never stored.
+        let order: [UInt16] = [0,1,2,3,5,4,38,40,37,41,39,42,12,13,14,15,17,16,32,34,31,35,33,30,6,7,8,9,11,45,46,43,47,44]
+        if let idx = order.firstIndex(of: code) { return idx }
+        return Int(code) % 12
+    }
+
+    private static func ranadBar(for code: UInt16) -> Int {
+        return (noteIndex(for: code) % 14) + 1
+    }
+
+    private enum Bus { case keyboard, mouse, cutscene }
+
+    private func schedule(buf: AVAudioPCMBuffer, bus: Bus, volume: Float = 1) {
         guard connectedFormat != nil, eqConnected else { return }
         if !engine.isRunning {
             do { try engine.start() } catch { print("Audio engine not running: \(error)"); return }
         }
-        let node = players[playerIndex % players.count]
-        playerIndex += 1
+        let node: AVAudioPlayerNode
+        switch bus {
+        case .keyboard:
+            node = keyboardPlayers[keyboardIndex % keyboardPlayers.count]
+            keyboardIndex += 1
+        case .mouse:
+            node = mousePlayers[mouseIndex % mousePlayers.count]
+            mouseIndex += 1
+        case .cutscene:
+            node = cutscenePlayers[cutsceneIndex % cutscenePlayers.count]
+            cutsceneIndex += 1
+        }
         node.stop()
         node.volume = max(0, min(1, volume))
         node.scheduleBuffer(buf, at: nil, options: .interrupts, completionHandler: nil)
         if !node.isPlaying { node.play() }
+    }
+
+    func playRanadBar(_ bar: Int, hard: Bool) {
+        let key = String(format: "note_%02d_%@", max(1, min(14, bar)), hard ? "hard" : "soft")
+        guard let buf = ranadBuffers[key] else { return }
+        schedule(buf: buf, bus: .cutscene, volume: 1)
+    }
+
+    func playVoiceTake(_ take: String) {
+        let url = Self.soundsBaseURL().appendingPathComponent("cutscene/voice_\(take).wav")
+        guard let buf = Self.loadBuffer(url: url) else { return }
+        if connectedFormat == nil { ensureConnected(format: buf.format) }
+        schedule(buf: buf, bus: .cutscene, volume: 1)
+    }
+
+    func beginCutscene(replay: Bool) {
+        guard ranadCutsceneEnabled || replay else { return }
+        if isQuiet && !cutsceneActive { return }
+        if muted || (autoQuietInCalls && callActive) { return }
+        if selectedPackId != "ranad_ek" {
+            setPack("ranad_ek", previewAfterLoad: false)
+        }
+        cutsceneActive = true
+        savedAmbienceVolume = ambienceVolume
+        ambiencePlayer?.setVolume(0, fadeDuration: 0.2)
+        CutscenePlayer.shared.start(
+            replay: replay,
+            voiceEnabled: ranadVoiceEnabled,
+            playNote: { [weak self] bar, hard in self?.playRanadBar(bar, hard: hard) },
+            playVoice: { [weak self] take in self?.playVoiceTake(take) }
+        )
+        onStateChange?()
+    }
+
+    func endCutscene(markSeen: Bool = true) {
+        cutsceneActive = false
+        if markSeen { markCutsceneSeen() }
+        ambienceVolume = savedAmbienceVolume
+        syncAmbience()
+        onStateChange?()
+    }
+
+    private func handleCutsceneEvent(_ payload: [String: Any]) {
+        if (payload["phase"] as? String) == "end" {
+            endCutscene(markSeen: true)
+        }
+        onCutscene?(payload)
+    }
+
+    var onCutscene: (([String: Any]) -> Void)?
+
+    private var cutsceneArm: DispatchWorkItem?
+
+    func requestCutsceneIfNeeded(userInitiated: Bool) {
+        guard userInitiated, selectedPackId == "ranad_ek" else { return }
+        let seen = UserDefaults.standard.bool(forKey: "ranadCutsceneSeen")
+        guard !seen, ranadCutsceneEnabled else { return }
+        if muted || (autoQuietInCalls && callActive) { return }
+        cutsceneArm?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self = self, self.selectedPackId == "ranad_ek" else { return }
+            self.beginCutscene(replay: false)
+        }
+        cutsceneArm = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: work)
+    }
+
+    func markCutsceneSeen() {
+        UserDefaults.standard.set(true, forKey: "ranadCutsceneSeen")
     }
 
     func previewCurrentPack() {
@@ -418,7 +644,7 @@ final class SoundEngine {
 
     func previewMouse() {
         if !mouseSoundEnabled { mouseSoundEnabled = true }
-        let seq: [(Double, MouseKind)] = [(0.0,.click),(0.13,.click),(0.28,.wheel),(0.36,.wheel),(0.48,.click)]
+        let seq: [(Double, MouseKind)] = [(0.0,.left),(0.13,.right),(0.28,.wheelUp),(0.36,.wheelDown),(0.48,.left)]
         for (t, kind) in seq {
             DispatchQueue.main.asyncAfter(deadline: .now() + t) { [weak self] in self?.playMouse(kind) }
         }
@@ -431,8 +657,10 @@ final class KeyMonitorManager {
     private var localDown: Any?
     private var localUp: Any?
     private var globalMouseDown: Any?
+    private var globalMouseUp: Any?
     private var globalScroll: Any?
     private var localMouseDown: Any?
+    private var localMouseUp: Any?
     private var localScroll: Any?
     private(set) var accessibilityTrusted: Bool = false
     weak var bridge: Bridge?
@@ -475,9 +703,13 @@ final class KeyMonitorManager {
             globalUp = NSEvent.addGlobalMonitorForEvents(matching: [.keyUp]) { [weak self] event in
                 self?.handle(event: event, action: .release, isGlobal: true)
             }
-            globalMouseDown = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) { _ in
+            globalMouseDown = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) { event in
                 guard SoundEngine.shared.mouseSoundEnabled else { return }
-                SoundEngine.shared.playMouse(.click)
+                SoundEngine.shared.playMouse(Self.mouseKind(event), action: .press)
+            }
+            globalMouseUp = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseUp, .rightMouseUp, .otherMouseUp]) { event in
+                guard SoundEngine.shared.mouseSoundEnabled else { return }
+                SoundEngine.shared.playMouse(Self.mouseKind(event), action: .release)
             }
             globalScroll = NSEvent.addGlobalMonitorForEvents(matching: [.scrollWheel]) { [weak self] event in
                 self?.handleScroll(event)
@@ -486,7 +718,12 @@ final class KeyMonitorManager {
         // Mouse & wheel feedback inside Klaw itself works even without global listening.
         localMouseDown = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]) { event in
             guard SoundEngine.shared.mouseSoundEnabled else { return event }
-            SoundEngine.shared.playMouse(.click)
+            SoundEngine.shared.playMouse(Self.mouseKind(event), action: .press)
+            return event
+        }
+        localMouseUp = NSEvent.addLocalMonitorForEvents(matching: [.leftMouseUp, .rightMouseUp, .otherMouseUp]) { event in
+            guard SoundEngine.shared.mouseSoundEnabled else { return event }
+            SoundEngine.shared.playMouse(Self.mouseKind(event), action: .release)
             return event
         }
         localScroll = NSEvent.addLocalMonitorForEvents(matching: [.scrollWheel]) { [weak self] event in
@@ -497,8 +734,17 @@ final class KeyMonitorManager {
 
     private func handleScroll(_ event: NSEvent) {
         guard SoundEngine.shared.mouseSoundEnabled else { return }
-        if max(abs(event.scrollingDeltaX), abs(event.scrollingDeltaY)) > 0.5 {
-            SoundEngine.shared.playMouse(.wheel)
+        let dy = event.scrollingDeltaY
+        if max(abs(event.scrollingDeltaX), abs(dy)) > 0.5 {
+            SoundEngine.shared.playMouse(dy >= 0 ? .wheelUp : .wheelDown)
+        }
+    }
+
+    private static func mouseKind(_ event: NSEvent) -> MouseKind {
+        switch event.type {
+        case .rightMouseDown, .rightMouseUp: return .right
+        case .otherMouseDown, .otherMouseUp: return .other
+        default: return .left
         }
     }
 
@@ -506,10 +752,12 @@ final class KeyMonitorManager {
         if let g = globalDown { NSEvent.removeMonitor(g); globalDown = nil }
         if let g = globalUp { NSEvent.removeMonitor(g); globalUp = nil }
         if let g = globalMouseDown { NSEvent.removeMonitor(g); globalMouseDown = nil }
+        if let g = globalMouseUp { NSEvent.removeMonitor(g); globalMouseUp = nil }
         if let g = globalScroll { NSEvent.removeMonitor(g); globalScroll = nil }
         if let l = localDown { NSEvent.removeMonitor(l); localDown = nil }
         if let l = localUp { NSEvent.removeMonitor(l); localUp = nil }
         if let l = localMouseDown { NSEvent.removeMonitor(l); localMouseDown = nil }
+        if let l = localMouseUp { NSEvent.removeMonitor(l); localMouseUp = nil }
         if let l = localScroll { NSEvent.removeMonitor(l); localScroll = nil }
     }
 
@@ -527,7 +775,12 @@ final class KeyMonitorManager {
         let chars = event.charactersIgnoringModifiers ?? ""
         let kind = kindFor(code: code, chars: chars)
         if kind == .modifier && !engine.playSpecialKeys { return }
-        engine.play(kind: kind, action: action, label: labelFor(code: code, chars: chars))
+        if code == 53 && CutscenePlayer.shared.isPlaying {
+            CutscenePlayer.shared.skip()
+            SoundEngine.shared.markCutsceneSeen()
+            return
+        }
+        engine.play(kind: kind, action: action, label: labelFor(code: code, chars: chars), keyCode: code)
     }
 
     private func isModifierKeyCode(_ code: UInt16) -> Bool { [54,55,56,57,58,59,60,61,62,63,179].contains(code) }
@@ -587,6 +840,9 @@ final class Bridge: NSObject, WKScriptMessageHandler {
         engine.onStateChange = { [weak self] in
             self?.pushState()
         }
+        engine.onCutscene = { [weak self] payload in
+            self?.send(payload)
+        }
         AppUpdater.shared.onChange = { [weak self] in
             self?.pushState()
         }
@@ -603,18 +859,27 @@ final class Bridge: NSObject, WKScriptMessageHandler {
             let actionStr = body["action"] as? String ?? "press"
             let kind = KeyKind(rawValue: kindStr) ?? .letter
             let action = KeyAction(rawValue: actionStr) ?? .press
-            engine.play(kind: kind, action: action, label: label)
+            let code = (body["keyCode"] as? NSNumber)?.uint16Value
+            engine.play(kind: kind, action: action, label: label, keyCode: code)
         case "setPack":
             if let id = body["id"] as? String {
                 let preview = (body["preview"] as? Bool) ?? false
-                if id == "kumo_click" {
-                    engine.mouseSoundEnabled = true
-                    if preview { engine.previewMouse() }
+                let user = (body["user"] as? Bool) ?? true
+                if SoundEngine.mousePackIds.contains(id) {
+                    engine.setMousePack(id, previewAfterLoad: preview)
                 } else {
                     engine.setPack(id, previewAfterLoad: preview)
+                    if id == "ranad_ek" && user {
+                        engine.requestCutsceneIfNeeded(userInitiated: true)
+                    }
                 }
                 pushState(); AppDelegate.shared?.updateStatusMenu()
             }
+        case "replayCutscene":
+            engine.beginCutscene(replay: true)
+        case "skipCutscene":
+            CutscenePlayer.shared.skip()
+            engine.markCutsceneSeen()
         case "setSetting":
             if let key = body["key"] as? String {
                 if key == "volume" { if let v = body["value"] as? Double { engine.volume = max(0, min(1, v)) } }
@@ -632,6 +897,9 @@ final class Bridge: NSObject, WKScriptMessageHandler {
                 else if key == "mouseSoundEnabled" { if let v = body["value"] as? Bool { engine.mouseSoundEnabled = v } }
                 else if key == "mouseVolume" { if let v = body["value"] as? Double { engine.mouseVolume = max(0, min(1, v)) } }
                 else if key == "autoQuietInCalls" { if let v = body["value"] as? Bool { engine.autoQuietInCalls = v } }
+                else if key == "ranadCutsceneEnabled" { if let v = body["value"] as? Bool { engine.ranadCutsceneEnabled = v } }
+                else if key == "ranadVoiceEnabled" { if let v = body["value"] as? Bool { engine.ranadVoiceEnabled = v } }
+                else if key == "effectLevel" { if let v = body["value"] as? Double { engine.effectLevel = max(0, min(1, v)) } }
                 else if key == "muted" { if let v = body["value"] as? Bool { engine.muted = v } }
                 else if key == "ambienceScene" {
                     if let v = body["value"] as? String, ["rain","stream","wind","none"].contains(v) { engine.ambienceScene = v }
@@ -669,6 +937,7 @@ final class Bridge: NSObject, WKScriptMessageHandler {
         let state: [String: Any] = [
             "type": "state",
             "selectedPackId": engine.selectedPackId,
+            "selectedMousePackId": engine.selectedMousePackId,
             "volume": engine.volume,
             "tone": engine.tone,
             "globalListenEnabled": engine.globalListenEnabled,
@@ -678,6 +947,10 @@ final class Bridge: NSObject, WKScriptMessageHandler {
             "mouseSoundEnabled": engine.mouseSoundEnabled,
             "mouseVolume": engine.mouseVolume,
             "autoQuietInCalls": engine.autoQuietInCalls,
+            "ranadCutsceneEnabled": engine.ranadCutsceneEnabled,
+            "ranadVoiceEnabled": engine.ranadVoiceEnabled,
+            "effectLevel": engine.effectLevel,
+            "cutsceneActive": engine.cutsceneActive,
             "appVersion": AppUpdater.shared.currentVersion,
             "updatePhase": AppUpdater.shared.phase.rawValue,
             "updateMessage": AppUpdater.shared.message,
@@ -696,6 +969,7 @@ final class Bridge: NSObject, WKScriptMessageHandler {
     }
 
     func pushPulse(label: String, kind: String, action: String) {
+        guard engine.windowVisible else { return }
         let payload: [String: Any] = ["type":"pulse","label":label,"kind":kind,"action":action,"totalKeyCount":engine.totalKeyCount,"totalMouseCount":engine.totalMouseCount]
         send(payload)
     }
@@ -724,27 +998,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         config.userContentController = ucc
         config.preferences.setValue(true, forKey: "developerExtrasEnabled")
 
-        let webView = WKWebView(frame: NSRect(x: 0, y: 0, width: 1180, height: 860), configuration: config)
+        let webView = WKWebView(frame: NSRect(x: 0, y: 0, width: 740, height: 500), configuration: config)
         webView.setValue(false, forKey: "drawsBackground")
         bridge.webView = webView
 
         let window = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 1180, height: 860),
+            contentRect: NSRect(x: 0, y: 0, width: 740, height: 500),
             styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
             backing: .buffered,
             defer: false
         )
-        window.title = "Klaw 苔"
+        window.title = "Klaw"
         window.titlebarAppearsTransparent = true
         window.titleVisibility = .hidden
         window.isMovableByWindowBackground = true
         window.isOpaque = false
         window.backgroundColor = NSColor(srgbRed: 0.945, green: 0.929, blue: 0.890, alpha: 1.0)
         window.appearance = NSAppearance(named: .aqua)
-        window.minSize = NSSize(width: 1000, height: 700)
+        window.minSize = NSSize(width: 700, height: 470)
         window.center()
         window.contentView = webView
-        window.setFrameAutosaveName("KlawMainWindow")
+        window.setFrameAutosaveName("KlawMainWindowV32")
+        migrateWindowIfNeeded(window)
         window.delegate = self
         window.isReleasedWhenClosed = false
         self.window = window
@@ -785,8 +1060,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         }, completionHandler: {
             sender.orderOut(nil)
             sender.alphaValue = 1
+            SoundEngine.shared.windowVisible = false
+            if CutscenePlayer.shared.isPlaying {
+                CutscenePlayer.shared.skip()
+                SoundEngine.shared.markCutsceneSeen()
+            }
         })
         return false
+    }
+
+    func windowDidChangeOcclusionState(_ notification: Notification) {
+        SoundEngine.shared.windowVisible = window.occlusionState.contains(.visible)
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -807,6 +1091,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
         if window.alphaValue < 1 { window.alphaValue = 1 }
+        SoundEngine.shared.windowVisible = true
+    }
+
+    func migrateWindowIfNeeded(_ window: NSWindow) {
+        let key = "klawV32WindowMigrated"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        var frame = window.frame
+        let screen = window.screen ?? NSScreen.main
+        frame.size = NSSize(width: 740, height: 500)
+        if let visible = screen?.visibleFrame {
+            frame.origin.x = min(max(frame.origin.x, visible.minX), visible.maxX - frame.size.width)
+            frame.origin.y = min(max(frame.origin.y, visible.minY), visible.maxY - frame.size.height)
+        }
+        window.setFrame(frame, display: true)
+        UserDefaults.standard.set(true, forKey: key)
     }
 
     func setupStatusItem() {
@@ -828,18 +1127,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let p = NSBezierPath(roundedRect: NSRect(x: 2.6, y: 2.6, width: 12.8, height: 12.8), xRadius: 3.3, yRadius: 3.3)
             p.lineWidth = 1.15
             p.stroke()
-            // tiny torii gate inside the keycap
-            let torii = NSBezierPath()
-            torii.lineCapStyle = .round
-            torii.lineJoinStyle = .round
-            torii.lineWidth = 1.1
-            torii.move(to: NSPoint(x: 5.5, y: 12.1))
-            torii.curve(to: NSPoint(x: 12.5, y: 12.1), controlPoint1: NSPoint(x: 7.6, y: 12.9), controlPoint2: NSPoint(x: 10.4, y: 12.9))
-            torii.move(to: NSPoint(x: 6.3, y: 10.4)); torii.line(to: NSPoint(x: 11.7, y: 10.4))
-            torii.move(to: NSPoint(x: 9.0, y: 12.0)); torii.line(to: NSPoint(x: 9.0, y: 10.4))
-            torii.move(to: NSPoint(x: 7.1, y: 11.7)); torii.line(to: NSPoint(x: 7.6, y: 6.9))
-            torii.move(to: NSPoint(x: 10.9, y: 11.7)); torii.line(to: NSPoint(x: 10.4, y: 6.9))
-            torii.stroke()
+            NSColor.black.setFill()
+            NSBezierPath(roundedRect: NSRect(x: 6.1, y: 6.4, width: 1.7, height: 5.4), xRadius: 0.85, yRadius: 0.85).fill()
+            NSBezierPath(roundedRect: NSRect(x: 10.2, y: 6.4, width: 1.7, height: 5.4), xRadius: 0.85, yRadius: 0.85).fill()
             return true
         }
         img.isTemplate = true
@@ -860,11 +1150,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // packs submenu
         let packsItem = NSMenuItem(title: "เลือกชุดเสียง", action: nil, keyEquivalent: "")
         let packsMenu = NSMenu()
-        for pack in SoundEngine.shared.packs where pack.category != "mouse" {
+        for pack in SoundEngine.shared.packs {
             let it = NSMenuItem(title: "\(pack.name)", action: #selector(menuSelectPack(_:)), keyEquivalent: "")
             it.target = self
             it.representedObject = pack.id
-            it.state = (pack.id == SoundEngine.shared.selectedPackId) ? .on : .off
+            it.state = (pack.category == "mouse" ? pack.id == SoundEngine.shared.selectedMousePackId : pack.id == SoundEngine.shared.selectedPackId) ? .on : .off
             packsMenu.addItem(it)
         }
         packsItem.submenu = packsMenu
@@ -910,7 +1200,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc func menuToggleMute() { SoundEngine.shared.muted.toggle(); bridge.pushState(); updateStatusMenu() }
     @objc func menuSelectPack(_ sender: NSMenuItem) {
         guard let id = sender.representedObject as? String else { return }
-        SoundEngine.shared.setPack(id); bridge.pushState(); updateStatusMenu()
+        if SoundEngine.mousePackIds.contains(id) {
+            SoundEngine.shared.setMousePack(id)
+        } else {
+            SoundEngine.shared.setPack(id)
+            if id == "ranad_ek" { SoundEngine.shared.requestCutsceneIfNeeded(userInitiated: true) }
+        }
+        bridge.pushState(); updateStatusMenu()
     }
     @objc func menuToggleGlobal() {
         let e = SoundEngine.shared

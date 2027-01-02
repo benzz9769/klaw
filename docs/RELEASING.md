@@ -1,16 +1,16 @@
 # Publishing a Klaw release
 
-Klaw 3.1.0 checks GitHub Releases and installs a newer build. Do not publish a release until the owner approves it.
+Klaw 3.2.0 checks GitHub Releases and installs a newer build. Do not publish a release until the owner approves it.
 
 ## What the updater expects
 
 - Repository: `benzz9769/klaw`
 - Latest release endpoint: `https://api.github.com/repos/benzz9769/klaw/releases/latest`
-- Tag: `vMAJOR.MINOR.PATCH`, for example `v3.1.0`. A tag without the `v` also works.
+- Tag: `vMAJOR.MINOR.PATCH`, for example `v3.2.0`. A tag without the `v` also works.
 - The release must not be a draft or a prerelease. GitHub's "latest" endpoint ignores those.
 - Asset name must be exactly `Klaw.app.zip`.
 - The zip must contain `Klaw.app` at the top level (`ditto -c -k --keepParent Klaw.app Klaw.app.zip`).
-- `Klaw.app/Contents/Info.plist` `CFBundleShortVersionString` must match the tag, for example `3.1.0`.
+- `Klaw.app/Contents/Info.plist` `CFBundleShortVersionString` must match the tag, for example `3.2.0`.
 - The new version must be numerically greater than the installed `CFBundleShortVersionString`.
 
 ## How to publish after approval
@@ -18,7 +18,7 @@ Klaw 3.1.0 checks GitHub Releases and installs a newer build. Do not publish a r
 ```bash
 bash scripts/package-release.sh
 # then, only after approval:
-# gh release create v3.1.0 dist/Klaw.app.zip --title "Klaw v3.1.0" --notes "..."
+# gh release create v3.2.0 dist/Klaw.app.zip --title "Klaw v3.2.0" --notes "..."
 ```
 
 The GitHub Actions workflow builds the same zip as an artifact. It does not create a public release.
