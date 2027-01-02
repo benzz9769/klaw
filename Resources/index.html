@@ -100,10 +100,10 @@
   .bar.top{top:0}.bar.bot{bottom:0}
   .cut-stage{position:absolute;inset:28px 0;display:grid;place-items:center}
   .cut-title{position:absolute;left:24px;top:42%;font-size:28px;font-weight:800;letter-spacing:.08em}
-  .caption{position:absolute;left:0;right:0;bottom:40px;text-align:center;font-size:16px;font-weight:700}
+  .caption{position:absolute;left:24px;right:24px;bottom:40px;text-align:center;font-size:18px;font-weight:700;color:#FFF6DE;text-shadow:0 2px 10px rgba(0,0,0,.8);z-index:3}
   .skip{position:absolute;right:16px;top:36px;z-index:2;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:12px}
-  .speed{position:absolute;inset:0;background:repeating-linear-gradient(115deg, transparent 0 18px, rgba(196,48,42,.35) 18px 22px, transparent 22px 40px, rgba(224,177,90,.28) 40px 43px);opacity:0}
-  .cut.speed .speed{opacity:1;animation:rush .8s ease}
+  .speedlines{position:absolute;inset:0;background:repeating-linear-gradient(115deg, transparent 0 18px, rgba(196,48,42,.35) 18px 22px, transparent 22px 40px, rgba(224,177,90,.28) 40px 43px);opacity:0;pointer-events:none}
+  .cut.rush .speedlines{opacity:1;animation:rush .8s ease}
   @keyframes rush{from{transform:scale(1.4);opacity:0}to{transform:scale(1);opacity:1}}
   .bars{display:flex;gap:3px;align-items:flex-end;height:28px;margin-top:4px}
   .bars i{width:8px;background:#C4472F;border-radius:2px 2px 0 0;opacity:.45}
@@ -117,7 +117,7 @@
   .blink .eye{animation:blink .28s ease}
   @keyframes blink{50%{transform:scaleY(.08)}}
   @media (prefers-reduced-motion:reduce){
-    .tab-ind,.launch,.particle,.note,.speed{animation:none !important;transition:none !important}
+    .tab-ind,.launch,.particle,.note,.speedlines{animation:none !important;transition:none !important}
   }
 </style>
 </head>
@@ -213,7 +213,7 @@
 
   <div class="cut" id="cutscene" aria-live="polite">
     <div class="bar top"></div><div class="bar bot"></div>
-    <div class="speed"></div>
+    <div class="speedlines"></div>
     <button class="skip" id="skipCut">ข้าม · Esc</button>
     <div class="cut-stage">
       <div class="cut-title" id="cutTitle">ระนาดเอก</div>
@@ -301,6 +301,7 @@
     const b = document.createElement('button');
     b.className = 'card' + (selected?' selected':'');
     b.dataset.id = p.id;
+    b.setAttribute('aria-label', p.name);
     b.innerHTML = `<span class="swatch" style="background:${p.color}"></span><span><b>${p.name}</b><small>${p.sub||''}</small></span>`;
     b.onclick = () => choose(p);
     return b;
@@ -447,13 +448,13 @@
       if(msg.kind==='mouse') burst(FX[state.mouse]||'cloud', msg.label==='Right'?'right':'left');
       else if(msg.action!=='release') burst(FX[state.pack]||'spark');
     } else if(msg.type==='cutscene'){
-      if(msg.phase==='start' || msg.phase==='open'){ showCut(true); renderMascot($('cutMascot'), 'ranad'); $('cutCaption').textContent=''; $('cutscene').classList.remove('speed'); }
-      if(msg.phase==='speed') $('cutscene').classList.add('speed');
-      if(msg.phase==='arrive'){ $('cutCaption').textContent = msg.caption || 'เรียกข้างั้นเหรอ'; }
-      if(msg.phase==='solo'){ $('cutCaption').textContent=''; $('cutscene').classList.remove('speed'); }
+      if(msg.phase==='start' || msg.phase==='open'){ showCut(true); renderMascot($('cutMascot'), 'ranad'); $('cutCaption').textContent=''; $('cutscene').classList.remove('rush'); }
+      if(msg.phase==='speed') $('cutscene').classList.add('rush');
+      if(msg.phase==='arrive'){ $('cutscene').classList.add('rush'); $('cutCaption').textContent = msg.caption || 'เรียกข้างั้นเหรอ'; }
+      if(msg.phase==='solo'){ $('cutCaption').textContent=''; $('cutscene').classList.remove('rush'); }
       if(msg.phase==='note'){ [...bars.children].forEach((n,i)=>n.classList.toggle('hot', i===msg.bar-1)); }
       if(msg.phase==='finale'){ $('cutCaption').textContent='จบ!'; }
-      if(msg.phase==='end'){ showCut(false); $('cutscene').classList.remove('speed'); }
+      if(msg.phase==='end'){ showCut(false); $('cutscene').classList.remove('rush'); $('cutCaption').textContent=''; }
     }
   }};
 
