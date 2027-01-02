@@ -36,7 +36,9 @@ public sealed class Updater
     private static HttpClient CreateClient()
     {
         var c = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
-        c.DefaultRequestHeaders.UserAgent.ParseAdd("Klaw-Windows/" + CurrentVersion);
+        // Read directly from the assembly: static field initializers run in textual order,
+        // so CurrentVersion is not yet assigned when Http is created.
+        c.DefaultRequestHeaders.UserAgent.ParseAdd("Klaw-Windows/" + ReadVersion());
         c.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         return c;
     }
