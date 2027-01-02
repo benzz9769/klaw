@@ -322,6 +322,17 @@
   .perm-state{font-size:11px;font-weight:600;color:var(--faint);white-space:nowrap;font-family:var(--font-ui)}
   .perm-state.ok{color:var(--ok)}
   .btn-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .mouse-vol{display:flex;align-items:center;gap:8px;padding:10px 0 4px}
+  .mouse-vol[hidden]{display:none !important}
+  .mouse-vol .toggle-label{flex:0 0 auto}
+  .mouse-vol input[type="range"]{flex:1;min-width:0}
+  .mouse-vol output{font-size:10.5px;font-weight:600;color:var(--muted);min-width:28px;text-align:right;font-variant-numeric:tabular-nums}
+  .update-status{margin-top:10px;min-height:18px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.45;transition:opacity .28s ease,transform .32s cubic-bezier(.22,1,.36,1),color .25s ease}
+  .update-status.swap{opacity:.2;transform:translateY(4px)}
+  .update-status.ok{color:var(--ok)}
+  .update-status.warn{color:var(--warn)}
+  .update-status.bad{color:var(--seal)}
+  .version-line{margin-top:4px;font-size:11px;font-weight:600;color:var(--faint)}
 
   /* ---------- ambience popover ---------- */
   .amb-pop{position:absolute;top:50px;right:0;z-index:40;width:300px;padding:14px;border-radius:22px;background:var(--surface-solid);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);opacity:0;transform:translateY(-6px) scale(.97);transform-origin:top right;pointer-events:none;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.9,.2,1)}
@@ -582,10 +593,26 @@
                     <span class="toggle-label" data-i18n="mouseEnabled">เสียงเมาส์</span>
                     <label class="switch"><input type="checkbox" id="toggleMouse" checked /><span class="toggle-track"></span></label>
                   </div>
+                  <div class="mouse-vol" id="mouseVolRow">
+                    <span class="toggle-label" data-i18n="mouseVolume">ความดังเมาส์</span>
+                    <input type="range" id="mouseVol" min="0" max="100" step="1" value="100" data-i18n-aria="mouseVolume" />
+                    <output id="mouseVolPct">100</output>
+                  </div>
                   <div class="toggle-row">
                     <span class="toggle-ico on" id="icoQuiet" data-icon="moon" aria-hidden="true"></span>
                     <span class="toggle-label" data-i18n="autoQuiet">เงียบระหว่างสาย</span>
                     <label class="switch"><input type="checkbox" id="toggleAutoQuiet" checked /><span class="toggle-track"></span></label>
+                  </div>
+                </div>
+
+                <div class="setting-card">
+                  <div class="setting-head"><span class="setting-ico" data-icon="refresh" aria-hidden="true"></span><h3 data-i18n="updateSection">อัปเดต</h3></div>
+                  <div class="version-line" id="appVersionLine">Klaw 3.1.0</div>
+                  <div class="update-status" id="updateStatus" aria-live="polite"></div>
+                  <div class="btn-row">
+                    <button class="btn primary" id="checkUpdateBtn" type="button"><span data-i18n="checkUpdate">ตรวจหาอัปเดต</span></button>
+                    <button class="btn" id="installUpdateBtn" type="button" hidden><span data-i18n="installUpdate">ติดตั้งอัปเดต</span></button>
+                    <button class="btn" id="openReleaseBtn" type="button" hidden><span data-i18n="openRelease">เปิดหน้ารีลีส</span></button>
                   </div>
                 </div>
               </div>
@@ -634,7 +661,8 @@
       ariaChoose:'เลือกเสียง {name}', ariaUseSound:'ใช้เสียง {name} และฟังตัวอย่าง', ariaGroup:'หมวดเสียง',
       settingsTitle:'ตั้งค่า', language:'ภาษา', permissions:'สิทธิ์การใช้งาน', soundSection:'เสียงและการฟัง',
       globalListen:'ฟังคีย์ทั่วเครื่อง', repeatHold:'เล่นซ้ำเมื่อกดค้าง', specialKeys:'เสียงปุ่มพิเศษ',
-      releaseSounds:'เสียงปล่อยปุ่ม', mouseEnabled:'เสียงเมาส์', autoQuiet:'เงียบระหว่างสาย',
+      releaseSounds:'เสียงปล่อยปุ่ม', mouseEnabled:'เสียงเมาส์', mouseVolume:'ความดังเมาส์', autoQuiet:'เงียบระหว่างสาย',
+      updateSection:'อัปเดต', checkUpdate:'ตรวจหาอัปเดต', installUpdate:'ติดตั้งอัปเดต', openRelease:'เปิดหน้ารีลีส',
       permReady:'พร้อมแล้ว', permNeeded:'ยังไม่พร้อม', permAx:'Accessibility', permIm:'Input Monitoring',
       openAx:'เปิด Accessibility', openIm:'เปิด Input Monitoring', recheck:'ตรวจสอบอีกครั้ง',
       statusReady:'พร้อมฟังทั่วเครื่อง', statusNeed:'ใช้ในแอปได้ก่อน',
@@ -652,7 +680,8 @@
       ariaChoose:'Choose {name}', ariaUseSound:'Use {name} and preview', ariaGroup:'Sound categories',
       settingsTitle:'Settings', language:'Language', permissions:'Permissions', soundSection:'Sound & listening',
       globalListen:'Listen system-wide', repeatHold:'Repeat while held', specialKeys:'Modifier keys',
-      releaseSounds:'Key release sounds', mouseEnabled:'Mouse sounds', autoQuiet:'Quiet during calls',
+      releaseSounds:'Key release sounds', mouseEnabled:'Mouse sounds', mouseVolume:'Mouse volume', autoQuiet:'Quiet during calls',
+      updateSection:'Updates', checkUpdate:'Check for updates', installUpdate:'Install update', openRelease:'Open release page',
       permReady:'Ready', permNeeded:'Not ready', permAx:'Accessibility', permIm:'Input Monitoring',
       openAx:'Open Accessibility', openIm:'Open Input Monitoring', recheck:'Check again',
       statusReady:'Listening system-wide', statusNeed:'Works inside Klaw first',
@@ -670,7 +699,8 @@
       ariaChoose:'「{name}」を選ぶ', ariaUseSound:'「{name}」を使って試聴', ariaGroup:'音のカテゴリー',
       settingsTitle:'設定', language:'言語', permissions:'権限', soundSection:'サウンドと入力',
       globalListen:'システム全体で聴く', repeatHold:'長押しで連打', specialKeys:'修飾キー',
-      releaseSounds:'キーを離す音', mouseEnabled:'マウス音', autoQuiet:'通話中は静かに',
+      releaseSounds:'キーを離す音', mouseEnabled:'マウス音', mouseVolume:'マウス音量', autoQuiet:'通話中は静かに',
+      updateSection:'アップデート', checkUpdate:'アップデートを確認', installUpdate:'アップデートを入れる', openRelease:'リリースページを開く',
       permReady:'準備完了', permNeeded:'未設定', permAx:'アクセシビリティ', permIm:'入力監視',
       openAx:'アクセシビリティを開く', openIm:'入力監視を開く', recheck:'再確認',
       statusReady:'どこでも聴いています', statusNeed:'まずはアプリ内で使えます',
@@ -688,7 +718,8 @@
       ariaChoose:'选择 {name}', ariaUseSound:'使用 {name} 并试听', ariaGroup:'声音分类',
       settingsTitle:'设置', language:'语言', permissions:'权限', soundSection:'声音与监听',
       globalListen:'全局监听按键', repeatHold:'按住时连发', specialKeys:'修饰键',
-      releaseSounds:'松键声音', mouseEnabled:'鼠标声音', autoQuiet:'通话时自动静音',
+      releaseSounds:'松键声音', mouseEnabled:'鼠标声音', mouseVolume:'鼠标音量', autoQuiet:'通话时自动静音',
+      updateSection:'更新', checkUpdate:'检查更新', installUpdate:'安装更新', openRelease:'打开发布页',
       permReady:'已就绪', permNeeded:'未就绪', permAx:'辅助功能', permIm:'输入监控',
       openAx:'打开辅助功能', openIm:'打开输入监控', recheck:'重新检查',
       statusReady:'全局监听中', statusNeed:'可先在应用内使用',
@@ -934,8 +965,9 @@
 
   const state = {
     selectedPackId:'matcha_linear', volume:.72, tone:0, globalListenEnabled:true, playRepeatOnHold:false,
-    playSpecialKeys:true, playReleaseSounds:true, mouseSoundEnabled:true, autoQuietInCalls:true,
+    playSpecialKeys:true, playReleaseSounds:true, mouseSoundEnabled:true, mouseVolume:1, autoQuietInCalls:true,
     callQuietActive:false, ambienceScene:'none', ambienceVolume:.4, muted:false,
+    appVersion:'3.1.0', updatePhase:'idle', updateMessage:'', updateLatestVersion:'',
     totalKeyCount:0, totalMouseCount:0, currentPackKeyCount:0, accessibilityTrusted:false,
     packs: FALLBACK_PACKS.slice(), lastKey:'–',
     mode: readStore(MODE_KEY, 'light') === 'dark' ? 'dark' : 'light',
@@ -1179,6 +1211,46 @@
     send({type:'setSetting', key:'tone', value:state.tone});
   });
 
+  const mouseVol = $('mouseVol'), mouseVolPct = $('mouseVolPct'), mouseVolRow = $('mouseVolRow');
+  mouseVol.addEventListener('input', ()=>{
+    const pct = Number(mouseVol.value);
+    state.mouseVolume = pct / 100;
+    setRangeFill(mouseVol, pct); mouseVolPct.textContent = String(pct);
+    send({type:'setSetting', key:'mouseVolume', value:state.mouseVolume});
+  });
+  mouseVol.addEventListener('change', ()=>{
+    if(state.mouseSoundEnabled) send({type:'previewMouse'});
+  });
+
+  const updateStatus = $('updateStatus');
+  let lastUpdateMessage = '';
+  function renderUpdateStatus(){
+    const line = $('appVersionLine');
+    if(line) line.textContent = 'Klaw ' + (state.appVersion || '3.1.0');
+    const msg = state.updateMessage || '';
+    if(msg !== lastUpdateMessage){
+      lastUpdateMessage = msg;
+      if(!reduceMotion){
+        updateStatus.classList.add('swap');
+        requestAnimationFrame(()=>{
+          updateStatus.textContent = msg;
+          updateStatus.classList.remove('swap');
+        });
+      } else {
+        updateStatus.textContent = msg;
+      }
+    }
+    updateStatus.classList.toggle('ok', state.updatePhase === 'upToDate');
+    updateStatus.classList.toggle('warn', state.updatePhase === 'available' || state.updatePhase === 'checking' || state.updatePhase === 'downloading' || state.updatePhase === 'installing');
+    updateStatus.classList.toggle('bad', state.updatePhase === 'failed');
+    $('installUpdateBtn').hidden = state.updatePhase !== 'available';
+    $('openReleaseBtn').hidden = !(state.updatePhase === 'available' || state.updatePhase === 'failed');
+    $('checkUpdateBtn').disabled = state.updatePhase === 'checking' || state.updatePhase === 'downloading' || state.updatePhase === 'installing';
+  }
+  $('checkUpdateBtn').addEventListener('click', ()=>send({type:'checkUpdate'}));
+  $('installUpdateBtn').addEventListener('click', ()=>send({type:'installUpdate'}));
+  $('openReleaseBtn').addEventListener('click', ()=>send({type:'openRelease'}));
+
   /* ---------- settings toggles ---------- */
   const toggleDefs = [
     ['toggleGlobal','globalListenEnabled','icoGlobal'],
@@ -1350,6 +1422,11 @@
 
     const ap = Math.round(state.ambienceVolume * 100);
     ambVol.value = String(ap); setRangeFill(ambVol, ap); ambVolPct.textContent = String(ap);
+    const mp = Math.round((state.mouseVolume ?? 1) * 100);
+    mouseVol.value = String(mp); mouseVol.setAttribute('aria-valuetext', mp + '%');
+    setRangeFill(mouseVol, mp); mouseVolPct.textContent = String(mp);
+    mouseVolRow.hidden = !state.mouseSoundEnabled;
+    renderUpdateStatus();
 
     const map = {toggleGlobal:'globalListenEnabled', toggleRepeat:'playRepeatOnHold', toggleSpecial:'playSpecialKeys', toggleRelease:'playReleaseSounds', toggleMouse:'mouseSoundEnabled', toggleAutoQuiet:'autoQuietInCalls'};
     for(const [id,key] of Object.entries(map)){ const el = $(id); if(el) el.checked = !!state[key]; }
@@ -1380,7 +1457,12 @@
         state.playSpecialKeys = !!msg.playSpecialKeys;
         state.playReleaseSounds = !!msg.playReleaseSounds;
         state.mouseSoundEnabled = !!msg.mouseSoundEnabled;
+        if(typeof msg.mouseVolume === 'number') state.mouseVolume = msg.mouseVolume;
         state.autoQuietInCalls = !!msg.autoQuietInCalls;
+        if(typeof msg.appVersion === 'string') state.appVersion = msg.appVersion;
+        if(typeof msg.updatePhase === 'string') state.updatePhase = msg.updatePhase;
+        if(typeof msg.updateMessage === 'string') state.updateMessage = msg.updateMessage;
+        if(typeof msg.updateLatestVersion === 'string') state.updateLatestVersion = msg.updateLatestVersion;
         state.callQuietActive = !!msg.callQuietActive;
         state.muted = !!msg.muted;
         state.totalKeyCount = msg.totalKeyCount || 0;
@@ -1407,6 +1489,7 @@
 
   // ambience initial range fill
   setRangeFill(ambVol, state.ambienceVolume * 100);
+  setRangeFill(mouseVol, (state.mouseVolume ?? 1) * 100);
   applyLanguage(state.lang);
   applyThemeColors();
   switchTab(state.tab);

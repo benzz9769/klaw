@@ -1,0 +1,21 @@
+name: Build macOS app
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and package
+        run: bash scripts/package-release.sh
+      - name: Upload zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Klaw.app.zip
+          path: dist/Klaw.app.zip
+          if-no-files-found: error

@@ -4,7 +4,7 @@ import os, shutil, subprocess
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MASTER = os.path.join(ROOT, "Resources", "IconSources", "koke-master-1024.png")
+MASTER = os.path.join(ROOT, "assets", "brand", "klaw-icon-master-1024.png")
 ICONSET = os.path.join(ROOT, "Resources", "AppIcon.iconset")
 ICNS = os.path.join(ROOT, "Resources", "AppIcon.icns")
 

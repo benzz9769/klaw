@@ -4,18 +4,18 @@
 
   var EN = {
     meta: {
-      title: 'Klaw 苔 — Koke Edition v3.0.0 | ASMR keyboard sounds for macOS',
+      title: 'Klaw 苔 — Koke Edition v3.1.0 | ASMR keyboard sounds for macOS',
       desc: 'Meet Koke, a jade forest spirit who turns typing into calm. Twenty tactile, natural and musical voices. Download free for macOS. 100% on-device and offline.'
     },
     nav: { skip: 'Skip to content', primary: 'Primary', story: 'Story', sounds: 'Sounds', install: 'Install', download: 'Download', home: 'Klaw — home', langAria: 'Choose language' },
     hero: {
-      badgeNew: 'Interactive 3D', badgeVer: 'v3.0.0 · Koke Edition',
+      badgeNew: 'Interactive 3D', badgeVer: 'v3.1.0 · Koke Edition',
       titleA: 'A little ritual', titleB: 'in every keystroke.',
       lead: 'Meet Koke, a jade forest spirit who turns typing into calm. Twenty tactile, natural and musical voices. One quiet place to type.',
       dl: 'Download Now', more: 'See what’s new',
       m1: 'Free forever', m2: 'macOS 14+', m3: 'Apple silicon', m4: '100% on-device',
       scroll: 'Scroll to turn the MacBook',
-      macAria: 'Interactive 3D MacBook Pro 14-inch M5 running Klaw v3.0.0 on the Play screen with Matcha Linear and Koke.'
+      macAria: 'Interactive 3D MacBook Pro 14-inch M5 running Klaw v3.1.0 on the Play screen with Matcha Linear and Koke.'
     },
     ui: {
       greeting: 'Good evening', matcha: 'Matcha Linear', tabPlay: 'Play', tabSounds: 'Sounds', tabSettings: 'Settings', tabTune: 'Tune',
@@ -47,7 +47,7 @@
       chip: 'Auto-quiet · Menu bar · 4 languages'
     },
     cta: {
-      eyebrow: 'Koke Edition · Version 3.0.0',
+      eyebrow: 'Koke Edition · Version 3.1.0',
       titleA: 'Bring a little calm', titleB: 'to your keyboard.',
       lead: 'Free, open source, and entirely yours. No account, no subscription, no cloud.',
       priceLabel: 'Price', price: 'Free', priceNote: 'Forever. No account needed.',
@@ -72,18 +72,18 @@
 
   var TH = {
     meta: {
-      title: 'Klaw 苔 — Koke Edition v3.0.0 | เสียงคีย์บอร์ด ASMR สำหรับ macOS',
+      title: 'Klaw 苔 — Koke Edition v3.1.0 | เสียงคีย์บอร์ด ASMR สำหรับ macOS',
       desc: 'รู้จัก Koke วิญญาณแห่งป่าหยกที่เปลี่ยนการพิมพ์ให้เป็นความสงบ 20 เสียง ทั้งสัมผัสธรรมชาติและเสียงดนตรี ดาวน์โหลดฟรีสำหรับ macOS ทำงานในเครื่องแบบออฟไลน์ทั้งหมด'
     },
     nav: { skip: 'ข้ามไปยังเนื้อหา', primary: 'เมนูหลัก', story: 'เรื่องราว', sounds: 'เสียง', install: 'วิธีติดตั้ง', download: 'ดาวน์โหลด', home: 'Klaw หน้าหลัก', langAria: 'เลือกภาษา' },
     hero: {
-      badgeNew: '3D แบบโต้ตอบ', badgeVer: 'v3.0.0 · Koke Edition',
+      badgeNew: '3D แบบโต้ตอบ', badgeVer: 'v3.1.0 · Koke Edition',
       titleA: 'พิธีเล็ก ๆ', titleB: 'ในทุกการกดปุ่ม',
       lead: 'รู้จัก Koke วิญญาณแห่งป่าหยกที่เปลี่ยนการพิมพ์ให้เป็นความสงบ 20 เสียง ทั้งสัมผัสธรรมชาติและเสียงดนตรี อยู่ในที่เงียบ ๆ แห่งเดียวสำหรับการพิมพ์ของคุณ',
       dl: 'ดาวน์โหลดเลย', more: 'ดูว่าอัปเดตอะไรบ้าง',
       m1: 'ฟรีตลอดไป', m2: 'macOS 14 ขึ้นไป', m3: 'Apple silicon', m4: 'ทำงานในเครื่อง 100%',
       scroll: 'เลื่อนเพื่อหมุน MacBook',
-      macAria: 'MacBook Pro 14 นิ้ว M5 แบบ 3D แบบโต้ตอบ แสดง Klaw v3.0.0 หน้าเล่นเสียง Matcha Linear พร้อม Koke วิญญาณแห่งป่าหยก'
+      macAria: 'MacBook Pro 14 นิ้ว M5 แบบ 3D แบบโต้ตอบ แสดง Klaw v3.1.0 หน้าเล่นเสียง Matcha Linear พร้อม Koke วิญญาณแห่งป่าหยก'
     },
     ui: {
       greeting: 'สวัสดีตอนเย็น', matcha: 'Matcha Linear', tabPlay: 'เล่น', tabSounds: 'เสียง', tabSettings: 'ตั้งค่า', tabTune: 'ปรับเสียง',
@@ -115,7 +115,7 @@
       chip: 'เงียบอัตโนมัติ · เมนูบาร์ · 4 ภาษา'
     },
     cta: {
-      eyebrow: 'Koke Edition · เวอร์ชัน 3.0.0',
+      eyebrow: 'Koke Edition · เวอร์ชัน 3.1.0',
       titleA: 'เติมความสงบ', titleB: 'ให้คีย์บอร์ดของคุณ',
       lead: 'ฟรี โอเพนซอร์ส และเป็นของคุณทั้งหมด ไม่ต้องมีบัญชี ไม่มีค่าสมาชิก ไม่ต้องใช้คลาวด์',
       priceLabel: 'ราคา', price: 'ฟรี', priceNote: 'ฟรีตลอดไป ไม่ต้องสมัครบัญชี',
@@ -140,18 +140,18 @@
 
   var JA = {
     meta: {
-      title: 'Klaw 苔 — Koke Edition v3.0.0 | macOSのためのASMRキーボードサウンド',
+      title: 'Klaw 苔 — Koke Edition v3.1.0 | macOSのためのASMRキーボードサウンド',
       desc: '苔の精霊 Koke が、タイピングを静けさに変える。キーボード、マウス、自然、楽器の20の音。macOS向けに無料、すべて端末内でオフライン動作。'
     },
     nav: { skip: '本文へスキップ', primary: 'メインメニュー', story: 'ストーリー', sounds: 'サウンド', install: 'インストール', download: 'ダウンロード', home: 'Klaw ホーム', langAria: '言語を選ぶ' },
     hero: {
-      badgeNew: 'インタラクティブ3D', badgeVer: 'v3.0.0 · Koke Edition',
+      badgeNew: 'インタラクティブ3D', badgeVer: 'v3.1.0 · Koke Edition',
       titleA: '静かな儀式を', titleB: 'ひと打ちごとに。',
       lead: '苔の森の精霊 Koke が、タイピングを穏やかな時間に変えます。触り心地のいいキーボード、自然、楽器の20の音。静かに打てる場所は、ここにあります。',
       dl: '今すぐダウンロード', more: '新しくなったこと',
       m1: 'ずっと無料', m2: 'macOS 14以降', m3: 'Apple silicon', m4: '100%端末内で',
       scroll: 'スクロールしてMacBookを回転',
-      macAria: 'Klaw v3.0.0のプレイ画面とKokeを映す、インタラクティブ3DのMacBook Pro 14インチ M5。'
+      macAria: 'Klaw v3.1.0のプレイ画面とKokeを映す、インタラクティブ3DのMacBook Pro 14インチ M5。'
     },
     ui: {
       greeting: 'こんばんは', matcha: 'Matcha Linear', tabPlay: '再生', tabSounds: 'サウンド', tabSettings: '設定', tabTune: 'チューニング',
@@ -183,7 +183,7 @@
       chip: '自動クワイエット · 4言語'
     },
     cta: {
-      eyebrow: 'Koke Edition · バージョン 3.0.0',
+      eyebrow: 'Koke Edition · バージョン 3.1.0',
       titleA: '静けさを、', titleB: 'キーボードにも。',
       lead: '無料で、オープンソース。あなたのものです。アカウントも、サブスクリプションも、クラウドも不要。',
       priceLabel: '価格', price: '無料', priceNote: 'ずっと無料。アカウント不要。',
@@ -208,18 +208,18 @@
 
   var ZH = {
     meta: {
-      title: 'Klaw 苔 — Koke Edition v3.0.0 | 为 macOS 打造的 ASMR 键盘声音',
+      title: 'Klaw 苔 — Koke Edition v3.1.0 | 为 macOS 打造的 ASMR 键盘声音',
       desc: '认识苔玉精灵 Koke，让每一次敲击都变得安静。20 种键盘、鼠标、自然与乐器声音。免费下载，专为 macOS，全程离线运行。'
     },
     nav: { skip: '跳到正文', primary: '主导航', story: '故事', sounds: '声音', install: '安装', download: '下载', home: 'Klaw 主页', langAria: '选择语言' },
     hero: {
-      badgeNew: '互动 3D', badgeVer: 'v3.0.0 · Koke Edition',
+      badgeNew: '互动 3D', badgeVer: 'v3.1.0 · Koke Edition',
       titleA: '一场小小的仪式', titleB: '就在每次敲击里。',
       lead: '认识 Koke，一位把打字变成静心的苔玉森林精灵。二十种触感、自然与乐器声音，一处安静的输入天地。',
       dl: '立即下载', more: '看看新变化',
       m1: '永久免费', m2: 'macOS 14 及以上', m3: 'Apple silicon', m4: '100% 本机运行',
       scroll: '滚动旋转 MacBook',
-      macAria: '可交互的 3D MacBook Pro 14 英寸 M5，正在显示 Klaw v3.0.0 播放页面、Matcha Linear 和 Koke。'
+      macAria: '可交互的 3D MacBook Pro 14 英寸 M5，正在显示 Klaw v3.1.0 播放页面、Matcha Linear 和 Koke。'
     },
     ui: {
       greeting: '晚上好', matcha: 'Matcha Linear', tabPlay: '播放', tabSounds: '声音', tabSettings: '设置', tabTune: '调音',
@@ -251,7 +251,7 @@
       chip: '自动安静 · 菜单栏 · 4 种语言'
     },
     cta: {
-      eyebrow: 'Koke Edition · 版本 3.0.0',
+      eyebrow: 'Koke Edition · 版本 3.1.0',
       titleA: '把一份宁静', titleB: '带进你的键盘。',
       lead: '免费、开源，完全属于你。无需账号，没有订阅，也不上传云端。',
       priceLabel: '价格', price: '免费', priceNote: '永久免费，无需账号。',

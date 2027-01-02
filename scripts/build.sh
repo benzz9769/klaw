@@ -20,6 +20,8 @@ swiftc \
   -framework ServiceManagement \
   -framework AudioToolbox \
   "$ROOT/Sources/main.swift" \
+  "$ROOT/Sources/CallQuiet.swift" \
+  "$ROOT/Sources/Updater.swift" \
   -o "$BIN/Klaw"
 
 echo "[2/4] copy resources"

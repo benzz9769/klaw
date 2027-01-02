@@ -1,7 +1,7 @@
 <h1 align="center">Klaw <span>苔</span></h1>
 
 <p align="center">
-  <img src="Resources/IconSources/koke-master-1024.png" width="180" alt="Koke, the jade keycap forest spirit of Klaw">
+  <img src="assets/brand/klaw-icon-master-1024.png" width="180" alt="Klaw app icon, a black keycap with two white eyes">
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip"><strong>Download Klaw v3.0.0 for macOS</strong></a>
+  <a href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip"><strong>Download Klaw for macOS</strong></a>
   &nbsp;·&nbsp; <a href="https://benzz9769.github.io/klaw/">Website</a>
   &nbsp;·&nbsp; <a href="README-th.md">ภาษาไทย</a>
 </p>
@@ -18,6 +18,15 @@
 <p align="center">
   <img src="screenshots/01-play.jpg" width="780" alt="Klaw v3.0.0 playing Matcha Linear with Koke the jade forest spirit">
 </p>
+
+## v3.1.0
+
+- **Louder mouse clicks:** Kumo Click samples are raised with makeup gain and a peak limiter, and Settings has a separate mouse-volume slider.
+- **Call quiet:** still on by default. Klaw mutes when another process uses an input device, and when FaceTime or Phone is in a call. It restores sound after the call. Klaw’s own playback does not count as a call.
+- **Updates:** Settings has **ตรวจหาอัปเดต**. The app reads GitHub Releases for `benzz9769/klaw`, and a newer `Klaw.app.zip` can be downloaded, installed, and relaunched. See [docs/RELEASING.md](docs/RELEASING.md).
+- **App icon:** the approved black keycap icon. Master file: `assets/brand/klaw-icon-master-1024.png`.
+
+Klaw 3.0.0 cannot update itself, because that version never checked GitHub. Install 3.1.0 once by hand; later versions can use the in-app updater.
 
 ## Koke Edition · v3.0.0
 
@@ -58,7 +67,7 @@ Keyboard and mouse samples are WAV 48 kHz mono. Ambience loops are stereo and cr
 
 **Requirements:** macOS 14 Sonoma or later · Apple silicon (M1 or newer) · arm64 build · Windows is not available.
 
-1. Download [`Klaw.app.zip`](https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip) (v3.0.0, about 18 MB) and unzip it.
+1. Download [`Klaw.app.zip`](https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip) and unzip it.
 2. Drag **Klaw.app** into **Applications**. Choose Replace if you already have an older version.
 3. For the first launch, right-click **Klaw** and choose **Open**. The app is ad-hoc signed but not notarized, so macOS may ask you to confirm via **System Settings → Privacy & Security → Open Anyway**.
 4. To hear keys and mouse clicks from other apps, allow Klaw in **System Settings → Privacy & Security → Accessibility** and **Input Monitoring**, then press the refresh button in the app. In-app preview on the Play page works without these permissions.
@@ -116,14 +125,15 @@ Optional asset tools:
 | `Sources/main.swift` | Native app, menu bar, keyboard/mouse monitors, AVAudioEngine graph, EQ, ambience, auto-quiet |
 | `Resources/index.html` | In-app interface, Koke SVG, 20 themes, Thai/English/Japanese/Chinese copy, WebKit bridge |
 | `Resources/Sounds/` | 20 voice folders, `ambience/`, generated `manifest.json`, `CREDITS.md` |
-| `Resources/AppIcon.icns`, `Resources/IconSources/` | Koke app icon and master artwork |
+| `assets/brand/klaw-icon-master-1024.png`, `Resources/AppIcon.icns`, `Resources/AppIcon.iconset/` | App icon master and macOS icon set. Rebuild with `python3 scripts/build_icon_v31.py`. |
 | `docs/` | Published GitHub Pages site (the only folder served publicly) |
 | `docs/assets/models/` | Optimized MacBook Pro 14-inch M5 GLB, screen textures, transparent posters and credits |
 | `site-src/site.css` | Tailwind input and custom v3 landing-page design system |
 | `site-src/macbook3d.js`, `scripts/build_3d.mjs` | Three.js stage source and esbuild bundler |
 | `scripts/` | App build, sound generation, icon pipeline and site build |
 | `screenshots/` | Current v3 screenshots used in this README |
-| `dist/Klaw.app.zip` | Release archive matching the v3.0.0 release |
+| `dist/Klaw.app.zip` | Last published release archive. Rebuild with `bash scripts/package-release.sh` on macOS. |
+| `docs/RELEASING.md` | Tag and asset rules the in-app updater expects |
 
 ## Credits and licenses
 

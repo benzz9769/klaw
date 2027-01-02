@@ -1,7 +1,7 @@
-# Klaw 苔 — Koke Edition v3.0.0
+# Klaw 苔 — v3.1.0
 
 <p align="center">
-  <img src="Resources/IconSources/koke-master-1024.png" width="180" alt="Koke มาสคอตประจำ Klaw">
+  <img src="assets/brand/klaw-icon-master-1024.png" width="180" alt="ไอคอนแอป Klaw เป็นคีย์แคปสีดำมีตาสีขาวสองข้าง">
 </p>
 
 <p align="center">
@@ -18,6 +18,15 @@
 <p align="center">
   <img src="screenshots/01-play.jpg" width="780" alt="หน้าเล่นเสียง Klaw v3.0.0 กับชุด Matcha Linear และ Koke">
 </p>
+
+## มีอะไรใหม่ใน v3.1.0
+
+- **เสียงเมาส์ดังขึ้น:** ปรับเกนของ Kumo Click แล้วจำกัดพีคไม่ให้แตก และมีสไลเดอร์ความดังเมาส์แยกในหน้าตั้งค่า
+- **เงียบระหว่างสาย:** เปิดเป็นค่าเริ่มต้น เมื่อแอปอื่นใช้ไมโครโฟน หรือ FaceTime/โทรศัพท์กำลังสาย Klaw จะเงียบ แล้วเปิดเสียงกลับหลังวางสาย เสียงของ Klaw เองไม่ถูกนับว่าเป็นสาย
+- **อัปเดต:** มีปุ่ม **ตรวจหาอัปเดต** ในหน้าตั้งค่า แอปอ่าน GitHub Releases ของ `benzz9769/klaw` ถ้ามี `Klaw.app.zip` ที่ใหม่กว่า จะดาวน์โหลด ติดตั้ง และเปิดใหม่ได้ ดู [docs/RELEASING.md](docs/RELEASING.md)
+- **ไอคอนแอป:** ใช้ไอคอนคีย์แคปสีดำที่อนุมัติแล้ว ไฟล์ต้นฉบับอยู่ที่ `assets/brand/klaw-icon-master-1024.png`
+
+Klaw 3.0.0 อัปเดตตัวเองไม่ได้ เพราะเวอร์ชันนั้นไม่ได้ตรวจ GitHub ต้องติดตั้ง 3.1.0 ด้วยมือหนึ่งครั้ง หลังจากนั้นจึงใช้ปุ่มตรวจหาอัปเดตได้
 
 ## มีอะไรใหม่ใน v3.0.0 — Koke Edition
 
@@ -54,7 +63,7 @@
 
 **ความต้องการระบบ:** macOS 14 Sonoma ขึ้นไป · Apple silicon (M1 หรือใหม่กว่า) · สถาปัตยกรรม arm64 · ยังไม่มีเวอร์ชัน Windows
 
-1. ดาวน์โหลด [`Klaw.app.zip`](https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip) เวอร์ชัน 3.0.0 ประมาณ 18 MB แล้วแตกไฟล์
+1. ดาวน์โหลด [`Klaw.app.zip`](https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip) แล้วแตกไฟล์
 2. ลาก **Klaw.app** ไปไว้ใน **Applications** ถ้ามีตัวเดิมให้เลือก Replace
 3. เปิดครั้งแรกด้วยการ **คลิกขวา → Open** เพราะแอปใช้ลายเซ็นชั่วคราว ยังไม่ได้ตรวจรับรองกับ Apple หากระบบถามให้ไปที่ **System Settings → Privacy & Security → Open Anyway**
 4. หากต้องการให้ได้ยินเสียงคีย์และเสียงเมาส์จากแอปอื่น ให้อนุญาต Klaw ใน **System Settings → Privacy & Security → Accessibility** และ **Input Monitoring** แล้วกลับมากดปุ่มตรวจสถานะในแอป การฟังตัวอย่างในหน้าเล่นใช้ได้แม้ยังไม่อนุญาต
