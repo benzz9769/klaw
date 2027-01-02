@@ -3,7 +3,7 @@
 
 Does not overwrite the v3 library. New packs only:
   gaming mice, instrument mice, premium keyboards, upright piano,
-  nylon guitar, ranad ek, and the cutscene note map.
+  nylon guitar, and ranad ek.
 
 Sources:
   - CC0 ArahKarya/thock files already in scripts/vendor/arah
@@ -601,48 +601,6 @@ def build_ranad():
         save("ranad_ek", f"{kind}_release", ranad_hit(ranad_freq(3), False)[: int(0.07 * SR)] * 0.18, 0.02, peak=0.28)
 
 
-def choed_solo():
-    """Original ranad solo in a Choed idiom. Not a transcription of any film cue."""
-    # Each event: time seconds, bar index 1-14, hard flag.
-    events = []
-    t = 0.0
-    # Opening call, spacious.
-    for bar in (8, 10, 12, 10, 8, 7):
-        events.append((round(t, 3), bar, False))
-        t += 0.28
-    # Rising Choed-like figure, newly composed.
-    figure = [5, 6, 8, 7, 9, 8, 10, 9, 11, 10, 12, 11, 13, 12]
-    for bar in figure:
-        events.append((round(t, 3), bar, False))
-        t += 0.16
-    # Faster return.
-    for bar in [12, 11, 10, 9, 8, 7, 6, 5, 7, 8]:
-        events.append((round(t, 3), bar, True))
-        t += 0.11
-    # กรอ: rapid alternating strokes.
-    a, b = 9, 10
-    for i in range(18):
-        events.append((round(t, 3), a if i % 2 == 0 else b, i % 3 == 0))
-        t += 0.055
-    # Octave doubles and a climb.
-    for bar in (4, 11, 5, 12, 6, 13, 7, 14):
-        events.append((round(t, 3), bar, True))
-        t += 0.09
-    # Closing pair.
-    events.append((round(t, 3), 8, True))
-    events.append((round(t + 0.02, 3), 1, True))
-    t += 0.45
-    return {"title": "Klaw Choed-idiom ranad solo", "tuning": "7-tone equal, 171.43 cents", "tonic_hz": RANAD_TONIC, "duration": round(t, 3), "events": [{"t": e[0], "bar": e[1], "hard": e[2]} for e in events]}
-
-
-def write_cutscene_json():
-    path = os.path.join(OUT, "cutscene", "ranad_choed_solo.json")
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(choed_solo(), f, ensure_ascii=False, indent=2)
-        f.write("\n")
-
-
 def compress_pack(pack):
     folder = os.path.join(OUT, pack)
     if not os.path.isdir(folder):
@@ -689,10 +647,8 @@ def main():
     build_keyboards()
     build_piano_guitar()
     build_ranad()
-    write_cutscene_json()
     for pack in NEW_PACKS:
         compress_pack(pack)
-    # Voice stays WAV so the owner can replace a take without a CAF toolchain.
     rebuild_manifest()
     print("generated", ", ".join(NEW_PACKS))
 

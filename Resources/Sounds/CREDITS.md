@@ -77,21 +77,20 @@ VSCO 2 CE ขอให้ให้เครดิต Versilian Studios / Sam Gos
 | `nylon_guitar` | [FreePats Spanish classical guitar](https://github.com/freepats/spanish-classical-guitar) | Roberto of FreePats, recorded 2008 | CC0 1.0 | แปลง FLAC เป็นโมโน 48 kHz ตัดหาง เลื่อนระดับเสียงเมื่อโน้ตต้นทางไม่ตรง และทำคอร์ด |
 | `ranad_ek` | modal synthesis in `scripts/generate_sounds_v32.py` | Klaw project | original MIT | 14 ลูก × เบา/แรง ตามระบบ 7 เสียงเท่ากันโดยประมาณ (171.43 เซนต์) ไม่ได้ใช้ไฟล์บันทึกจากภาพยนตร์หรือคลิปที่มีลิขสิทธิ์ |
 
-### ฉากระนาดเอก
+## ภาพคีย์แคป (v3.2)
 
-| ไฟล์ | แหล่ง | สิทธิ์ |
-|---|---|---|
-| `cutscene/ranad_choed_solo.json` | ท่อนบรรเลงใหม่ที่แต่งจากสำนวนเพลงเชิด ไม่ได้ถอดทางเดี่ยวของภาพยนตร์โหมโรง และไม่ได้ใช้เสียงจากคลิปหรือแผ่นที่มีลิขสิทธิ์ | original MIT |
-| `cutscene/voice_take1.wav`, `voice_take2.wav`, `voice_take3.wav` | เจ้าของคลังบันทึกเสียงเอง ประโยค “เรียกข้างั้นเหรอ” ต้นฉบับอยู่ที่ `scripts/vendor/voice/take1.m4a`, `take2.m4a`, `take3.m4a` | MIT, recorded by the repo owner |
-| ค่าเริ่มต้นของฉาก | `voice_take2.wav` | take 2 มีฟอร์แมนต์ชัด เสียงพยัญชนะขึ้นชัด และพื้นเสียงเงียบกว่า take 1; take 3 สั้นและท้ายประโยคเบากว่า เมื่อเล่นซ้ำ แอปสุ่มใช้เทคอื่น |
+ภาพด้านล่างเป็น generated artwork commissioned by the repo owner และเผยแพร่ภายใต้สัญญาอนุญาต MIT ของคลังนี้
 
-การประมวลผลเสียงพูด: ตัดความเงียบ ลดเสียงรบกวนอย่างอ่อน ยกย่านต่ำเล็กน้อย ใส่หางห้องสั้น และปรับความดังประมาณ -16 LUFS โดยคงเสียงเดิมให้จำได้ สคริปต์: `scripts/process_voice_v32.py`
+| ไฟล์ | ใช้ทำอะไร |
+|---|---|
+| `assets/redesign/keycap_plain.jpg` | คีย์แคปสีดำเงา ตาแคปซูลขาว ตัดพื้นหลังแล้วส่งออกที่ `Resources/Mascot/` สำหรับหน้าหลัก ภาพย่อ และไอคอนส่วนหัว |
+| `assets/redesign/old_v31_screenshot.png` | ภาพหน้าจอ v3.1 ที่ใช้อ้างอิงโทนอุ่นของแดชบอร์ด |
 
-หากต้องการแทนที่เทคใดเทคหนึ่ง ให้วางไฟล์ WAV 48 kHz mono 16-bit ที่ `Resources/Sounds/cutscene/voice_take1.wav`, `voice_take2.wav` หรือ `voice_take3.wav` ความดังเป้าหมายประมาณ -16 LUFS และพีคไม่เกิน -1 dBFS
+สคริปต์ตัดพื้นหลัง: `scripts/prepare_keycap_v32.py` ตาแคปซูลสีขาวถูกคงความทึบไว้ ไม่ได้ถูกเจาะเป็นพื้นหลัง
 
 ## หมายเหตุทางเทคนิค
 
-- ชุดเดิมเป็น WAV 48 kHz mono 16-bit ชุดใหม่ใน v3.2 เป็น ALAC ในไฟล์ `.caf` เสียงพูดเป็น WAV เพื่อให้เจ้าของแทนที่ไฟล์ได้โดยตรง
+- ชุดเดิมเป็น WAV 48 kHz mono 16-bit ชุดใหม่ใน v3.2 เป็น ALAC ในไฟล์ `.caf`
 - ไม่ใช้ Piper หรือเสียงสังเคราะห์ที่ห้ามใช้เชิงพาณิชย์
 - ไม่ใช้เสียงจากภาพยนตร์ เกม หรือการบันทึกที่มีลิขสิทธิ์
 - วันที่รวบรวม v3.2: 2027-01-02

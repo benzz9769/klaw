@@ -89,15 +89,12 @@ final class SoundEngine {
     private let engine = AVAudioEngine()
     private let keyboardMixer = AVAudioMixerNode()
     private let mouseMixer = AVAudioMixerNode()
-    private let cutsceneMixer = AVAudioMixerNode()
     private let masterMixer = AVAudioMixerNode()
     private let eq = AVAudioUnitEQ(numberOfBands: 2)
     private var keyboardPlayers: [AVAudioPlayerNode] = []
     private var mousePlayers: [AVAudioPlayerNode] = []
-    private var cutscenePlayers: [AVAudioPlayerNode] = []
     private var keyboardIndex = 0
     private var mouseIndex = 0
-    private var cutsceneIndex = 0
     private var buffers: [String: [AVAudioPCMBuffer]] = [:] // key like "letter_press"
     private var mouseBuffers: [String: [AVAudioPCMBuffer]] = [:]
     private var ranadBuffers: [String: AVAudioPCMBuffer] = [:]
@@ -106,7 +103,6 @@ final class SoundEngine {
     private var mouseCursors: [String: Int] = [:]
     private var lastMouseKey: String = ""
     var windowVisible = true
-    private(set) var cutsceneActive = false
     private let queue = DispatchQueue(label: "app.klaw.audio", qos: .userInteractive)
     private let ambienceQueue = DispatchQueue(label: "app.klaw.ambience", qos: .utility)
     private var connectedFormat: AVAudioFormat?
@@ -130,12 +126,9 @@ final class SoundEngine {
     var mouseSoundEnabled: Bool { didSet { UserDefaults.standard.set(mouseSoundEnabled, forKey: "mouseSoundEnabled") } }
     var mouseVolume: Double { didSet { UserDefaults.standard.set(mouseVolume, forKey: "mouseVolume"); mouseMixer.outputVolume = Float(mouseVolume) } }
     var autoQuietInCalls: Bool { didSet { UserDefaults.standard.set(autoQuietInCalls, forKey: "autoQuietInCalls"); refreshCallState(); syncAmbience() } }
-    var muted: Bool { didSet { UserDefaults.standard.set(muted, forKey: "muted"); syncAmbience(); if muted { CutscenePlayer.shared.skip() } } }
-    var ranadCutsceneEnabled: Bool { didSet { UserDefaults.standard.set(ranadCutsceneEnabled, forKey: "ranadCutsceneEnabled") } }
-    var ranadVoiceEnabled: Bool { didSet { UserDefaults.standard.set(ranadVoiceEnabled, forKey: "ranadVoiceEnabled") } }
+    var muted: Bool { didSet { UserDefaults.standard.set(muted, forKey: "muted"); syncAmbience() } }
     var effectLevel: Double { didSet { UserDefaults.standard.set(effectLevel, forKey: "effectLevel") } }
     private var mouseLoadToken = 0
-    private var savedAmbienceVolume: Double = 0.4
     var ambienceScene: String { didSet { UserDefaults.standard.set(ambienceScene, forKey: "ambienceScene"); syncAmbience() } }
     var ambienceVolume: Double { didSet { UserDefaults.standard.set(ambienceVolume, forKey: "ambienceVolume"); syncAmbience() } }
     private(set) var callActive: Bool = false
@@ -145,7 +138,7 @@ final class SoundEngine {
     var onPulse: ((String, String, String) -> Void)? // (label, kind, action)
     var onStateChange: (() -> Void)?
 
-    var isQuiet: Bool { muted || (autoQuietInCalls && callActive) || cutsceneActive }
+    var isQuiet: Bool { muted || (autoQuietInCalls && callActive) }
 
     init() {
         let d = UserDefaults.standard
@@ -173,8 +166,6 @@ final class SoundEngine {
         }
         autoQuietInCalls = d.object(forKey: "autoQuietInCalls") as? Bool ?? true
         muted = d.object(forKey: "muted") as? Bool ?? false
-        ranadCutsceneEnabled = d.object(forKey: "ranadCutsceneEnabled") as? Bool ?? true
-        ranadVoiceEnabled = d.object(forKey: "ranadVoiceEnabled") as? Bool ?? true
         effectLevel = d.object(forKey: "effectLevel") as? Double ?? 0.8
         let savedScene = d.string(forKey: "ambienceScene") ?? "none"
         ambienceScene = ["rain","stream","wind"].contains(savedScene) ? savedScene : "none"
@@ -183,9 +174,6 @@ final class SoundEngine {
         loadPack(saved)
         loadMousePack(savedMouse)
         startCallTimer()
-        CutscenePlayer.shared.onEvent = { [weak self] payload in
-            self?.handleCutsceneEvent(payload)
-        }
     }
 
     var currentPack: PackDef { packs.first(where: {$0.id == selectedPackId}) ?? packs[0] }
@@ -201,14 +189,8 @@ final class SoundEngine {
             engine.attach(p)
             mousePlayers.append(p)
         }
-        for _ in 0..<6 {
-            let p = AVAudioPlayerNode()
-            engine.attach(p)
-            cutscenePlayers.append(p)
-        }
         engine.attach(keyboardMixer)
         engine.attach(mouseMixer)
-        engine.attach(cutsceneMixer)
         engine.attach(masterMixer)
         engine.attach(eq)
         eq.bands[0].filterType = .lowShelf
@@ -223,7 +205,6 @@ final class SoundEngine {
         applyTone()
         keyboardMixer.outputVolume = Float(volume)
         mouseMixer.outputVolume = Float(mouseVolume)
-        cutsceneMixer.outputVolume = 1
         masterMixer.outputVolume = 1
         engine.mainMixerNode.outputVolume = 1
     }
@@ -237,21 +218,18 @@ final class SoundEngine {
     private func ensureConnected(format: AVAudioFormat) {
         if let f = connectedFormat, eqConnected, engine.isRunning, f.sampleRate == format.sampleRate && f.channelCount == format.channelCount && f.commonFormat == format.commonFormat { return }
         if engine.isRunning { engine.stop() }
-        for p in keyboardPlayers + mousePlayers + cutscenePlayers { engine.disconnectNodeOutput(p) }
+        for p in keyboardPlayers + mousePlayers { engine.disconnectNodeOutput(p) }
         if eqConnected {
             engine.disconnectNodeOutput(keyboardMixer)
             engine.disconnectNodeOutput(mouseMixer)
-            engine.disconnectNodeOutput(cutsceneMixer)
             engine.disconnectNodeOutput(eq)
             engine.disconnectNodeOutput(masterMixer)
         }
         for p in keyboardPlayers { engine.connect(p, to: keyboardMixer, format: format) }
         for p in mousePlayers { engine.connect(p, to: mouseMixer, format: format) }
-        for p in cutscenePlayers { engine.connect(p, to: cutsceneMixer, format: format) }
         engine.connect(keyboardMixer, to: eq, format: format)
         engine.connect(eq, to: masterMixer, format: format)
         engine.connect(mouseMixer, to: masterMixer, format: format)
-        engine.connect(cutsceneMixer, to: masterMixer, format: format)
         engine.connect(masterMixer, to: engine.mainMixerNode, format: format)
         connectedFormat = format
         eqConnected = true
@@ -265,8 +243,6 @@ final class SoundEngine {
         UserDefaults.standard.set(id, forKey: "selectedPackId")
         loadPack(id, previewAfterLoad: previewAfterLoad)
     }
-
-    static func soundsBaseURLForCutscene() -> URL { soundsBaseURL() }
 
     private static func soundsBaseURL() -> URL {
         if let res = Bundle.main.resourceURL {
@@ -386,10 +362,6 @@ final class SoundEngine {
             callClearWork = nil
             if !callActive {
                 callActive = true
-                if CutscenePlayer.shared.isPlaying {
-                    CutscenePlayer.shared.stop(notify: true)
-                    endCutscene(markSeen: false)
-                }
                 syncAmbience()
                 onStateChange?()
             }
@@ -534,7 +506,7 @@ final class SoundEngine {
         return (noteIndex(for: code) % 14) + 1
     }
 
-    private enum Bus { case keyboard, mouse, cutscene }
+    private enum Bus { case keyboard, mouse }
 
     private func schedule(buf: AVAudioPCMBuffer, bus: Bus, volume: Float = 1) {
         guard connectedFormat != nil, eqConnected else { return }
@@ -549,83 +521,11 @@ final class SoundEngine {
         case .mouse:
             node = mousePlayers[mouseIndex % mousePlayers.count]
             mouseIndex += 1
-        case .cutscene:
-            node = cutscenePlayers[cutsceneIndex % cutscenePlayers.count]
-            cutsceneIndex += 1
         }
         node.stop()
         node.volume = max(0, min(1, volume))
         node.scheduleBuffer(buf, at: nil, options: .interrupts, completionHandler: nil)
         if !node.isPlaying { node.play() }
-    }
-
-    func playRanadBar(_ bar: Int, hard: Bool) {
-        let key = String(format: "note_%02d_%@", max(1, min(14, bar)), hard ? "hard" : "soft")
-        guard let buf = ranadBuffers[key] else { return }
-        schedule(buf: buf, bus: .cutscene, volume: 1)
-    }
-
-    func playVoiceTake(_ take: String) {
-        let url = Self.soundsBaseURL().appendingPathComponent("cutscene/voice_\(take).wav")
-        guard let buf = Self.loadBuffer(url: url) else { return }
-        if connectedFormat == nil { ensureConnected(format: buf.format) }
-        schedule(buf: buf, bus: .cutscene, volume: 1)
-    }
-
-    func beginCutscene(replay: Bool) {
-        guard ranadCutsceneEnabled || replay else { return }
-        if isQuiet && !cutsceneActive { return }
-        if muted || (autoQuietInCalls && callActive) { return }
-        if selectedPackId != "ranad_ek" {
-            setPack("ranad_ek", previewAfterLoad: false)
-        }
-        cutsceneActive = true
-        savedAmbienceVolume = ambienceVolume
-        ambiencePlayer?.setVolume(0, fadeDuration: 0.2)
-        CutscenePlayer.shared.start(
-            replay: replay,
-            voiceEnabled: ranadVoiceEnabled,
-            playNote: { [weak self] bar, hard in self?.playRanadBar(bar, hard: hard) },
-            playVoice: { [weak self] take in self?.playVoiceTake(take) }
-        )
-        onStateChange?()
-    }
-
-    func endCutscene(markSeen: Bool = true) {
-        cutsceneActive = false
-        if markSeen { markCutsceneSeen() }
-        ambienceVolume = savedAmbienceVolume
-        syncAmbience()
-        onStateChange?()
-    }
-
-    private func handleCutsceneEvent(_ payload: [String: Any]) {
-        if (payload["phase"] as? String) == "end" {
-            endCutscene(markSeen: true)
-        }
-        onCutscene?(payload)
-    }
-
-    var onCutscene: (([String: Any]) -> Void)?
-
-    private var cutsceneArm: DispatchWorkItem?
-
-    func requestCutsceneIfNeeded(userInitiated: Bool) {
-        guard userInitiated, selectedPackId == "ranad_ek" else { return }
-        let seen = UserDefaults.standard.bool(forKey: "ranadCutsceneSeen")
-        guard !seen, ranadCutsceneEnabled else { return }
-        if muted || (autoQuietInCalls && callActive) { return }
-        cutsceneArm?.cancel()
-        let work = DispatchWorkItem { [weak self] in
-            guard let self = self, self.selectedPackId == "ranad_ek" else { return }
-            self.beginCutscene(replay: false)
-        }
-        cutsceneArm = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: work)
-    }
-
-    func markCutsceneSeen() {
-        UserDefaults.standard.set(true, forKey: "ranadCutsceneSeen")
     }
 
     func previewCurrentPack() {
@@ -775,11 +675,6 @@ final class KeyMonitorManager {
         let chars = event.charactersIgnoringModifiers ?? ""
         let kind = kindFor(code: code, chars: chars)
         if kind == .modifier && !engine.playSpecialKeys { return }
-        if code == 53 && CutscenePlayer.shared.isPlaying {
-            CutscenePlayer.shared.skip()
-            SoundEngine.shared.markCutsceneSeen()
-            return
-        }
         engine.play(kind: kind, action: action, label: labelFor(code: code, chars: chars), keyCode: code)
     }
 
@@ -840,9 +735,6 @@ final class Bridge: NSObject, WKScriptMessageHandler {
         engine.onStateChange = { [weak self] in
             self?.pushState()
         }
-        engine.onCutscene = { [weak self] payload in
-            self?.send(payload)
-        }
         AppUpdater.shared.onChange = { [weak self] in
             self?.pushState()
         }
@@ -864,22 +756,13 @@ final class Bridge: NSObject, WKScriptMessageHandler {
         case "setPack":
             if let id = body["id"] as? String {
                 let preview = (body["preview"] as? Bool) ?? false
-                let user = (body["user"] as? Bool) ?? true
                 if SoundEngine.mousePackIds.contains(id) {
                     engine.setMousePack(id, previewAfterLoad: preview)
                 } else {
                     engine.setPack(id, previewAfterLoad: preview)
-                    if id == "ranad_ek" && user {
-                        engine.requestCutsceneIfNeeded(userInitiated: true)
-                    }
                 }
                 pushState(); AppDelegate.shared?.updateStatusMenu()
             }
-        case "replayCutscene":
-            engine.beginCutscene(replay: true)
-        case "skipCutscene":
-            CutscenePlayer.shared.skip()
-            engine.markCutsceneSeen()
         case "setSetting":
             if let key = body["key"] as? String {
                 if key == "volume" { if let v = body["value"] as? Double { engine.volume = max(0, min(1, v)) } }
@@ -897,8 +780,6 @@ final class Bridge: NSObject, WKScriptMessageHandler {
                 else if key == "mouseSoundEnabled" { if let v = body["value"] as? Bool { engine.mouseSoundEnabled = v } }
                 else if key == "mouseVolume" { if let v = body["value"] as? Double { engine.mouseVolume = max(0, min(1, v)) } }
                 else if key == "autoQuietInCalls" { if let v = body["value"] as? Bool { engine.autoQuietInCalls = v } }
-                else if key == "ranadCutsceneEnabled" { if let v = body["value"] as? Bool { engine.ranadCutsceneEnabled = v } }
-                else if key == "ranadVoiceEnabled" { if let v = body["value"] as? Bool { engine.ranadVoiceEnabled = v } }
                 else if key == "effectLevel" { if let v = body["value"] as? Double { engine.effectLevel = max(0, min(1, v)) } }
                 else if key == "muted" { if let v = body["value"] as? Bool { engine.muted = v } }
                 else if key == "ambienceScene" {
@@ -947,10 +828,7 @@ final class Bridge: NSObject, WKScriptMessageHandler {
             "mouseSoundEnabled": engine.mouseSoundEnabled,
             "mouseVolume": engine.mouseVolume,
             "autoQuietInCalls": engine.autoQuietInCalls,
-            "ranadCutsceneEnabled": engine.ranadCutsceneEnabled,
-            "ranadVoiceEnabled": engine.ranadVoiceEnabled,
             "effectLevel": engine.effectLevel,
-            "cutsceneActive": engine.cutsceneActive,
             "appVersion": AppUpdater.shared.currentVersion,
             "updatePhase": AppUpdater.shared.phase.rawValue,
             "updateMessage": AppUpdater.shared.message,
@@ -1061,10 +939,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             sender.orderOut(nil)
             sender.alphaValue = 1
             SoundEngine.shared.windowVisible = false
-            if CutscenePlayer.shared.isPlaying {
-                CutscenePlayer.shared.skip()
-                SoundEngine.shared.markCutsceneSeen()
-            }
         })
         return false
     }
@@ -1204,7 +1078,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             SoundEngine.shared.setMousePack(id)
         } else {
             SoundEngine.shared.setPack(id)
-            if id == "ranad_ek" { SoundEngine.shared.requestCutsceneIfNeeded(userInitiated: true) }
         }
         bridge.pushState(); updateStatusMenu()
     }

@@ -22,7 +22,6 @@ swiftc \
   "$ROOT/Sources/main.swift" \
   "$ROOT/Sources/CallQuiet.swift" \
   "$ROOT/Sources/Updater.swift" \
-  "$ROOT/Sources/Cutscene.swift" \
   -o "$BIN/Klaw"
 
 echo "[2/4] copy resources"
@@ -33,6 +32,8 @@ mkdir -p "$RES/Sounds"
 cp -R "$ROOT/Resources/Sounds/" "$RES/Sounds/"
 mkdir -p "$RES/Fonts"
 cp -R "$ROOT/Resources/Fonts/" "$RES/Fonts/"
+mkdir -p "$RES/Mascot"
+cp -R "$ROOT/Resources/Mascot/" "$RES/Mascot/"
 
 echo "[3/4] codesign"
 codesign --force --deep --sign - "$APP"
