@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Klaw v3.2.0 | ASMR keyboard and mouse sounds for macOS</title>
-  <meta name="description" content="A black keycap mascot for quieter typing. Thirty-six keyboard, mouse, nature and instrument voices. Download free for macOS. 100% on-device and offline.">
-  <meta name="theme-color" content="#f5f5f7">
+  <title>Klaw v3.2.0 — Every keystroke, a moment of calm. | macOS</title>
+  <meta name="description" content="Klaw turns typing into calm: 36 tactile, natural and musical voices, a glossy keycap companion and a warm dashboard. Free for macOS, 100% on-device.">
+  <meta name="theme-color" content="#f6f1e6">
   <meta name="color-scheme" content="light">
   <meta name="author" content="benzz9769">
   <link rel="canonical" href="https://benzz9769.github.io/klaw/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Klaw">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Klaw v3.2.0">
-  <meta property="og:description" content="A little ritual in every keystroke. A keycap mascot and 36 tactile, natural and musical voices. Free for macOS, 100% on-device.">
+  <meta property="og:title" content="Klaw v3.2.0 — Every keystroke, a moment of calm.">
+  <meta property="og:description" content="36 tactile, natural and musical voices, a glossy keycap companion and a warm dashboard. Free for macOS, 100% on-device.">
   <meta property="og:url" content="https://benzz9769.github.io/klaw/">
   <meta property="og:image" content="https://benzz9769.github.io/klaw/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Klaw v3.2.0, a Japanese-minimal ASMR keyboard app for macOS">
+  <meta property="og:image:alt" content="Klaw v3.2.0 — Every keystroke, a moment of calm.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Klaw v3.2.0">
-  <meta name="twitter:description" content="A little ritual in every keystroke. A keycap mascot and 36 tactile, natural and musical voices. Free for macOS, 100% on-device.">
+  <meta name="twitter:title" content="Klaw v3.2.0 — Every keystroke, a moment of calm.">
+  <meta name="twitter:description" content="36 tactile, natural and musical voices, a glossy keycap companion and a warm dashboard. Free for macOS, 100% on-device.">
   <meta name="twitter:image" content="https://benzz9769.github.io/klaw/images/og-image.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -34,16 +34,16 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Klaw",
-    "alternateName": "Klaw",
+    "alternateName": "Klaw 苔",
     "operatingSystem": "macOS 14 Sonoma or later, Apple silicon",
     "applicationCategory": "UtilitiesApplication",
-        "softwareVersion": "3.2.0",
-    "fileSize": "18MB",
+    "softwareVersion": "3.2.0",
+    "fileSize": "21MB",
     "downloadUrl": "https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip",
     "codeRepository": "https://github.com/benzz9769/klaw",
     "license": "https://github.com/benzz9769/klaw/blob/main/LICENSE",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "A Japanese-minimal ASMR keyboard, mouse, nature and instrument sound app for macOS. 100% on-device and offline."
+    "description": "Klaw turns typing into calm: 36 tactile, natural and musical voices, a glossy keycap companion and a warm dashboard. Free for macOS, 100% on-device and offline."
   }
   </script>
 </head>
@@ -51,29 +51,36 @@
   <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
 
   <header class="site-nav">
-    <div class="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-2 px-4 sm:px-6">
-      <a class="brand" href="#top" data-i18n-aria="nav.home" aria-label="Klaw — home">
-        <img class="brand-icon" src="images/klaw-icon-256.png" width="34" height="34" alt="">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Klaw home" data-i18n-aria="nav.home">
+        <img class="brand-icon" src="images/klaw-icon-256.png" width="36" height="36" alt="">
         <span class="brand-word">Klaw</span>
-        <span class="brand-seal hanko" aria-hidden="true">苔</span>
+        <span class="brand-seal" aria-hidden="true">苔</span>
       </a>
 
-      <nav class="hidden items-center gap-7 lg:flex" data-i18n-aria="nav.primary" aria-label="Primary">
-        <a class="nav-link" href="#story" data-i18n="nav.story">Story</a>
-        <a class="nav-link" href="#download" data-i18n="nav.sounds">Sounds</a>
-        <a class="nav-link" href="#install" data-i18n="nav.install">Install</a>
+      <nav class="nav-links" data-i18n-aria="nav.aria" aria-label="Primary">
+        <a href="#sounds" data-i18n="nav.sounds">Sounds</a>
+        <a href="#features" data-i18n="nav.features">What’s new</a>
+        <a href="#install" data-i18n="nav.install">Install</a>
       </nav>
 
-      <div class="flex min-w-0 items-center gap-2 sm:gap-3">
-        <div class="lang-switch" role="group" data-i18n-aria="nav.langAria" aria-label="Choose language">
-          <button class="lang-btn is-active" type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
-          <button class="lang-btn" type="button" data-lang="th" aria-pressed="false" lang="th">ไทย</button>
-          <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
-          <button class="lang-btn" type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button>
+      <div class="nav-right">
+        <div class="lang-switch">
+          <button class="lang-toggle" type="button" aria-expanded="false" aria-haspopup="listbox" data-i18n-aria="nav.langAria" aria-label="Choose language">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z"/></svg>
+            <span class="lang-current">EN</span>
+            <svg class="lang-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="lang-menu" role="listbox" hidden>
+            <button type="button" role="option" data-lang="en" aria-selected="true">English</button>
+            <button type="button" role="option" data-lang="th" aria-selected="false" lang="th">ไทย</button>
+            <button type="button" role="option" data-lang="ja" aria-selected="false" lang="ja">日本語</button>
+            <button type="button" role="option" data-lang="zh" aria-selected="false" lang="zh-CN">中文</button>
+          </div>
         </div>
         <a class="nav-download" href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
-          <span data-i18n="nav.download">Download</span>
+          <span data-i18n="nav.download">Download free</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
         </a>
       </div>
     </div>
@@ -82,136 +89,105 @@
   <main id="main">
     <!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="hero-grid-lines" aria-hidden="true"></div>
-      <div class="hero-enso" aria-hidden="true"></div>
-      <div class="hero-inner mx-auto w-full max-w-[1280px] px-5 sm:px-8">
-        <a class="hero-pill" href="#story">
+      <div class="hero-leaves" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <a class="hero-pill" href="#features">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span class="hero-pill-new" data-i18n="hero.badgeNew">Just updated</span>
-          <span class="hero-pill-sep" aria-hidden="true"></span>
-          <span data-i18n="hero.badgeVer">v3.2.0</span>
+          <span data-i18n="hero.badgeNew">v3.2.0 · Keycap Edition</span>
+          <span class="pill-sep" aria-hidden="true"></span>
+          <span data-i18n="hero.badgeVoices">36 voices</span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </a>
 
         <h1 class="hero-title" id="hero-title">
-          <span class="line" data-i18n="hero.titleA">A little ritual</span>
-          <span class="line line-2 gradient-jade" data-i18n="hero.titleB">in every keystroke.</span>
+          <span class="line" data-i18n="hero.t1">Every keystroke,</span>
+          <span class="line line-2"><span data-i18n="hero.t2a">a moment of </span><mark class="hl" data-i18n="hero.t2b">calm.</mark></span>
         </h1>
-        <p class="hero-lead" data-i18n="hero.lead">Meet the keycap mascot who turns typing into calm. Thirty-six tactile, natural and musical voices. One quiet place to type.</p>
+        <p class="hero-lead" data-i18n="hero.lead">Meet Klaw — a glossy little keycap, thirty-six tactile, natural and musical voices, and one quiet place to type. Made for Mac, entirely on your Mac.</p>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip" target="_blank" rel="noopener noreferrer">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
-            <span data-i18n="hero.dl">Download Now</span>
+          <a class="btn btn-primary btn-lg" href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip" target="_blank" rel="noopener noreferrer">
+            <svg width="17" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 1.43c0 1.14-.5 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.49-.12-1.12.42-2.3 1.02-3.06.7-.84 1.94-1.5 2.9-1.57.08.02.17.04.25.06zM20.99 17.1c-.55 1.28-.82 1.85-1.53 2.98-.99 1.58-2.39 3.54-4.12 3.56-1.54.01-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.06-1.79-4.05-3.36-2.77-4.42-3.06-9.6-1.35-12.36 1.21-1.96 3.13-3.11 4.93-3.11 1.83 0 2.98 1.01 4.5 1.01 1.47 0 2.37-1.01 4.49-1.01 1.6 0 3.3.87 4.51 2.38-3.96 2.17-3.32 7.82.72 9.91z"/></svg>
+            <span data-i18n="hero.dl">Download free for macOS</span>
           </a>
-          <a class="btn btn-ghost" href="#story">
-            <span data-i18n="hero.more">See what’s new</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+          <a class="btn btn-ghost btn-lg" href="#sounds">
+            <span data-i18n="hero.explore">Explore sounds</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5.2v13.6l11.2-6.8L7 5.2Z"/></svg>
           </a>
         </div>
 
         <div class="hero-meta">
-          <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span data-i18n="hero.m1">Free forever</span></span>
-          <span><span data-i18n="hero.m2">macOS 14+</span></span>
-          <span><span data-i18n="hero.m3">Apple silicon</span></span>
-          <span><span data-i18n="hero.m4">100% on-device</span></span>
+          <span data-i18n="hero.m1">v3.2.0</span><i aria-hidden="true"></i>
+          <span data-i18n="hero.m2">21 MB</span><i aria-hidden="true"></i>
+          <span data-i18n="hero.m3">macOS 14 or later</span><i aria-hidden="true"></i>
+          <span data-i18n="hero.m4">Apple silicon</span>
         </div>
 
         <div class="hero-stage">
-          <span class="vertical-jp vertical-left" aria-hidden="true">苔の森で、音を聴く。</span>
-          <span class="vertical-jp vertical-right" aria-hidden="true">静けさを、打つ。</span>
-
-          <div class="model-stage model-hero" id="heroModel" role="img" data-i18n-aria="hero.macAria" aria-label="Interactive 3D MacBook Pro 14-inch M5 running Klaw v3.2.0 on the Play screen with Walnut Tactile and the keycap mascot.">
-            <div class="model-halo" aria-hidden="true"></div>
-            <img class="model-poster" src="assets/models/poster-hero.webp" width="1360" height="1020" alt="" fetchpriority="high" decoding="async">
+          <div class="model-stage model-hero" id="heroModel" role="img" data-i18n-aria="hero.macAria" aria-label="Live 3D MacBook floating between two moss-covered stones, running the Klaw v3.2 dashboard.">
+            <img class="model-poster" src="assets/models/poster-hero.webp" width="1360" height="907" alt="" fetchpriority="high" decoding="async">
             <canvas class="model-canvas" id="heroCanvas" width="680" height="510" aria-hidden="true"></canvas>
           </div>
-
-          <a class="hero-scroll" href="#story">
-            <span class="scroll-mouse" aria-hidden="true"><i></i></span>
-            <span data-i18n="hero.scroll">Scroll to explore</span>
-          </a>
         </div>
+
+        <a class="hero-scroll" href="#story">
+          <span class="scroll-mouse" aria-hidden="true"><i></i></span>
+          <span data-i18n="hero.scroll">Scroll to explore</span>
+        </a>
       </div>
     </section>
 
-    <!-- NUMBERS -->
-    <section class="stats-band" aria-label="Klaw at a glance">
-      <div class="stats-grid mx-auto w-full max-w-[1180px] px-3 sm:px-6" data-reveal>
-        <div class="stat"><div class="stat-value">20</div><div class="stat-label" data-i18n="stats.voices">voices to explore</div></div>
-        <div class="stat"><div class="stat-value">03</div><div class="stat-label" data-i18n="stats.ambience">ambience loops</div></div>
-        <div class="stat"><div class="stat-value">04</div><div class="stat-label" data-i18n="stats.langs">app languages</div></div>
-        <div class="stat"><div class="stat-value">100<span class="suffix">%</span></div><div class="stat-label" data-i18n="stats.offline">on-device &amp; offline</div></div>
-      </div>
-    </section>
-
-    <!-- SOUND CATEGORIES -->
-    <section class="sound-categories" id="sound-categories" aria-labelledby="sound-categories-title">
-      <div class="sound-categories-inner mx-auto w-full max-w-[1280px] px-5 sm:px-8">
-        <div class="trust-row" aria-label="Klaw benefits">
-          <span><b aria-hidden="true">∞</b><span data-i18n="hero.m1">Free forever</span></span>
-          <i aria-hidden="true"></i>
-          <span><b aria-hidden="true">⌁</b><span data-i18n="hero.m4">100% on-device</span></span>
-          <i aria-hidden="true"></i>
-          <span><b aria-hidden="true">◇</b><span data-i18n="categories.private">No typing data collected</span></span>
-        </div>
-        <h2 id="sound-categories-title" class="categories-title" data-i18n="categories.title">Sounds for your state of mind</h2>
-        <div class="category-grid">
-          <a class="category-card category-keyboard" href="#story"><span class="category-icon" aria-hidden="true">⌨</span><span class="category-copy"><strong data-i18n="categories.keyboard">Keyboard sounds</strong><small data-i18n="categories.keyboardSub">A sound for every style</small></span></a>
-          <a class="category-card category-nature" href="#story"><span class="category-icon" aria-hidden="true">♧</span><span class="category-copy"><strong data-i18n="categories.nature">Nature sounds</strong><small data-i18n="categories.natureSub">Unwind at any time</small></span></a>
-          <a class="category-card category-music" href="#story"><span class="category-icon" aria-hidden="true">♫</span><span class="category-copy"><strong data-i18n="categories.music">Musical sounds</strong><small data-i18n="categories.musicSub">Set the atmosphere</small></span></a>
-        </div>
+    <!-- TRUST -->
+    <section class="trust-band" aria-label="Klaw benefits">
+      <div class="trust-row">
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.2 8.5c-2.3 0-3.6 1.7-6.2 3.5-2.6 1.8-3.9 3.5-6.2 3.5a3.5 3.5 0 0 1 0-7c2.3 0 3.6 1.7 6.2 3.5 2.6 1.8 3.9 3.5 6.2 3.5a3.5 3.5 0 0 0 0-7Z"/></svg><span data-i18n="trust.t1">Free forever</span></span>
+        <i aria-hidden="true"></i>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="trust.t2">Works 100% offline</span></span>
+        <i aria-hidden="true"></i>
+        <span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M9 12h6"/></svg><span data-i18n="trust.t3">No typing data collected</span></span>
       </div>
     </section>
 
     <!-- SCROLLYTELLING -->
     <section class="story" id="story" aria-labelledby="story-heading">
       <div class="story-pin" data-act="0">
-        <div class="story-aura" aria-hidden="true"></div>
         <div class="story-head">
-          <h2 class="story-head-pill" id="story-heading"><span class="mark" aria-hidden="true"></span><span data-i18n="story.eyebrow">Three quiet upgrades</span></h2>
-          <span class="story-head-jp" lang="ja" aria-hidden="true">三つの静けさ</span>
+          <h2 class="story-eyebrow" id="story-heading"><span class="mark" aria-hidden="true"></span><span data-i18n="story.eyebrow">Three quiet upgrades</span></h2>
         </div>
 
         <div class="story-grid">
-          <!-- Feature 1 -->
           <article class="feature-card" data-side="left" data-feature="0">
-            <span class="feature-kanji" aria-hidden="true">音</span>
             <p class="feature-kicker" data-i18n="f1.kicker">01 · Sound library</p>
             <h3 class="feature-title" data-i18n="f1.title">Every key finds its voice.</h3>
-            <p class="feature-body" data-i18n="f1.body">Ten keyboards, from Matcha Linear to Sumi Ink. Kumo Click for your mouse. Four nature moods and five instruments, all one click away.</p>
-            <div class="feature-chip"><span class="chip-dot" aria-hidden="true"></span><span data-i18n="f1.chip">36 voices</span></div>
+            <p class="feature-body" data-i18n="f1.body">Fifteen keyboards, from Creamy Thock to Walnut Tactile. Nine mice, four nature moods and eight instruments — thirty-six voices, one click away.</p>
+            <div class="feature-chip"><span class="chip-dot" aria-hidden="true"></span><span data-i18n="f1.chip">36 voices · 4 families</span></div>
           </article>
 
-          <!-- Feature 2 -->
           <article class="feature-card" data-side="right" data-feature="1">
-            <span class="feature-kanji" aria-hidden="true">間</span>
             <p class="feature-kicker" data-i18n="f2.kicker">02 · Tune &amp; layer</p>
-            <h3 class="feature-title" data-i18n="f2.title">Shape the room around you.</h3>
-            <p class="feature-body" data-i18n="f2.body">Dial in the perfect tone with live EQ, then layer soft mouse clicks, rain, a stream or wind beneath your keys.</p>
-            <div class="feature-chip"><span class="chip-dot" aria-hidden="true"></span><span data-i18n="f2.chip">Live EQ · Mouse · Ambience</span></div>
+            <h3 class="feature-title" data-i18n="f2.title">Mix the room around you.</h3>
+            <p class="feature-body" data-i18n="f2.body">Separate keyboard and mouse volume, a deep-to-bright live EQ, and rain, stream or wind layered softly beneath your keys.</p>
+            <div class="feature-chip"><span class="chip-dot" aria-hidden="true"></span><span data-i18n="f2.chip">Dual volume · Live EQ · Ambience</span></div>
           </article>
 
-          <!-- Feature 3 -->
           <article class="feature-card" data-side="left" data-feature="2">
-            <span class="feature-kanji" aria-hidden="true">静</span>
             <p class="feature-kicker" data-i18n="f3.kicker">03 · Quiet &amp; personal</p>
             <h3 class="feature-title" data-i18n="f3.title">Quiet when it matters.</h3>
-            <p class="feature-body" data-i18n="f3.body">Klaw fades out when a call uses your microphone, waits in the menu bar, and speaks four languages. Dress it in washi light or sumi dark.</p>
-            <div class="feature-chip"><span class="chip-dot" aria-hidden="true"></span><span data-i18n="f3.chip">Auto-quiet · Menu bar · 4 languages</span></div>
+            <p class="feature-body" data-i18n="f3.body">Klaw fades out when a call uses your microphone, waits in the menu bar, updates itself from GitHub and speaks four languages.</p>
+            <div class="feature-chip"><span class="chip-dot" aria-hidden="true"></span><span data-i18n="f3.chip">Call quiet · Auto-update · 4 languages</span></div>
           </article>
 
-          <!-- Live 3D MacBook. The model turns on scroll while its screen crossfades through the three features. -->
+          <!-- Live 3D MacBook: turns on scroll while the screen crossfades through the v3.2 UI. -->
           <div class="story-device">
-            <div class="model-stage model-story" id="storyModel" role="img" data-i18n-aria="story.macAria" aria-label="Interactive 3D MacBook Pro 14-inch M5 turning to show Klaw's sound library, tune studio and quiet settings.">
-              <div class="model-halo" aria-hidden="true"></div>
-              <img class="model-poster" src="assets/models/poster-story.webp" width="1520" height="1140" alt="" loading="lazy" decoding="async">
+            <div class="model-stage model-story" id="storyModel" role="img" data-i18n-aria="story.macAria" aria-label="Live 3D MacBook turning on scroll to show Klaw's sound library, warm dashboard and quiet settings.">
+              <img class="model-poster" src="assets/models/poster-story.webp" width="1200" height="900" alt="" loading="lazy" decoding="async">
               <canvas class="model-canvas" id="storyCanvas" width="760" height="570" aria-hidden="true"></canvas>
             </div>
           </div>
         </div>
 
-        <div class="story-progress" role="group" aria-label="Feature progress">
+        <div class="story-progress" role="group" data-i18n-aria="story.progressAria" aria-label="Feature progress">
           <button class="progress-step is-active" type="button" data-step="0" aria-current="step"><span class="num">01</span><span class="bar" aria-hidden="true"></span><span data-i18n="story.p1">Sound</span></button>
           <button class="progress-step" type="button" data-step="1"><span class="num">02</span><span class="bar" aria-hidden="true"></span><span data-i18n="story.p2">Tune</span></button>
           <button class="progress-step" type="button" data-step="2"><span class="num">03</span><span class="bar" aria-hidden="true"></span><span data-i18n="story.p3">Quiet</span></button>
@@ -219,81 +195,256 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta-section" id="download" aria-labelledby="cta-title">
-      <div class="cta-sun" aria-hidden="true"></div>
-      <div class="cta-enso" aria-hidden="true"></div>
-      <div class="cta-kanji" aria-hidden="true">苔</div>
-      <div class="relative z-[1] mx-auto w-full max-w-[1180px] px-5 sm:px-8">
-        <div class="cta-header" data-reveal>
-          <span class="eyebrow" data-i18n="cta.eyebrow">Keycap Edition · Version 3.1.0</span>
-          <h2 class="cta-title" id="cta-title"><span data-i18n="cta.titleA">Bring a little calm</span><span class="gradient-warm" data-i18n="cta.titleB">to your keyboard.</span></h2>
-          <p class="cta-lead" data-i18n="cta.lead">Free, open source, and entirely yours. No account, no subscription, no cloud.</p>
+    <!-- SHOWCASE (dark glass panel on cream, reference: Klack) -->
+    <section class="showcase" id="showcase" aria-labelledby="showcase-title">
+      <div class="section-inner">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow" data-i18n="showcase.eyebrow">The v3.2 dashboard</span>
+          <h2 class="display" id="showcase-title"><span data-i18n="showcase.t1">Every sound,</span><span class="display-line"><span data-i18n="showcase.t2a">tuned to your </span><mark class="hl hl-pink" data-i18n="showcase.t2b">touch.</mark></span></h2>
+          <p class="section-lead" data-i18n="showcase.lead">A compact 740 × 500 window with a charcoal glow, frosted cards, a serif voice title and a gold Premium badge. Keyboard and mouse volumes now sit side by side on one warm dashboard.</p>
         </div>
 
-        <div class="cta-card" data-reveal>
-          <div class="cta-card-grid">
-            <div class="price-col">
-              <div class="price-brand"><img src="images/klaw-icon-256.png" width="29" height="29" alt=""><span>Klaw</span><span class="hanko" aria-hidden="true">苔</span></div>
-              <p class="price-label" data-i18n="cta.priceLabel">Price</p>
-              <p class="price-value" data-i18n="cta.price">Free</p>
-              <p class="price-note" data-i18n="cta.priceNote">Forever. No account needed.</p>
-            </div>
+        <div class="showcase-panel" data-reveal>
+          <div class="panel-orbs" aria-hidden="true"><i class="orb orb-a"></i><i class="orb orb-b"></i><i class="orb orb-c"></i></div>
+          <figure class="shot shot-main">
+            <img src="images/app-main.webp" width="740" height="500" alt="Klaw v3.2 dashboard: the glossy black keycap with Hall Effect, the Premium badge, keys and separate keyboard and mouse volume sliders." data-i18n-alt="showcase.altMain" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot shot-sounds" aria-hidden="true">
+            <img src="images/app-sounds.webp" width="740" height="500" alt="" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot shot-settings" aria-hidden="true">
+            <img src="images/app-settings.webp" width="740" height="500" alt="" loading="lazy" decoding="async">
+          </figure>
+        </div>
 
-            <div class="cta-actions-col">
-              <a class="btn btn-primary" href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip" target="_blank" rel="noopener noreferrer">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
+        <div class="spec-row" data-reveal>
+          <div class="spec"><div class="spec-value">36</div><div class="spec-label" data-i18n="showcase.s1">voices to explore</div></div>
+          <div class="spec"><div class="spec-value">740×500</div><div class="spec-label" data-i18n="showcase.s2">compact window</div></div>
+          <div class="spec"><div class="spec-value">2</div><div class="spec-label" data-i18n="showcase.s3">independent volumes</div></div>
+          <div class="spec"><div class="spec-value">100<span class="suffix">%</span></div><div class="spec-label" data-i18n="showcase.s4">on-device &amp; offline</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOUND CATEGORIES -->
+    <section class="sounds" id="sounds" aria-labelledby="sounds-title">
+      <div class="section-inner">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow" data-i18n="sounds.eyebrow">The library</span>
+          <h2 class="display display-md" id="sounds-title" data-i18n="sounds.title">Sounds for your state of mind.</h2>
+          <span class="dash" aria-hidden="true"></span>
+          <p class="section-lead" data-i18n="sounds.lead">Fifteen keyboards, nine mice, four nature moods and eight instruments. Pick a family and find the voice that fits your rhythm.</p>
+        </div>
+
+        <div class="category-grid">
+          <a class="category-card" href="#voice-keyboards" data-reveal>
+            <img src="images/cat-keyboard.webp" width="1000" height="667" alt="" loading="lazy" decoding="async">
+            <span class="category-shade" aria-hidden="true"></span>
+            <span class="category-copy">
+              <span class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h.01M11 14h.01M15 14h.01M18 14h.01"/></svg></span>
+              <span class="category-text"><strong data-i18n="sounds.c1t">Keyboard sounds</strong><small data-i18n="sounds.c1s">A sound for every style</small></span>
+            </span>
+          </a>
+          <a class="category-card" href="#voice-nature" data-reveal>
+            <img src="images/cat-nature.webp" width="1000" height="667" alt="" loading="lazy" decoding="async">
+            <span class="category-shade" aria-hidden="true"></span>
+            <span class="category-copy">
+              <span class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-7 4-12 9-13-1 8-4 12-9 13Z"/><path d="M12 21C8 13 5 10 2 9c1 6 4 10 10 12Z"/><path d="M12 21v-5"/></svg></span>
+              <span class="category-text"><strong data-i18n="sounds.c2t">Nature sounds</strong><small data-i18n="sounds.c2s">Unwind at any time</small></span>
+            </span>
+          </a>
+          <a class="category-card" href="#voice-instruments" data-reveal>
+            <img src="images/cat-music.webp" width="1000" height="667" alt="" loading="lazy" decoding="async">
+            <span class="category-shade" aria-hidden="true"></span>
+            <span class="category-copy">
+              <span class="category-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+              <span class="category-text"><strong data-i18n="sounds.c3t">Musical sounds</strong><small data-i18n="sounds.c3s">Set the atmosphere</small></span>
+            </span>
+          </a>
+        </div>
+
+        <div class="voice-groups" id="library" data-reveal>
+          <div class="voice-group" id="voice-keyboards">
+            <h3><span data-i18n="sounds.g1">Keyboards</span><em>15</em></h3>
+            <div class="chips">
+              <span class="chip">Creamy Thock</span><span class="chip">Cherry Blue</span><span class="chip">MX Brown Tactile</span><span class="chip">Topre Deep</span><span class="chip">Silent ASMR</span><span class="chip">Matcha Linear</span><span class="chip">Sakura Clicky</span><span class="chip">Sumi Ink</span><span class="chip">Take Bamboo</span><span class="chip">Washi Origami</span><span class="chip chip-new">Walnut Tactile</span><span class="chip chip-new">Ivory Marbly</span><span class="chip chip-new">Aluminium Clack</span><span class="chip chip-new">Gasket Velvet</span><span class="chip chip-new">Hall Effect</span>
+            </div>
+          </div>
+          <div class="voice-group" id="voice-mouse">
+            <h3><span data-i18n="sounds.g2">Mouse</span><em>9</em></h3>
+            <div class="chips">
+              <span class="chip">Kumo Click</span><span class="chip chip-new">Optical Snap</span><span class="chip chip-new">Mechanical Crisp</span><span class="chip chip-new">Heavy Alloy</span><span class="chip chip-new">Night Stealth</span><span class="chip chip-new">Arcade Pulse</span><span class="chip chip-new">Kalimba Tap</span><span class="chip chip-new">Marimba Pop</span><span class="chip chip-new">Glass Harp Bells</span>
+            </div>
+          </div>
+          <div class="voice-group" id="voice-nature">
+            <h3><span data-i18n="sounds.g3">Nature</span><em>4</em></h3>
+            <div class="chips">
+              <span class="chip">Ame Rain</span><span class="chip">Kawa Stream</span><span class="chip">Kaze Wind</span><span class="chip">Yuki Snow</span>
+            </div>
+          </div>
+          <div class="voice-group" id="voice-instruments">
+            <h3><span data-i18n="sounds.g4">Instruments</span><em>8</em></h3>
+            <div class="chips">
+              <span class="chip">Koto</span><span class="chip">Shamisen</span><span class="chip">Fue</span><span class="chip">Taiko</span><span class="chip">Suzu</span><span class="chip chip-new">Upright Piano</span><span class="chip chip-new">Nylon Guitar</span><span class="chip chip-new">Ranad Ek</span>
+            </div>
+          </div>
+        </div>
+        <p class="library-foot" data-i18n="sounds.foot">New in 3.2 marked in moss. Ambience loops — rain, stream and wind — can be layered under any voice.</p>
+      </div>
+    </section>
+
+    <!-- FEATURES (bento) -->
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="section-inner">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow" data-i18n="new.eyebrow">New in 3.2</span>
+          <h2 class="display display-md" id="features-title" data-i18n="new.title">More ways to make it yours.</h2>
+          <span class="dash" aria-hidden="true"></span>
+          <p class="section-lead" data-i18n="new.lead">The biggest update yet, shaped around one idea: your keyboard should feel good to hear.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card b1" data-reveal>
+            <div class="bento-keycap" aria-hidden="true">
+              <span class="keycap-glow"></span>
+              <img src="images/klaw-icon-256.png" width="168" height="168" alt="" loading="lazy" decoding="async">
+              <span class="keycap-ring"></span>
+            </div>
+            <div class="bento-copy">
+              <span class="bento-tag" data-i18n="new.a.tag">Keycap mascot</span>
+              <h3 data-i18n="new.a.t">A little companion on your desk.</h3>
+              <p data-i18n="new.a.b">A glossy black keycap with two bright capsule eyes. It rests on the Play screen, dips softly every time you press a key, and each voice tints its thumbnail in the library.</p>
+            </div>
+          </article>
+
+          <article class="bento-card b2" data-reveal>
+            <div class="bento-copy">
+              <span class="bento-tag" data-i18n="new.b.tag">Warm dashboard</span>
+              <h3 data-i18n="new.b.t">Frosted cards. A serif voice title.</h3>
+              <p data-i18n="new.b.b">The 740 × 500 window now wears a charcoal glow and a gold Premium badge that marks the finer voices in your collection.</p>
+            </div>
+            <figure class="bento-shot">
+              <img src="images/app-sounds.webp" width="740" height="500" alt="Klaw 3.2 sound library with warm frosted cards and tinted keycap thumbnails." data-i18n-alt="new.b.alt" loading="lazy" decoding="async">
+            </figure>
+          </article>
+
+          <article class="bento-card b3" data-reveal>
+            <div class="bento-copy">
+              <span class="bento-tag" data-i18n="new.c.tag">Two volumes</span>
+              <h3 data-i18n="new.c.t">Keyboard and mouse, mixed your way.</h3>
+              <p data-i18n="new.c.b">Separate sliders sit side by side on the main screen — keys at 72%, clicks at 100%. Louder mouse clicks arrived in 3.1, and now you can balance them yourself.</p>
+            </div>
+            <div class="slider-demo" aria-hidden="true">
+              <div class="slider-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M6.5 13.5h9"/></svg>
+                <span class="slider-track"><span class="slider-fill" style="width:72%"></span><span class="slider-knob" style="left:72%"></span></span>
+                <b>72%</b>
+              </div>
+              <div class="slider-row">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></svg>
+                <span class="slider-track"><span class="slider-fill" style="width:100%"></span><span class="slider-knob" style="left:100%"></span></span>
+                <b>100%</b>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card b4" data-reveal>
+            <div class="bento-copy">
+              <span class="bento-tag" data-i18n="new.d.tag">16 new voices</span>
+              <h3 data-i18n="new.d.t">From gaming mice to a ranad ek.</h3>
+              <p data-i18n="new.d.b">Five premium keyboards, five gaming mice, three instrument mice, an upright piano, a nylon guitar and a ranad ek join the library — thirty-six voices in total.</p>
+            </div>
+            <div class="big-number" aria-hidden="true"><span>+16</span><small>voices</small></div>
+          </article>
+
+          <article class="bento-card b5" data-reveal>
+            <div class="bento-copy">
+              <span class="bento-tag" data-i18n="new.e.tag">Call quiet</span>
+              <h3 data-i18n="new.e.t">It knows when to be silent.</h3>
+              <p data-i18n="new.e.b">When another app uses your microphone — or FaceTime or Phone is in a call — Klaw fades out on its own and returns when you hang up. Your own playback never counts as a call.</p>
+            </div>
+            <div class="wave-demo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+
+          <article class="bento-card b6" data-reveal>
+            <div class="bento-copy">
+              <span class="bento-tag" data-i18n="new.f.tag">Updates &amp; privacy</span>
+              <h3 data-i18n="new.f.t">New versions, without the hunt.</h3>
+              <p data-i18n="new.f.b">Ask Klaw to check GitHub Releases and it downloads, installs and relaunches the latest version for you. Everything else stays on your Mac: no account, no tracking, no typing history.</p>
+            </div>
+            <div class="bento-badges">
+              <span class="badge-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg><span data-i18n="new.f.badge1">Auto-update from GitHub</span></span>
+              <span class="badge-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.3 7 10 4-1.7 7-5.6 7-10V6l-7-3Z"/></svg><span data-i18n="new.f.badge2">100% on-device</span></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="download" aria-labelledby="cta-title">
+      <div class="section-inner">
+        <div class="cta-card" data-reveal>
+          <div class="cta-glow" aria-hidden="true"></div>
+          <div class="cta-main">
+            <span class="eyebrow eyebrow-light" data-i18n="cta.eyebrow">Free for macOS</span>
+            <h2 class="display display-md cta-title" id="cta-title"><span data-i18n="cta.t1">Bring a little </span><mark class="hl hl-butter" data-i18n="cta.t2">calm</mark><span data-i18n="cta.t3"> to your keyboard.</span></h2>
+            <p class="cta-lead" data-i18n="cta.lead">Free, open source, and entirely yours. No account, no subscription, no cloud.</p>
+            <div class="cta-actions">
+              <a class="btn btn-cream btn-lg" href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip" target="_blank" rel="noopener noreferrer">
+                <svg width="17" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 1.43c0 1.14-.5 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.49-.12-1.12.42-2.3 1.02-3.06.7-.84 1.94-1.5 2.9-1.57.08.02.17.04.25.06zM20.99 17.1c-.55 1.28-.82 1.85-1.53 2.98-.99 1.58-2.39 3.54-4.12 3.56-1.54.01-1.94-1-4.03-.99-2.09.01-2.53 1.01-4.07.99-1.73-.02-3.06-1.79-4.05-3.36-2.77-4.42-3.06-9.6-1.35-12.36 1.21-1.96 3.13-3.11 4.93-3.11 1.83 0 2.98 1.01 4.5 1.01 1.47 0 2.37-1.01 4.49-1.01 1.6 0 3.3.87 4.51 2.38-3.96 2.17-3.32 7.82.72 9.91z"/></svg>
                 <span data-i18n="cta.dl">Download for macOS</span>
               </a>
               <a class="cta-github" href="https://github.com/benzz9769/klaw" target="_blank" rel="noopener noreferrer">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.54.12-3.21 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.67.25 2.9.12 3.21.77.84 1.23 1.92 1.23 3.23 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5Z"/></svg>
-                <span data-i18n="cta.github">View source on GitHub</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.42-4.04-1.42-.55-1.38-1.33-1.75-1.33-1.75-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.31-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.31-.54-1.54.12-3.21 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.67.25 2.9.12 3.21.77.84 1.23 1.92 1.23 3.23 0 4.62-2.8 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.21.69.82.57A12 12 0 0 0 12 .5Z"/></svg>
+                <span data-i18n="cta.gh">View source on GitHub</span>
               </a>
-              <div class="cta-meta"><span>v3.2.0</span><span>18 MB</span><span>macOS 14+</span><span>Apple silicon</span></div>
-              <div class="cta-updated"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="footer.updated">Updated January 2027</span><span>·</span><span>Keycap Edition</span></div>
             </div>
-
-            <div class="cta-includes">
-              <p class="includes-title" data-i18n="cta.includes">Inside the Keycap Edition</p>
-              <ul class="includes-list">
-                <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i1">36 voices, with separate mouse packs</span></li>
-                <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i2">Rain, stream and wind ambience</span></li>
-                <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i3">Auto-quiet during calls</span></li>
-                <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i4">Washi light and sumi dark themes</span></li>
-                <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i5">Thai, English, Japanese and Chinese</span></li>
-              </ul>
-            </div>
+            <div class="cta-meta"><span>v3.2.0</span><i aria-hidden="true"></i><span>21 MB</span><i aria-hidden="true"></i><span data-i18n="cta.m1">macOS 14 or later</span><i aria-hidden="true"></i><span data-i18n="cta.m2">Apple silicon</span></div>
           </div>
+
+          <aside class="cta-side">
+            <p class="price-label" data-i18n="cta.priceLabel">Price</p>
+            <p class="price-value" data-i18n="cta.price">Free</p>
+            <p class="price-note" data-i18n="cta.priceNote">Forever. No account needed.</p>
+            <p class="includes-title" data-i18n="cta.includes">Inside Klaw 3.2</p>
+            <ul class="includes-list">
+              <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i1">36 voices, with nine mouse packs</span></li>
+              <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i2">Separate keyboard &amp; mouse volume</span></li>
+              <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i3">Rain, stream and wind ambience</span></li>
+              <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i4">Call quiet &amp; updates from GitHub</span></li>
+              <li><span class="check-ico" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg></span><span data-i18n="cta.i5">Thai, English, Japanese and Chinese</span></li>
+            </ul>
+          </aside>
         </div>
       </div>
     </section>
 
     <!-- INSTALL -->
     <section class="install-section" id="install" aria-labelledby="install-title">
-      <div class="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
-        <div class="install-head" data-reveal>
-          <div>
-            <span class="eyebrow" data-i18n="install.eyebrow">Getting started</span>
-            <h2 class="install-title" id="install-title" data-i18n="install.title">On your Mac in a minute.</h2>
-          </div>
-          <p class="install-lead" data-i18n="install.lead">No account. No setup wizard. Just quieter typing.</p>
+      <div class="section-inner">
+        <div class="section-head center" data-reveal>
+          <span class="eyebrow" data-i18n="install.eyebrow">Getting started</span>
+          <h2 class="display display-md" id="install-title" data-i18n="install.title">On your Mac in a minute.</h2>
+          <span class="dash" aria-hidden="true"></span>
+          <p class="section-lead" data-i18n="install.lead">No account. No setup wizard. Just quieter typing.</p>
         </div>
 
         <div class="install-grid">
-          <article class="install-card" data-jp="一" data-reveal>
-            <span class="install-num"><span class="num-line"></span><span data-i18n="install.step1">Step 01</span></span>
+          <article class="install-card" data-reveal>
+            <span class="install-num" aria-hidden="true">01</span>
             <h3 data-i18n="install.s1t">Download &amp; unzip</h3>
             <p data-i18n="install.s1b">Open Klaw.app.zip, then drag Klaw into Applications.</p>
           </article>
-          <article class="install-card" data-jp="二" data-reveal>
-            <span class="install-num"><span class="num-line"></span><span data-i18n="install.step2">Step 02</span></span>
+          <article class="install-card" data-reveal>
+            <span class="install-num" aria-hidden="true">02</span>
             <h3 data-i18n="install.s2t">Open with right-click</h3>
             <p data-i18n="install.s2b">Choose Open the first time. Klaw is ad-hoc signed, not notarized.</p>
           </article>
-          <article class="install-card" data-jp="三" data-reveal>
-            <span class="install-num"><span class="num-line"></span><span data-i18n="install.step3">Step 03</span></span>
+          <article class="install-card" data-reveal>
+            <span class="install-num" aria-hidden="true">03</span>
             <h3 data-i18n="install.s3t">Grant permissions</h3>
-            <p data-i18n="install.s3b">Allow Accessibility and Input Monitoring to hear keys in other apps. In-app play works without them.</p>
+            <p data-i18n="install.s3b">Allow Accessibility and Input Monitoring to hear keys and mouse clicks in other apps. In-app play works without them.</p>
           </article>
         </div>
 
@@ -301,29 +452,63 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/></svg>
           <span data-i18n="install.note">Requires macOS 14 Sonoma or later on Apple silicon. Windows is not available.</span>
         </p>
+
+        <div class="faq" data-reveal>
+          <h3 class="faq-title" data-i18n="faq.title">Good to know</h3>
+          <details>
+            <summary data-i18n="faq.q1">Is Klaw really free?</summary>
+            <p data-i18n="faq.a1">Yes. Klaw is free and open source under the MIT License. No account, subscription or cloud.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q2">Is anything I type recorded?</summary>
+            <p data-i18n="faq.a2">No. Klaw runs 100% on your Mac, keeps no typing history and sends nothing to a server. Only the update check you start contacts GitHub Releases.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q3">Why does macOS ask for Accessibility and Input Monitoring?</summary>
+            <p data-i18n="faq.a3">Those permissions let Klaw hear keys and mouse clicks in other apps. Without them, Play still works inside the app.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q4">How do updates work?</summary>
+            <p data-i18n="faq.a4">Open Settings and choose Check for updates. Klaw reads GitHub Releases and, if a newer Klaw.app.zip exists, downloads, installs and relaunches itself. Coming from v3.0? Install 3.1 or later once by hand first.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q5">Is there a Windows version?</summary>
+            <p data-i18n="faq.a5">Not yet. Klaw 3.2 is available for macOS 14 Sonoma or later on Apple silicon.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
+    <div class="footer-inner">
       <div class="footer-main">
         <div class="footer-brand">
-          <img src="images/klaw-icon-256.png" width="29" height="29" alt="">
-          <div class="footer-brand-copy">
-            <div class="footer-name"><span>Klaw</span><span class="jp" lang="ja">苔</span><span class="sep">/</span><span>Keycap Edition</span><span class="sep">·</span><span>v3.2.0</span></div>
-            <div class="footer-tagline" data-i18n="footer.tagline">A quieter ritual for your Mac.</div>
-          </div>
+          <a class="brand" href="#top" aria-label="Klaw home" data-i18n-aria="nav.home">
+            <img class="brand-icon" src="images/klaw-icon-256.png" width="36" height="36" alt="">
+            <span class="brand-word">Klaw</span>
+            <span class="brand-seal" aria-hidden="true">苔</span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">A quieter ritual for your Mac.</p>
         </div>
-        <div class="footer-links">
-          <a href="https://github.com/benzz9769/klaw" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/benzz9769/klaw/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">Releases</a>
-          <a href="https://github.com/benzz9769/klaw/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer.license">MIT License</a>
-          <a href="https://github.com/benzz9769/klaw/blob/main/Resources/Sounds/CREDITS.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.credits">Sound Credits</a>
+        <div class="footer-cols">
+          <div>
+            <h4 data-i18n="footer.colExplore">Explore</h4>
+            <a href="#sounds" data-i18n="nav.sounds">Sounds</a>
+            <a href="#features" data-i18n="nav.features">What’s new</a>
+            <a href="#install" data-i18n="nav.install">Install</a>
+          </div>
+          <div>
+            <h4 data-i18n="footer.colSource">Source</h4>
+            <a href="https://github.com/benzz9769/klaw" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/benzz9769/klaw/releases" target="_blank" rel="noopener noreferrer" data-i18n="footer.releases">Releases</a>
+            <a href="https://github.com/benzz9769/klaw/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-i18n="footer.license">MIT License</a>
+            <a href="https://github.com/benzz9769/klaw/blob/main/Resources/Sounds/CREDITS.md" target="_blank" rel="noopener noreferrer" data-i18n="footer.credits">Sound Credits</a>
+          </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <span data-i18n="footer.rights">© 2026 Klaw. Code MIT · Sounds CC0 · Inter &amp; Anuphan fonts under OFL.</span>
+        <span data-i18n="footer.rights">© 2027 Klaw. Code MIT · Sounds CC0 · Inter &amp; Anuphan fonts under OFL.</span>
         <a href="#top" data-i18n="footer.top">Back to top</a>
       </div>
     </div>
