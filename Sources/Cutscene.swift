@@ -10,11 +10,13 @@ final class CutscenePlayer {
     var onEvent: (([String: Any]) -> Void)?
 
     private var workItems: [DispatchWorkItem] = []
-    private var startedAt: CFTimeInterval = 0
     private var voiceTake = "take2"
 
     static let defaultTake = "take2"
     static let takes = ["take1", "take2", "take3"]
+
+    /// Voice starts after the banner. Take 2 is about 3.1 s, so the solo waits until 4.9 s.
+    static let soloStart = 4.9
 
     func chooseTake(replay: Bool) -> String {
         if !replay { return Self.defaultTake }
@@ -26,36 +28,46 @@ final class CutscenePlayer {
     func start(replay: Bool, voiceEnabled: Bool, playNote: @escaping (Int, Bool) -> Void, playVoice: @escaping (String) -> Void) {
         stop(notify: false)
         isPlaying = true
-        startedAt = CFAbsoluteTimeGetCurrent()
         let take = chooseTake(replay: replay)
         emit(["type": "cutscene", "phase": "start", "take": take, "voice": voiceEnabled])
 
-        schedule(0.0) { [weak self] in self?.emit(["type": "cutscene", "phase": "open"]) }
-        schedule(1.0) { [weak self] in
-            self?.emit(["type": "cutscene", "phase": "speed"])
-            playNote(8, true)
-        }
-        schedule(2.0) { [weak self] in
-            self?.emit(["type": "cutscene", "phase": "arrive", "caption": "เรียกข้างั้นเหรอ"])
+        schedule(0.00) { [weak self] in self?.emit(["type": "cutscene", "phase": "flash"]) }
+        schedule(0.22) { [weak self] in self?.emit(["type": "cutscene", "phase": "banner"]) }
+        schedule(1.45) { [weak self] in
+            self?.emit(["type": "cutscene", "phase": "cutin", "caption": "เรียกข้างั้นเหรอ"])
             if voiceEnabled { playVoice(take) }
         }
-        schedule(4.0) { [weak self] in self?.emit(["type": "cutscene", "phase": "solo"]) }
+        schedule(Self.soloStart) { [weak self] in self?.emit(["type": "cutscene", "phase": "solo"]) }
 
         let solo = Self.loadSolo()
+        var combo = 0
         for event in solo {
-            let when = 4.0 + event.t
+            combo += 1
+            let hit = combo
+            let when = Self.soloStart + event.t
             schedule(when) { [weak self] in
                 playNote(event.bar, event.hard)
-                self?.emit(["type": "cutscene", "phase": "note", "bar": event.bar, "hard": event.hard])
+                self?.emit([
+                    "type": "cutscene",
+                    "phase": "note",
+                    "bar": event.bar,
+                    "hard": event.hard,
+                    "combo": hit
+                ])
             }
         }
-        let soloEnd = 4.0 + (solo.last?.t ?? 9.0) + 0.45
-        schedule(soloEnd) { [weak self] in
+        let last = solo.last?.t ?? 7.0
+        let climaxAt = Self.soloStart + max(0, last - 0.85)
+        schedule(climaxAt) { [weak self] in
+            self?.emit(["type": "cutscene", "phase": "climax"])
+        }
+        let finishAt = Self.soloStart + last + 0.35
+        schedule(finishAt) { [weak self] in
             playNote(8, true)
             playNote(1, true)
-            self?.emit(["type": "cutscene", "phase": "finale"])
+            self?.emit(["type": "cutscene", "phase": "finish", "combo": solo.count + 2])
         }
-        schedule(soloEnd + 1.6) { [weak self] in
+        schedule(finishAt + 2.3) { [weak self] in
             self?.finish(skipped: false)
         }
     }

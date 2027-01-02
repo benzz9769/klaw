@@ -94,20 +94,55 @@
   .launch{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:var(--bg)}
   .launch.hide{opacity:0;pointer-events:none;transition:opacity .4s ease}
   .launch-inner{display:flex;flex-direction:column;align-items:center;gap:8px}
-  .cut{position:absolute;inset:0;z-index:50;display:none;background:#050706;color:#F6E7C1;overflow:hidden}
+  .cut{position:absolute;inset:0;z-index:50;display:none;background:#050505;color:#F6E7C1;overflow:hidden}
   .cut.show{display:block}
-  .bar{position:absolute;left:0;right:0;height:28px;background:#000}
-  .bar.top{top:0}.bar.bot{bottom:0}
-  .cut-stage{position:absolute;inset:28px 0;display:grid;place-items:center}
-  .cut-title{position:absolute;left:24px;top:42%;font-size:28px;font-weight:800;letter-spacing:.08em}
-  .caption{position:absolute;left:24px;right:24px;bottom:40px;text-align:center;font-size:18px;font-weight:700;color:#FFF6DE;text-shadow:0 2px 10px rgba(0,0,0,.8);z-index:3}
-  .skip{position:absolute;right:16px;top:36px;z-index:2;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:12px}
-  .speedlines{position:absolute;inset:0;background:repeating-linear-gradient(115deg, transparent 0 18px, rgba(196,48,42,.35) 18px 22px, transparent 22px 40px, rgba(224,177,90,.28) 40px 43px);opacity:0;pointer-events:none}
-  .cut.rush .speedlines{opacity:1;animation:rush .8s ease}
-  @keyframes rush{from{transform:scale(1.4);opacity:0}to{transform:scale(1);opacity:1}}
-  .bars{display:flex;gap:3px;align-items:flex-end;height:28px;margin-top:4px}
-  .bars i{width:8px;background:#C4472F;border-radius:2px 2px 0 0;opacity:.45}
-  .bars i.hot{opacity:1;background:#E0B15A}
+  .cut-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}
+  .cut.flash .cut-flash{animation:whiteflash .28s ease}
+  @keyframes whiteflash{0%{opacity:1}100%{opacity:0}}
+  .cut-vignette{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%, transparent 28%, rgba(0,0,0,.78) 100%);pointer-events:none}
+  .cut-scan{position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(180deg, rgba(255,255,255,.08) 0 1px, transparent 1px 3px);mix-blend-mode:screen}
+  .banner{position:absolute;left:-110%;top:14%;width:120%;padding:10px 0;text-align:center;font-size:28px;font-weight:800;letter-spacing:.12em;color:#2A1A04;background:linear-gradient(180deg,#FFF3C4,#E0B15A 42%,#8A5A12 58%,#F6E2A2);box-shadow:0 0 0 3px #3A2208, 0 10px 30px rgba(0,0,0,.45);transform:skewX(-12deg);opacity:0;z-index:6}
+  .cut.banner .banner{animation:bannerin .55s cubic-bezier(.2,.9,.2,1) forwards}
+  @keyframes bannerin{from{left:-110%;opacity:0}to{left:-8%;opacity:1}}
+  .cutin{position:absolute;left:0;right:0;top:28%;height:168px;background:linear-gradient(90deg,#1A0C08,#3A120C 40%,#120806);border-top:3px solid #E0B15A;border-bottom:3px solid #E0B15A;transform:translateX(-110%);opacity:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:18px}
+  .cut.cutin .cutin{animation:cutin .42s cubic-bezier(.16,1,.3,1) forwards}
+  @keyframes cutin{to{transform:none;opacity:1}}
+  .cutin-face{width:150px;height:120px}
+  .aura{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(255,210,90,.45), transparent 68%);opacity:0;pointer-events:none}
+  .cut.cutin .aura{animation:auraburst .7s ease}
+  @keyframes auraburst{0%{opacity:0;transform:scale(.4)}40%{opacity:1}100%{opacity:.25;transform:scale(1.3)}}
+  .caption{position:absolute;left:24px;right:24px;bottom:54px;text-align:center;font-size:28px;font-weight:800;color:#FFF6DE;text-shadow:0 2px 0 #3A1208, 0 8px 18px rgba(0,0,0,.8);z-index:7;opacity:0}
+  .cut.cutin .caption{opacity:1;animation:capshake .18s linear 3}
+  @keyframes capshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+  .solo-stage{position:absolute;inset:36px 16px 28px;opacity:0;z-index:4}
+  .cut.solo .solo-stage,.cut.climax .solo-stage,.cut.finish .solo-stage{opacity:1}
+  .cut.solo .cutin,.cut.climax .cutin,.cut.finish .cutin,.cut.solo .banner,.cut.climax .banner,.cut.finish .banner{opacity:0}
+  .ranad-svg{width:100%;height:100%}
+  .combo{position:absolute;right:22px;top:48px;font-size:22px;font-weight:800;color:#FFE08A;letter-spacing:.06em;text-shadow:0 2px 0 #5A2208;opacity:0;z-index:7}
+  .cut.solo .combo,.cut.climax .combo{opacity:1}
+  .combo.pop{animation:combopop .18s ease}
+  @keyframes combopop{50%{transform:scale(1.18)}}
+  .slash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:6}
+  .cut.climax .slash{opacity:1}
+  .slash i{position:absolute;left:-20%;width:140%;height:8px;background:linear-gradient(90deg,transparent,#FFF6C8,#FF7A3A,transparent);transform:rotate(-18deg);animation:slash .35s ease}
+  .slash i:nth-child(2){top:42%;transform:rotate(16deg);animation-delay:.08s}
+  .slash i:nth-child(3){top:62%;transform:rotate(-8deg);animation-delay:.14s}
+  @keyframes slash{from{transform:translateX(-30%) rotate(-18deg);opacity:0}to{transform:translateX(10%) rotate(-18deg);opacity:1}}
+  .cut.climax .solo-stage{animation:zoomin .45s ease forwards}
+  @keyframes zoomin{to{transform:scale(1.12)}}
+  .stamp{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(1.6) rotate(-12deg);font-size:54px;font-weight:900;color:#FF4D3A;letter-spacing:.08em;text-shadow:0 0 0 #fff, 3px 3px 0 #3A0804;opacity:0;z-index:8}
+  .cut.finish .stamp{animation:stamp .38s cubic-bezier(.2,1.4,.3,1) forwards}
+  @keyframes stamp{to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-12deg)}}
+  .skip{position:absolute;right:16px;top:14px;z-index:9;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:12px}
+  .cut.shake{animation:shake .16s linear}
+  @keyframes shake{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+  .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFE08A;pointer-events:none;animation:spark .4s ease forwards;z-index:6}
+  @keyframes spark{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+  .cut.reduce .banner,.cut.reduce .cutin,.cut.reduce .caption,.cut.reduce .stamp,.cut.reduce .solo-stage{animation:none !important;transition:none !important}
+  .cut.reduce .cut-flash,.cut.reduce .slash,.cut.reduce .aura,.cut.reduce.shake{animation:none !important}
+  .cut.reduce.flash .cut-flash{opacity:0}
+  .cut.reduce.banner .banner,.cut.reduce.cutin .cutin,.cut.reduce.cutin .caption{opacity:1;left:0;transform:none}
+  .cut.reduce.finish .stamp{opacity:1;transform:translate(-50%,-50%)}
   .note{position:absolute;font-size:14px;color:#E0B15A;animation:floatn .8s ease forwards}
   @keyframes floatn{to{transform:translateY(-28px);opacity:0}}
   .particle{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;animation:pop .55s ease forwards}
@@ -117,7 +152,7 @@
   .blink .eye{animation:blink .28s ease}
   @keyframes blink{50%{transform:scaleY(.08)}}
   @media (prefers-reduced-motion:reduce){
-    .tab-ind,.launch,.particle,.note,.speedlines{animation:none !important;transition:none !important}
+    .tab-ind,.launch,.particle,.note{animation:none !important;transition:none !important}
   }
 </style>
 </head>
@@ -212,14 +247,19 @@
   </main>
 
   <div class="cut" id="cutscene" aria-live="polite">
-    <div class="bar top"></div><div class="bar bot"></div>
-    <div class="speedlines"></div>
-    <button class="skip" id="skipCut">ข้าม · Esc</button>
-    <div class="cut-stage">
-      <div class="cut-title" id="cutTitle">ระนาดเอก</div>
-      <div id="cutMascot" style="width:180px;height:150px"></div>
-      <div class="bars" id="ranadBars"></div>
+    <div class="cut-flash"></div>
+    <div class="cut-vignette"></div>
+    <div class="cut-scan"></div>
+    <div class="banner" id="cutBanner">ท่าไม้ตาย! ระนาดเอก</div>
+    <div class="aura"></div>
+    <div class="cutin">
+      <div class="cutin-face" id="cutinFace"></div>
     </div>
+    <div class="solo-stage" id="soloStage"></div>
+    <div class="slash"><i></i><i></i><i></i></div>
+    <div class="combo" id="comboLabel">0 HIT!</div>
+    <div class="stamp" id="cutStamp">จบเพลง!</div>
+    <button class="skip" id="skipCut">ข้าม · Esc</button>
     <div class="caption" id="cutCaption"></div>
   </div>
 </div>
@@ -411,10 +451,81 @@
   $('openReleaseBtn').onclick=()=>send({type:'openRelease'});
   addEventListener('keydown', e=>{ if(e.key==='Escape' && $('cutscene').classList.contains('show')){ e.preventDefault(); send({type:'skipCutscene'}); }});
 
-  const bars=$('ranadBars');
-  for(let i=0;i<14;i++){ const n=document.createElement('i'); n.style.height=(10+i)+'px'; bars.appendChild(n); }
-
   function showCut(on){ $('cutscene').classList.toggle('show', on); }
+  function cutinSVG(){
+    return `<svg class="mascot-svg" viewBox="0 0 180 120" aria-hidden="true">
+      <path d="M28 78 L42 104 Q90 116 138 104 L152 78 L142 66 H38 Z" fill="#1B1E20"/>
+      <path d="M24 40 Q30 22 52 20 H128 Q150 22 156 40 L148 70 Q90 82 32 70 Z" fill="#2C3134"/>
+      <path d="M18 34 Q8 18 22 8" fill="none" stroke="#C4472F" stroke-width="7" stroke-linecap="round"/>
+      <path d="M162 34 Q176 16 158 6" fill="none" stroke="#C4472F" stroke-width="7" stroke-linecap="round"/>
+      <path d="M40 30 H140" stroke="#C4472F" stroke-width="8" stroke-linecap="round"/>
+      <path class="eye-slant" d="M58 48 L78 42 L76 58 L56 60 Z" fill="#F7F7F4"/>
+      <path class="eye-slant" d="M122 48 L102 42 L104 58 L124 60 Z" fill="#F7F7F4"/>
+    </svg>`;
+  }
+  function soloSVG(){
+    let bars='';
+    for(let i=0;i<21;i++){
+      const x=78+i*22;
+      const y=118-Math.sin((i/20)*Math.PI)*16;
+      const h=34+Math.sin((i/20)*Math.PI)*10;
+      bars += `<rect class="rbar" data-bar="${i+1}" x="${x}" y="${y}" width="16" height="${h}" rx="3" fill="#E0B15A" stroke="#8A5A12"/>`;
+    }
+    return `<svg class="ranad-svg" viewBox="0 0 640 360" aria-hidden="true">
+      <ellipse cx="320" cy="318" rx="210" ry="16" fill="rgba(0,0,0,.35)"/>
+      <path d="M46 210 C90 168 180 150 320 148 C460 150 550 168 594 210 C560 268 450 292 320 294 C190 292 80 268 46 210 Z" fill="#7A241C"/>
+      <path d="M62 208 C110 176 190 162 320 160 C450 162 530 176 578 208" fill="none" stroke="#E0B15A" stroke-width="5"/>
+      <path d="M70 236 C140 268 230 280 320 282 C410 280 500 268 570 236" fill="none" stroke="#C9A24A" stroke-width="3"/>
+      ${bars}
+      <g id="malletL"><rect x="168" y="78" width="8" height="54" rx="3" fill="#C4A574" transform="rotate(-28 172 105)"/><circle cx="150" cy="78" r="9" fill="#F0D7A2"/></g>
+      <g id="malletR"><rect x="456" y="78" width="8" height="54" rx="3" fill="#C4A574" transform="rotate(28 460 105)"/><circle cx="482" cy="78" r="9" fill="#F0D7A2"/></g>
+      <g id="soloHero" transform="translate(250 28)">
+        <path d="M18 78 L30 108 Q70 118 110 108 L122 78 L114 68 H26 Z" fill="#1B1E20"/>
+        <path d="M14 42 Q20 24 40 22 H100 Q120 24 126 42 L120 72 Q70 82 20 72 Z" fill="#2C3134"/>
+        <path d="M8 36 Q-2 18 14 8" fill="none" stroke="#C4472F" stroke-width="6" stroke-linecap="round"/>
+        <path d="M132 36 Q146 16 128 6" fill="none" stroke="#C4472F" stroke-width="6" stroke-linecap="round"/>
+        <path d="M28 30 H112" stroke="#C4472F" stroke-width="7" stroke-linecap="round"/>
+        <path d="M46 46 L64 40 L62 56 L44 58 Z" fill="#F7F7F4"/>
+        <path d="M94 46 L76 40 L78 56 L96 58 Z" fill="#F7F7F4"/>
+      </g>
+    </svg>`;
+  }
+  function visualBar(noteBar){ return Math.max(1, Math.min(21, noteBar + 3)); }
+  function hitNote(bar, hard, combo){
+    const stage=$('soloStage');
+    const vb=visualBar(bar);
+    stage.querySelectorAll('.rbar').forEach(el=>el.setAttribute('fill', Number(el.dataset.bar)===vb ? '#FFF1B0' : '#E0B15A'));
+    const left = bar <= 7;
+    const mallet = stage.querySelector(left ? '#malletL' : '#malletR');
+    if(mallet && !reduce){
+      mallet.animate([{transform:'translateY(0)'},{transform:'translateY(16px)'},{transform:'translateY(0)'}], {duration: hard?90:120, easing:'ease-out'});
+    }
+    const label=$('comboLabel');
+    label.textContent = combo + ' HIT!';
+    label.classList.remove('pop'); void label.offsetWidth; label.classList.add('pop');
+    if(reduce) return;
+    const rect=stage.querySelector(`.rbar[data-bar="${vb}"]`);
+    if(rect){
+      const box=rect.getBoundingClientRect();
+      const host=$('cutscene').getBoundingClientRect();
+      for(let i=0;i< (hard?7:4); i++){
+        const s=document.createElement('i'); s.className='spark';
+        s.style.left=(box.left-host.left+6)+'px'; s.style.top=(box.top-host.top)+'px';
+        s.style.setProperty('--dx', ((Math.random()-.5)*46)+'px');
+        s.style.setProperty('--dy', (-12-Math.random()*36)+'px');
+        $('cutscene').appendChild(s); setTimeout(()=>s.remove(), 420);
+      }
+    }
+    if(hard){ $('cutscene').classList.remove('shake'); void $('cutscene').offsetWidth; $('cutscene').classList.add('shake'); }
+  }
+  function resetCut(){
+    const cut=$('cutscene');
+    cut.className='cut';
+    $('cutCaption').textContent='';
+    $('comboLabel').textContent='0 HIT!';
+    $('soloStage').innerHTML='';
+    $('cutinFace').innerHTML='';
+  }
   window.klaw = { receive(msg){
     if(!msg) return;
     if(msg.type==='state'){
@@ -448,13 +559,40 @@
       if(msg.kind==='mouse') burst(FX[state.mouse]||'cloud', msg.label==='Right'?'right':'left');
       else if(msg.action!=='release') burst(FX[state.pack]||'spark');
     } else if(msg.type==='cutscene'){
-      if(msg.phase==='start' || msg.phase==='open'){ showCut(true); renderMascot($('cutMascot'), 'ranad'); $('cutCaption').textContent=''; $('cutscene').classList.remove('rush'); }
-      if(msg.phase==='speed') $('cutscene').classList.add('rush');
-      if(msg.phase==='arrive'){ $('cutscene').classList.add('rush'); $('cutCaption').textContent = msg.caption || 'เรียกข้างั้นเหรอ'; }
-      if(msg.phase==='solo'){ $('cutCaption').textContent=''; $('cutscene').classList.remove('rush'); }
-      if(msg.phase==='note'){ [...bars.children].forEach((n,i)=>n.classList.toggle('hot', i===msg.bar-1)); }
-      if(msg.phase==='finale'){ $('cutCaption').textContent='จบ!'; }
-      if(msg.phase==='end'){ showCut(false); $('cutscene').classList.remove('rush'); $('cutCaption').textContent=''; }
+      const cut=$('cutscene');
+      if(msg.phase==='start'){
+        resetCut();
+        cut.classList.toggle('reduce', reduce);
+        showCut(true);
+      }
+      if(msg.phase==='flash'){ cut.classList.add('flash'); }
+      if(msg.phase==='banner'){ cut.classList.remove('flash'); cut.classList.add('banner'); }
+      if(msg.phase==='cutin'){
+        cut.classList.add('cutin');
+        $('cutinFace').innerHTML=cutinSVG();
+        $('cutCaption').textContent = msg.caption || 'เรียกข้างั้นเหรอ';
+      }
+      if(msg.phase==='solo'){
+        cut.classList.remove('cutin','banner');
+        cut.classList.add('solo');
+        $('cutCaption').textContent='';
+        $('soloStage').innerHTML=soloSVG();
+      }
+      if(msg.phase==='note'){ hitNote(msg.bar||1, !!msg.hard, msg.combo||0); }
+      if(msg.phase==='climax'){ cut.classList.add('climax'); if(!reduce){ cut.classList.add('flash'); setTimeout(()=>cut.classList.remove('flash'), 280); } }
+      if(msg.phase==='finish'){
+        cut.classList.remove('climax');
+        cut.classList.add('finish');
+        if(msg.combo) $('comboLabel').textContent = msg.combo + ' HIT!';
+      }
+      if(msg.phase==='end'){
+        const stage=$('mascotStage');
+        showCut(false);
+        resetCut();
+        if(stage && !reduce){
+          stage.animate([{transform:'scale(1.18)'},{transform:'none'}], {duration:420, easing:'cubic-bezier(.22,1,.36,1)'});
+        }
+      }
     }
   }};
 
