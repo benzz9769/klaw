@@ -6,11 +6,12 @@
 
 <p align="center">
   <strong>พิธีเล็ก ๆ ในทุกการกดปุ่ม</strong><br>
-  แอป macOS สำหรับเสียงคีย์บอร์ด เมาส์ ธรรมชาติ และเครื่องดนตรีแบบ ASMR ในธีมมินิมอลญี่ปุ่น ทำงานในเครื่อง 100%
+  แอปสำหรับ macOS และ Windows ที่เปลี่ยนเสียงคีย์บอร์ด เมาส์ ธรรมชาติ และเครื่องดนตรีให้เป็น ASMR ในธีมมินิมอลญี่ปุ่น ทำงานในเครื่อง 100%
 </p>
 
 <p align="center">
-  <a href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip"><strong>ดาวน์โหลด Klaw v3.0.0 สำหรับ macOS</strong></a>
+  <a href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip"><strong>ดาวน์โหลด Klaw v3.2.0 สำหรับ macOS</strong></a>
+  &nbsp;·&nbsp; <a href="https://github.com/benzz9769/klaw/releases/latest/download/Klaw-win-x64.zip"><strong>ดาวน์โหลดสำหรับ Windows</strong></a>
   &nbsp;·&nbsp; <a href="https://benzz9769.github.io/klaw/">หน้าเว็บ</a>
   &nbsp;·&nbsp; <a href="README.md">English</a>
 </p>
@@ -70,12 +71,20 @@ Klaw 3.0.0 อัปเดตตัวเองไม่ได้ เพรา�
 
 ## ดาวน์โหลดและติดตั้ง
 
-**ความต้องการระบบ:** macOS 14 Sonoma ขึ้นไป · Apple silicon (M1 หรือใหม่กว่า) · สถาปัตยกรรม arm64 · ยังไม่มีเวอร์ชัน Windows
+**ความต้องการระบบสำหรับ macOS:** macOS 14 Sonoma ขึ้นไป · Apple silicon (M1 หรือใหม่กว่า) · สถาปัตยกรรม arm64 · [Klaw.app.zip](https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip) (21 MB)
 
-1. ดาวน์โหลด [`Klaw.app.zip`](https://github.com/benzz9769/klaw/releases/latest/download/Klaw.app.zip) แล้วแตกไฟล์
+1. ดาวน์โหลด **Klaw.app.zip** แล้วแตกไฟล์
 2. ลาก **Klaw.app** ไปไว้ใน **Applications** ถ้ามีตัวเดิมให้เลือก Replace
 3. เปิดครั้งแรกด้วยการ **คลิกขวา → Open** เพราะแอปใช้ลายเซ็นชั่วคราว ยังไม่ได้ตรวจรับรองกับ Apple หากระบบถามให้ไปที่ **System Settings → Privacy & Security → Open Anyway**
 4. หากต้องการให้ได้ยินเสียงคีย์และเสียงเมาส์จากแอปอื่น ให้อนุญาต Klaw ใน **System Settings → Privacy & Security → Accessibility** และ **Input Monitoring** แล้วกลับมากดปุ่มตรวจสถานะในแอป การฟังตัวอย่างในหน้าเล่นใช้ได้แม้ยังไม่อนุญาต
+
+**ความต้องการระบบสำหรับ Windows:** Windows 10 หรือ 11 · PC สถาปัตยกรรม x64 · Microsoft Edge WebView2 Runtime (มีมาให้แล้วในเครื่อง Windows 10/11 ส่วนใหญ่) · [Klaw-win-x64.zip](https://github.com/benzz9769/klaw/releases/latest/download/Klaw-win-x64.zip) (82 MB)
+
+1. ดาวน์โหลด **Klaw-win-x64.zip** แล้วแตกไฟล์ทั้งโฟลเดอร์ โดยให้ `Resources` อยู่ข้าง ๆ `Klaw.exe`
+2. ดับเบิลคลิก **Klaw.exe** หาก SmartScreen เตือนว่าไม่รู้จักผู้เผยแพร่ ให้กด **More info → Run anyway** (ไฟล์ยังไม่ได้ลงลายเซ็นดิจิทัล)
+3. Klaw เวอร์ชัน Windows หน้าตาและการทำงานเหมือนเวอร์ชัน macOS (หน้าต่าง 740 × 500, 36 เสียง, ความดังคีย์บอร์ด/เมาส์แยกกัน, บรรยากาศ, ปรับโทนเสียง, เงียบระหว่างสาย, 4 ภาษา, ไอคอนถาดระบบ, อัปเดตในแอป) ไม่ต้องตั้งสิทธิ์ Accessibility เพิ่ม ฟังเสียงทั่วเครื่องได้ทันที
+4. หากต้องการได้ยินเสียงขณะเล่นเกมหรือแอปที่รันสิทธิ์ผู้ดูแลระบบ ให้ออกจาก Klaw ที่ถาดระบบ แล้วเปิดใหม่ด้วยเมนู **เรียกใช้ในโหมดผู้ดูแลระบบ**
+5. การกดปิดหน้าต่างจะซ่อนไว้ที่ถาดระบบ คลิกขวาที่ไอคอน Klaw เพื่อเปลี่ยนชุดเสียง เปิด/ปิดการฟัง เริ่มทำงานเมื่อเปิดเครื่อง ตรวจหาอัปเดต หรือออกจากแอป
 
 ## หน้าเว็บ GitHub Pages
 
@@ -120,11 +129,26 @@ open dist/Klaw.app
 - สร้างเสียงชุดใหม่และบรรยากาศด้วย `python3 scripts/generate_sounds_v3.py` (Python 3 + numpy) โดยอ่านไฟล์อ้างอิง CC0 จาก `scripts/vendor/arah/`
 - สร้างไอคอน Koke จาก SVG มาสคอตด้วย `node scripts/make_icon_v3.js` (Playwright Core + Chrome) แล้วต่อด้วย `python3 scripts/build_iconset_v3.py` (Pillow + `iconutil`)
 
+### build เวอร์ชัน Windows จากซอร์ส
+
+ต้องมี .NET 8 SDK บน Windows 10/11 x64 โปรเจกต์ใช้ C# WinForms + WebView2 + NAudio และใช้ `Resources/index.html` ชุดเดียวกับแอป macOS ผ่าน shim จึงได้หน้าตาเหมือนกันทุกปุ่ม
+
+```powershell
+dotnet publish windows/Klaw/Klaw.csproj -c Release -r win-x64 --self-contained true `
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+  -p:EnableCompressionInSingleFile=true -p:DebugType=none -o dist/win/Klaw-win-x64
+dist/win/Klaw-win-x64/Klaw.exe
+```
+
+`.github/workflows/build-windows.yml` จะรัน `Klaw.exe --selftest` (ตรวจไฟล์เสียง ถอดรหัส WAV, มิกเซอร์/EQ, ตรวจจับสาย และอัปเดต) กับ `Klaw.exe --smoke` (เปิด WebView2 จริง ทดสอบ UI, shim, ตัวดักฟังอินพุต และกด Preview) แล้วแพ็กเป็น `dist/Klaw-win-x64.zip` หากสั่ง workflow ด้วย `release_tag=v3.2.0` จะอัปโหลดไฟล์ไปแนบกับ release เดิมโดยไม่แตะ `Klaw.app.zip`
+
 ## โครงสร้างโปรเจกต์
 
 | Path | หน้าที่ |
 |---|---|
 | `Sources/main.swift` | แอป native, เมนูบาร์, ตัวจับคีย์/เมาส์, เอนจินเสียง, EQ, บรรยากาศ, auto-quiet |
+| `windows/Klaw/` | พอร์ต Windows: หน้าต่าง WinForms, ตัวโฮสต์ WebView2 และ `AppShim.js`, มิกเซอร์ NAudio, ตัวดักฟังอินพุต, ตรวจสาย, อัปเดต, `--selftest` / `--smoke` |
+| `.github/workflows/build-windows.yml` | build `Klaw-win-x64.zip`, รัน self-test และ GUI smoke test, อัปโหลดไฟล์แนบ release |
 | `Resources/index.html` | UI ในแอป, Koke SVG, 20 ธีม, สี่ภาษา, สะพาน WebKit |
 | `Resources/Sounds/` | 20 ชุดเสียง, `ambience/`, `manifest.json`, `CREDITS.md` |
 | `docs/` | หน้าเว็บ GitHub Pages ที่เผยแพร่จริง |

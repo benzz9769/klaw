@@ -3,16 +3,16 @@
 window.KLAW_I18N = {
   en: {
     meta: {
-      title: 'Klaw v3.2.0 — Every keystroke, a moment of calm. | macOS',
-      desc: 'Klaw turns typing into calm: 36 tactile, natural and musical voices, a glossy keycap companion and a warm dashboard. Free for macOS, 100% on-device.'
+      title: 'Klaw v3.2.0 — Every keystroke, a moment of calm. | macOS & Windows',
+      desc: 'Klaw turns typing into calm: 36 tactile, natural and musical voices, a glossy keycap companion and a warm dashboard. Free for macOS and Windows, 100% on-device.'
     },
     nav: { skip: 'Skip to content', home: 'Klaw — home', aria: 'Primary', langAria: 'Choose language', sounds: 'Sounds', features: 'What’s new', install: 'Install', download: 'Download free' },
     hero: {
       badgeNew: 'v3.2.0 · Keycap Edition', badgeVoices: '36 voices',
       t1: 'Every keystroke,', t2a: 'a moment of ', t2b: 'calm.',
-      lead: 'Meet Klaw — a glossy little keycap, thirty-six tactile, natural and musical voices, and one quiet place to type. Made for Mac, entirely on your Mac.',
-      dl: 'Download free for macOS', explore: 'Explore sounds',
-      m1: 'v3.2.0', m2: '21 MB', m3: 'macOS 14 or later', m4: 'Apple silicon', scroll: 'Scroll to explore',
+      lead: 'Meet Klaw — a glossy little keycap, thirty-six tactile, natural and musical voices, and one quiet place to type. Made for Mac and Windows, entirely on your device.',
+      dl: 'Download free for macOS', dlWin: 'Windows · 82 MB', explore: 'Explore sounds',
+      m1: 'v3.2.0', m2: '740 × 500', m3: 'macOS 14 or later', m4: 'Windows 10/11', scroll: 'Scroll to explore',
       macAria: 'Live 3D MacBook floating between two moss-covered stones, running the Klaw v3.2 dashboard.'
     },
     trust: { t1: 'Free forever', t2: 'Works 100% offline', t3: 'No typing data collected' },
@@ -47,42 +47,42 @@ window.KLAW_I18N = {
       f: { tag: 'Updates & privacy', t: 'New versions, without the hunt.', b: 'Ask Klaw to check GitHub Releases and it downloads, installs and relaunches the latest version for you. Everything else stays on your Mac: no account, no tracking, no typing history.', badge1: 'Auto-update from GitHub', badge2: '100% on-device' }
     },
     cta: {
-      eyebrow: 'Free for macOS', t1: 'Bring a little ', t2: 'calm', t3: ' to your keyboard.',
+      eyebrow: 'Free for macOS & Windows', t1: 'Bring a little ', t2: 'calm', t3: ' to your keyboard.',
       lead: 'Free, open source, and entirely yours. No account, no subscription, no cloud.',
-      dl: 'Download for macOS', gh: 'View source on GitHub', m1: 'macOS 14 or later', m2: 'Apple silicon',
+      dl: 'Download for macOS', dlWin: 'Download for Windows', gh: 'View source on GitHub', m1: 'macOS 14+ · Windows 10/11', m2: 'Apple silicon · x64',
       priceLabel: 'Price', price: 'Free', priceNote: 'Forever. No account needed.', includes: 'Inside Klaw 3.2',
       i1: '36 voices, with nine mouse packs', i2: 'Separate keyboard & mouse volume', i3: 'Rain, stream and wind ambience', i4: 'Call quiet & updates from GitHub', i5: 'Thai, English, Japanese and Chinese'
     },
     install: {
       eyebrow: 'Getting started', title: 'On your Mac in a minute.', lead: 'No account. No setup wizard. Just quieter typing.',
-      s1t: 'Download & unzip', s1b: 'Open Klaw.app.zip, then drag Klaw into Applications.',
+      s1t: 'Download & unzip', s1b: 'On a Mac: open Klaw.app.zip, then drag Klaw into Applications. On Windows: unzip Klaw-win-x64.zip and run Klaw.exe.',
       s2t: 'Open with right-click', s2b: 'Choose Open the first time. Klaw is ad-hoc signed, not notarized.',
       s3t: 'Grant permissions', s3b: 'Allow Accessibility and Input Monitoring to hear keys and mouse clicks in other apps. In-app play works without them.',
-      note: 'Requires macOS 14 Sonoma or later on Apple silicon. Windows is not available.'
+      note: 'macOS: requires macOS 14 Sonoma or later on Apple silicon. Windows: Windows 10/11 (x64), unzip Klaw-win-x64.zip and run Klaw.exe (needs Microsoft Edge WebView2 Runtime, already included on most PCs).'
     },
     faq: {
       title: 'Good to know',
       q1: 'Is Klaw really free?', a1: 'Yes. Klaw is free and open source under the MIT License. No account, subscription or cloud.',
-      q2: 'Is anything I type recorded?', a2: 'No. Klaw runs 100% on your Mac, keeps no typing history and sends nothing to a server. Only the update check you start contacts GitHub Releases.',
+      q2: 'Is anything I type recorded?', a2: 'No. Klaw runs 100% on your device, keeps no typing history and sends nothing to a server. Only the update check you start contacts GitHub Releases.',
       q3: 'Why does macOS ask for Accessibility and Input Monitoring?', a3: 'Those permissions let Klaw hear keys and mouse clicks in other apps. Without them, Play still works inside the app.',
-      q4: 'How do updates work?', a4: 'Open Settings and choose Check for updates. Klaw reads GitHub Releases and, if a newer Klaw.app.zip exists, downloads, installs and relaunches itself. Coming from v3.0? Install 3.1 or later once by hand first.',
-      q5: 'Is there a Windows version?', a5: 'Not yet. Klaw 3.2 is available for macOS 14 Sonoma or later on Apple silicon.'
+      q4: 'How do updates work?', a4: 'Open Settings and choose Check for updates. Klaw reads GitHub Releases and, if a newer version exists, downloads that platform’s package (Klaw.app.zip on macOS, Klaw-win-x64.zip on Windows), installs and relaunches itself. Coming from v3.0? Install 3.1 or later once by hand first.',
+      q5: 'Is there a Windows version?', a5: 'Yes. Klaw 3.2 also ships as a native Windows 10/11 (x64) app with the same look and features as macOS. Download Klaw-win-x64.zip from Releases, unzip it and run Klaw.exe. It needs the Microsoft Edge WebView2 Runtime, already included on most Windows 10/11 PCs.'
     },
-    footer: { tagline: 'A quieter ritual for your Mac.', colExplore: 'Explore', colSource: 'Source', releases: 'Releases', license: 'MIT License', credits: 'Sound Credits', rights: '© 2027 Klaw. Code MIT · Sounds CC0 · Inter & Anuphan fonts under OFL.', top: 'Back to top' }
+    footer: { tagline: 'A quieter ritual for your keyboard.', colExplore: 'Explore', colSource: 'Source', releases: 'Releases', license: 'MIT License', credits: 'Sound Credits', rights: '© 2027 Klaw. Code MIT · Sounds CC0 · Inter & Anuphan fonts under OFL.', top: 'Back to top' }
   },
 
   th: {
     meta: {
-      title: 'Klaw v3.2.0 — ทุกการพิมพ์ คือช่วงเวลาแห่งความสงบ | macOS',
-      desc: 'Klaw เปลี่ยนการพิมพ์ให้กลายเป็นความสงบ: 36 เสียง ทั้งสัมผัส ธรรมชาติ และดนตรี พร้อมคีย์แคปคู่ใจและแดชบอร์ดโทนอุ่น ฟรีสำหรับ macOS ทำงานบนเครื่อง 100%'
+      title: 'Klaw v3.2.0 — ทุกการพิมพ์ คือช่วงเวลาแห่งความสงบ | macOS และ Windows',
+      desc: 'Klaw เปลี่ยนการพิมพ์ให้กลายเป็นความสงบ: 36 เสียง ทั้งสัมผัส ธรรมชาติ และดนตรี พร้อมคีย์แคปคู่ใจและแดชบอร์ดโทนอุ่น ฟรีสำหรับ macOS และ Windows ทำงานบนเครื่อง 100%'
     },
     nav: { skip: 'ข้ามไปยังเนื้อหา', home: 'Klaw — หน้าแรก', aria: 'เมนูหลัก', langAria: 'เลือกภาษา', sounds: 'เสียง', features: 'มีอะไรใหม่', install: 'ติดตั้ง', download: 'ดาวน์โหลดฟรี' },
     hero: {
       badgeNew: 'v3.2.0 · Keycap Edition', badgeVoices: '36 เสียง',
       t1: 'ทุกการพิมพ์', t2a: 'คือช่วงเวลาแห่ง', t2b: 'ความสงบ',
-      lead: 'รู้จัก Klaw — คีย์แคปสีดำเงาตัวน้อย 36 เสียง ทั้งสัมผัส ธรรมชาติ และดนตรี และพื้นที่เงียบ ๆ สำหรับการพิมพ์ สร้างมาเพื่อ Mac ทำงานอยู่บน Mac ของคุณทั้งหมด',
-      dl: 'ดาวน์โหลดฟรีสำหรับ macOS', explore: 'สำรวจเสียง',
-      m1: 'v3.2.0', m2: '21 MB', m3: 'macOS 14 ขึ้นไป', m4: 'Apple silicon', scroll: 'เลื่อนเพื่อสำรวจ',
+      lead: 'รู้จัก Klaw — คีย์แคปสีดำเงาตัวน้อย 36 เสียง ทั้งสัมผัส ธรรมชาติ และดนตรี และพื้นที่เงียบ ๆ สำหรับการพิมพ์ สร้างมาเพื่อ Mac และ Windows ทำงานอยู่บนอุปกรณ์ของคุณทั้งหมด',
+      dl: 'ดาวน์โหลดฟรีสำหรับ macOS', dlWin: 'Windows · 82 MB', explore: 'สำรวจเสียง',
+      m1: 'v3.2.0', m2: '740 × 500', m3: 'macOS 14 ขึ้นไป', m4: 'Windows 10/11', scroll: 'เลื่อนเพื่อสำรวจ',
       macAria: 'แล็ปท็อป 3D มีชีวิต ลอยอยู่ระหว่างก้อนหินที่มีมอสปกคลุม แสดงแดชบอร์ด Klaw v3.2'
     },
     trust: { t1: 'ฟรีตลอดไป', t2: 'ทำงานออฟไลน์ 100%', t3: 'ไม่เก็บข้อมูลการพิมพ์' },
@@ -117,9 +117,9 @@ window.KLAW_I18N = {
       f: { tag: 'อัปเดตและความเป็นส่วนตัว', t: 'เวอร์ชันใหม่ โดยไม่ต้องตามหา', b: 'สั่งให้ Klaw ตรวจ GitHub Releases แล้วมันจะดาวน์โหลด ติดตั้ง และเปิดใหม่ให้เลย ที่เหลืออยู่บน Mac ของคุณทั้งหมด: ไม่มีบัญชี ไม่มีการติดตาม ไม่มีประวัติการพิมพ์', badge1: 'อัปเดตอัตโนมัติจาก GitHub', badge2: 'บนเครื่อง 100%' }
     },
     cta: {
-      eyebrow: 'ฟรีสำหรับ macOS', t1: 'เติม', t2: 'ความสงบ', t3: 'ให้ทุกการพิมพ์',
+      eyebrow: 'ฟรีสำหรับ macOS และ Windows', t1: 'เติม', t2: 'ความสงบ', t3: 'ให้ทุกการพิมพ์',
       lead: 'ฟรี โอเพนซอร์ส และเป็นของคุณทั้งหมด ไม่มีบัญชี ไม่มีค่าสมาชิก ไม่มีคลาวด์',
-      dl: 'ดาวน์โหลดสำหรับ macOS', gh: 'ดูซอร์สบน GitHub', m1: 'macOS 14 ขึ้นไป', m2: 'Apple silicon',
+      dl: 'ดาวน์โหลดสำหรับ macOS', dlWin: 'ดาวน์โหลดสำหรับ Windows', gh: 'ดูซอร์สบน GitHub', m1: 'macOS 14+ · Windows 10/11', m2: 'Apple silicon · x64',
       priceLabel: 'ราคา', price: 'ฟรี', priceNote: 'ตลอดไป ไม่ต้องมีบัญชี', includes: 'ภายใน Klaw 3.2',
       i1: '36 เสียง พร้อมแพ็กเมาส์ 9 แบบ', i2: 'ความดังคีย์บอร์ดและเมาส์แยกกัน', i3: 'เสียงบรรยากาศ ฝน ลำธาร สายลม', i4: 'เงียบระหว่างสายและอัปเดตจาก GitHub', i5: 'ไทย อังกฤษ ญี่ปุ่น และจีน'
     },
@@ -128,31 +128,31 @@ window.KLAW_I18N = {
       s1t: 'ดาวน์โหลดและแตกไฟล์', s1b: 'เปิด Klaw.app.zip แล้วลาก Klaw ไปที่ Applications',
       s2t: 'เปิดด้วยคลิกขวา', s2b: 'ครั้งแรกให้เลือก Open เพราะ Klaw ลงนามแบบ ad-hoc ยังไม่ได้ notarize',
       s3t: 'อนุญาตสิทธิ์', s3b: 'อนุญาต Accessibility และ Input Monitoring เพื่อฟังคีย์และคลิกเมาส์จากแอปอื่น ในแอปทดสอบได้โดยไม่ต้องอนุญาต',
-      note: 'ต้องใช้ macOS 14 Sonoma ขึ้นไปบน Apple silicon ยังไม่มีเวอร์ชัน Windows'
+      note: 'macOS: ต้องใช้ macOS 14 Sonoma ขึ้นไปบน Apple silicon · Windows: ใช้ได้บน Windows 10/11 (x64) ดาวน์โหลด Klaw-win-x64.zip แตกไฟล์แล้วเปิด Klaw.exe (ต้องมี Microsoft Edge WebView2 Runtime ซึ่งมีมาให้แล้วในเครื่องส่วนใหญ่)'
     },
     faq: {
       title: 'เรื่องน่ารู้',
       q1: 'Klaw ฟรีจริงไหม', a1: 'ฟรีจริง Klaw ฟรีและโอเพนซอร์สภายใต้ MIT License ไม่มีบัญชี ไม่มีค่าสมาชิก ไม่มีคลาวด์',
-      q2: 'มีการบันทึกสิ่งที่พิมพ์ไหม', a2: 'ไม่ Klaw ทำงานบน Mac ของคุณ 100% ไม่เก็บประวัติการพิมพ์ ไม่ส่งข้อมูลไปเซิร์ฟเวอร์ มีเพียงการตรวจอัปเดตที่คุณสั่งเองเท่านั้นที่ติดต่อ GitHub Releases',
+      q2: 'มีการบันทึกสิ่งที่พิมพ์ไหม', a2: 'ไม่ Klaw ทำงานบนอุปกรณ์ของคุณ 100% ไม่เก็บประวัติการพิมพ์ ไม่ส่งข้อมูลไปเซิร์ฟเวอร์ มีเพียงการตรวจอัปเดตที่คุณสั่งเองเท่านั้นที่ติดต่อ GitHub Releases',
       q3: 'ทำไม macOS ถึงขอ Accessibility และ Input Monitoring', a3: 'สิทธิ์เหล่านี้ให้ Klaw ได้ยินคีย์และคลิกเมาส์จากแอปอื่น ถ้าไม่อนุญาต ก็ยังเล่นทดสอบในแอปได้',
-      q4: 'การอัปเดตทำงานอย่างไร', a4: 'ไปที่ Settings แล้วเลือกตรวจหาอัปเดต Klaw จะอ่าน GitHub Releases และถ้ามี Klaw.app.zip ใหม่จะดาวน์โหลด ติดตั้ง และเปิดใหม่เอง ถ้ามาจาก v3.0 ให้ติดตั้ง 3.1 หรือใหม่กว่าด้วยมือหนึ่งครั้งก่อน',
-      q5: 'มีเวอร์ชัน Windows ไหม', a5: 'ยังไม่มี Klaw 3.2 มีสำหรับ macOS 14 Sonoma ขึ้นไปบน Apple silicon'
+      q4: 'การอัปเดตทำงานอย่างไร', a4: 'ไปที่ Settings แล้วเลือกตรวจหาอัปเดต Klaw จะอ่าน GitHub Releases และถ้ามีเวอร์ชันใหม่จะดาวน์โหลดแพ็กของแพลตฟอร์มนั้น (Klaw.app.zip บน macOS, Klaw-win-x64.zip บน Windows) ติดตั้ง และเปิดใหม่เอง ถ้ามาจาก v3.0 ให้ติดตั้ง 3.1 หรือใหม่กว่าด้วยมือหนึ่งครั้งก่อน',
+      q5: 'มีเวอร์ชัน Windows ไหม', a5: 'มี Klaw 3.2 มีเวอร์ชัน Windows 10/11 (x64) แล้ว หน้าตาและการทำงานเหมือนเวอร์ชัน macOS ดาวน์โหลด Klaw-win-x64.zip จากหน้า Releases แตกไฟล์แล้วเปิด Klaw.exe โดยเครื่องต้องมี Microsoft Edge WebView2 Runtime (มีมาให้แล้วในเครื่อง Windows 10/11 ส่วนใหญ่)'
     },
-    footer: { tagline: 'พิธีกรรมเบา ๆ สำหรับ Mac ของคุณ', colExplore: 'สำรวจ', colSource: 'ซอร์ส', releases: 'รีลีส', license: 'MIT License', credits: 'เครดิตเสียง', rights: '© 2027 Klaw · โค้ด MIT · เสียง CC0 · ฟอนต์ Inter และ Anuphan ภายใต้ OFL', top: 'กลับขึ้นด้านบน' }
+    footer: { tagline: 'พิธีกรรมเบา ๆ สำหรับคีย์บอร์ดของคุณ', colExplore: 'สำรวจ', colSource: 'ซอร์ส', releases: 'รีลีส', license: 'MIT License', credits: 'เครดิตเสียง', rights: '© 2027 Klaw · โค้ด MIT · เสียง CC0 · ฟอนต์ Inter และ Anuphan ภายใต้ OFL', top: 'กลับขึ้นด้านบน' }
   },
 
   ja: {
     meta: {
-      title: 'Klaw v3.2.0 — 打つたび、心が静まる。 | macOS',
-      desc: 'Klaw はタイピングを静けさに変える macOS アプリ。36 の触感・自然・楽器サウンド、艶やかなキーキャップの相棒、温かなダッシュボード。無料、100% オンデバイス。'
+      title: 'Klaw v3.2.0 — 打つたび、心が静まる。 | macOS・Windows',
+      desc: 'Klaw はタイピングを静けさに変える macOS・Windows アプリ。36 の触感・自然・楽器サウンド、艶やかなキーキャップの相棒、温かなダッシュボード。無料、100% オンデバイス。'
     },
     nav: { skip: '本文へスキップ', home: 'Klaw — ホーム', aria: 'メインメニュー', langAria: '言語を選択', sounds: 'サウンド', features: '新機能', install: 'インストール', download: '無料ダウンロード' },
     hero: {
       badgeNew: 'v3.2.0 · Keycap Edition', badgeVoices: '36 サウンド',
       t1: '打つたびに、', t2a: '心が', t2b: '静まる。',
-      lead: 'Klaw は、艶やかな黒いキーキャップ、36 の触感・自然・楽器サウンド、そして静かに打てる場所。Mac のために、すべて Mac の中で。',
-      dl: 'macOS 用を無料ダウンロード', explore: 'サウンドを見る',
-      m1: 'v3.2.0', m2: '21 MB', m3: 'macOS 14 以降', m4: 'Apple silicon', scroll: 'スクロールして探索',
+      lead: 'Klaw は、艶やかな黒いキーキャップ、36 の触感・自然・楽器サウンド、そして静かに打てる場所。Mac と Windows のために、すべてデバイスの中で。',
+      dl: 'macOS 用を無料ダウンロード', dlWin: 'Windows 版 · 82 MB', explore: 'サウンドを見る',
+      m1: 'v3.2.0', m2: '740 × 500', m3: 'macOS 14 以降', m4: 'Windows 10/11', scroll: 'スクロールして探索',
       macAria: '苔むした石の間に浮かぶ 3D MacBook が Klaw v3.2 のダッシュボードを表示'
     },
     trust: { t1: 'ずっと無料', t2: '100% オフライン', t3: '入力データを収集しません' },
@@ -187,9 +187,9 @@ window.KLAW_I18N = {
       f: { tag: '更新とプライバシー', t: '新しい版を、探さずに。', b: 'GitHub Releases の確認を頼むと、最新版をダウンロード・インストール・再起動まで自動で。それ以外はすべて Mac の中に。アカウントも追跡も入力履歴もありません。', badge1: 'GitHub から自動更新', badge2: '100% オンデバイス' }
     },
     cta: {
-      eyebrow: 'macOS 用・無料', t1: '毎日のキーに、', t2: '静けさ', t3: 'を。',
+      eyebrow: 'macOS・Windows 対応・無料', t1: '毎日のキーに、', t2: '静けさ', t3: 'を。',
       lead: '無料でオープンソース、すべてあなたのもの。アカウントもサブスクもクラウドも不要です。',
-      dl: 'macOS 用をダウンロード', gh: 'GitHub でソースを見る', m1: 'macOS 14 以降', m2: 'Apple silicon',
+      dl: 'macOS 用をダウンロード', dlWin: 'Windows 用をダウンロード', gh: 'GitHub でソースを見る', m1: 'macOS 14+ · Windows 10/11', m2: 'Apple silicon · x64',
       priceLabel: '価格', price: '無料', priceNote: 'ずっと無料。アカウント不要。', includes: 'Klaw 3.2 に含まれるもの',
       i1: '36 サウンド（9 つのマウスパック付き）', i2: 'キーボードとマウスの個別音量', i3: '雨・小川・風の環境音', i4: '通話時サイレントと GitHub からの更新', i5: 'タイ語・英語・日本語・中国語'
     },
@@ -198,31 +198,31 @@ window.KLAW_I18N = {
       s1t: 'ダウンロードして展開', s1b: 'Klaw.app.zip を開き、Klaw を Applications にドラッグします。',
       s2t: '右クリックで開く', s2b: '初回は「開く」を選択。Klaw はアドホック署名で公証はありません。',
       s3t: '権限を許可', s3b: '他のアプリのキーとクリックを聴くために、アクセシビリティと入力監視を許可します。アプリ内の試聴は許可なしで動作します。',
-      note: 'macOS 14 Sonoma 以降、Apple silicon が必要です。Windows 版はありません。'
+      note: 'macOS は macOS 14 Sonoma 以降の Apple silicon、Windows は Windows 10/11（x64）に対応。Klaw-win-x64.zip を展開して Klaw.exe を起動します（Microsoft Edge WebView2 Runtime が必要。多くの Windows 10/11 に同梱済み）。'
     },
     faq: {
       title: '知っておきたいこと',
       q1: 'Klaw は本当に無料ですか？', a1: 'はい。MIT ライセンスのフリー＆オープンソース。アカウントもサブスクもクラウドも不要です。',
-      q2: '入力内容は記録されますか？', a2: 'いいえ。Klaw は 100% Mac 上で動作し、入力履歴を残さず、サーバーにも送信しません。通信するのは、あなたが実行した更新確認の GitHub Releases のみです。',
+      q2: '入力内容は記録されますか？', a2: 'いいえ。Klaw は 100% デバイス上で動作し、入力履歴を残さず、サーバーにも送信しません。通信するのは、あなたが実行した更新確認の GitHub Releases のみです。',
       q3: 'アクセシビリティと入力監視を求められるのはなぜ？', a3: '他のアプリでのキーやマウスクリックを聴くための権限です。許可しなくても、アプリ内の Play は動作します。',
-      q4: '更新はどう動きますか？', a4: '設定で「アップデートを確認」を選ぶと、GitHub Releases を読み込み、新しい Klaw.app.zip があればダウンロード・インストール・再起動します。v3.0 からの方は、先に 3.1 以降を一度手動でインストールしてください。',
-      q5: 'Windows 版はありますか？', a5: 'まだありません。Klaw 3.2 は macOS 14 Sonoma 以降の Apple silicon 向けです。'
+      q4: '更新はどう動きますか？', a4: '設定で「アップデートを確認」を選ぶと、GitHub Releases を読み込み、新しいバージョンがあれば各プラットフォーム用のパッケージ（macOS は Klaw.app.zip、Windows は Klaw-win-x64.zip）をダウンロード・インストール・再起動します。v3.0 からの方は、先に 3.1 以降を一度手動でインストールしてください。',
+      q5: 'Windows 版はありますか？', a5: 'はい。Klaw 3.2 は Windows 10/11（x64）向けのネイティブ版もあります。見た目と動作は macOS 版と同じです。Releases から Klaw-win-x64.zip をダウンロードして展開し、Klaw.exe を起動してください（Microsoft Edge WebView2 Runtime が必要。多くの Windows 10/11 に同梱済み）。'
     },
-    footer: { tagline: 'Mac のための、静かな習慣。', colExplore: '探索', colSource: 'ソース', releases: 'リリース', license: 'MIT ライセンス', credits: 'サウンドクレジット', rights: '© 2027 Klaw · コード MIT · サウンド CC0 · Inter と Anuphan フォントは OFL', top: 'ページ上部へ' }
+    footer: { tagline: 'キーボードのための、静かな習慣。', colExplore: '探索', colSource: 'ソース', releases: 'リリース', license: 'MIT ライセンス', credits: 'サウンドクレジット', rights: '© 2027 Klaw · コード MIT · サウンド CC0 · Inter と Anuphan フォントは OFL', top: 'ページ上部へ' }
   },
 
   zh: {
     meta: {
-      title: 'Klaw v3.2.0 — 每一次敲击，都是片刻宁静。 | macOS',
-      desc: 'Klaw 让打字变成一种宁静：36 种触感、自然与乐器声音，光泽键帽小伙伴和温暖仪表盘。macOS 免费下载，100% 本地运行。'
+      title: 'Klaw v3.2.0 — 每一次敲击，都是片刻宁静。 | macOS 与 Windows',
+      desc: 'Klaw 让打字变成一种宁静：36 种触感、自然与乐器声音，光泽键帽小伙伴和温暖仪表盘。macOS 与 Windows 免费下载，100% 本地运行。'
     },
     nav: { skip: '跳到正文', home: 'Klaw — 首页', aria: '主导航', langAria: '选择语言', sounds: '声音', features: '新功能', install: '安装', download: '免费下载' },
     hero: {
       badgeNew: 'v3.2.0 · Keycap Edition', badgeVoices: '36 种声音',
       t1: '每一次敲击，', t2a: '都是', t2b: '片刻宁静。',
-      lead: '认识 Klaw —— 一颗光泽小黑键帽、三十六种触感、自然与乐器声音，以及一个安静的敲击角落。为 Mac 而生，完全运行在你的 Mac 上。',
-      dl: '免费下载 macOS 版', explore: '探索声音',
-      m1: 'v3.2.0', m2: '21 MB', m3: 'macOS 14 或更高', m4: 'Apple silicon', scroll: '滚动探索',
+      lead: '认识 Klaw —— 一颗光泽小黑键帽、三十六种触感、自然与乐器声音，以及一个安静的敲击角落。为 Mac 与 Windows 而生，完全运行在你的设备上。',
+      dl: '免费下载 macOS 版', dlWin: 'Windows 版 · 82 MB', explore: '探索声音',
+      m1: 'v3.2.0', m2: '740 × 500', m3: 'macOS 14 或更高', m4: 'Windows 10/11', scroll: '滚动探索',
       macAria: '浮在长满苔藓的石块之间的 3D MacBook，屏幕显示 Klaw v3.2 仪表盘'
     },
     trust: { t1: '永久免费', t2: '100% 离线运行', t3: '不收集输入数据' },
@@ -257,9 +257,9 @@ window.KLAW_I18N = {
       f: { tag: '更新与隐私', t: '新版本，无需四处寻找。', b: '让 Klaw 检查 GitHub Releases，它会自动下载、安装并重启到最新版本。其他一切留在你的 Mac 上：没有账户、没有追踪、没有输入记录。', badge1: '从 GitHub 自动更新', badge2: '100% 本地运行' }
     },
     cta: {
-      eyebrow: 'macOS 版免费', t1: '为你的键盘，添一份', t2: '宁静', t3: '。',
+      eyebrow: 'macOS 与 Windows 版免费', t1: '为你的键盘，添一份', t2: '宁静', t3: '。',
       lead: '免费、开源，完全属于你。无需账户、无需订阅、不依赖云端。',
-      dl: '下载 macOS 版', gh: '在 GitHub 查看源码', m1: 'macOS 14 或更高', m2: 'Apple silicon',
+      dl: '下载 macOS 版', dlWin: '下载 Windows 版', gh: '在 GitHub 查看源码', m1: 'macOS 14+ · Windows 10/11', m2: 'Apple silicon · x64',
       priceLabel: '价格', price: '免费', priceNote: '永久免费，无需账户。', includes: 'Klaw 3.2 包含',
       i1: '36 种声音，含九款鼠标音效', i2: '键盘与鼠标独立音量', i3: '雨声、溪流与微风环境音', i4: '通话静音与 GitHub 自动更新', i5: '泰语、英语、日语和中文'
     },
@@ -268,16 +268,16 @@ window.KLAW_I18N = {
       s1t: '下载并解压', s1b: '打开 Klaw.app.zip，把 Klaw 拖进 Applications。',
       s2t: '右键打开', s2b: '首次打开请选择“打开”。Klaw 为临时签名，未经公证。',
       s3t: '授予权限', s3b: '允许辅助功能与输入监控，让 Klaw 听到其他应用中的按键与鼠标点击。不授权也可以在应用内试听。',
-      note: '需要 macOS 14 Sonoma 或更高版本及 Apple silicon。暂无 Windows 版本。'
+      note: 'macOS 需要 macOS 14 Sonoma 或更高版本及 Apple silicon；Windows 支持 Windows 10/11（x64）。下载 Klaw-win-x64.zip，解压后运行 Klaw.exe（需要 Microsoft Edge WebView2 Runtime，大多数 Windows 10/11 已自带）。'
     },
     faq: {
       title: '你可能想知道',
       q1: 'Klaw 真的免费吗？', a1: '是的。Klaw 采用 MIT 许可证，免费且开源。没有账户、订阅或云端。',
-      q2: '会记录我输入的内容吗？', a2: '不会。Klaw 100% 在你的 Mac 上运行，不保存输入记录，也不向服务器发送任何内容。只有你主动检查更新时才会连接 GitHub Releases。',
+      q2: '会记录我输入的内容吗？', a2: '不会。Klaw 100% 在你的设备上运行，不保存输入记录，也不向服务器发送任何内容。只有你主动检查更新时才会连接 GitHub Releases。',
       q3: '为什么 macOS 要求辅助功能与输入监控权限？', a3: '这些权限让 Klaw 能听到其他应用中的按键与鼠标点击。不授权时，应用内的 Play 仍然可用。',
-      q4: '更新如何工作？', a4: '打开设置并选择检查更新，Klaw 会读取 GitHub Releases；若有更新的 Klaw.app.zip，会自动下载、安装并重启。从 v3.0 升级？请先手动安装一次 3.1 或更高版本。',
-      q5: '有 Windows 版本吗？', a5: '暂时没有。Klaw 3.2 仅支持 macOS 14 Sonoma 或更高版本、Apple silicon。'
+      q4: '更新如何工作？', a4: '打开设置并选择检查更新，Klaw 会读取 GitHub Releases；若有新版本，会自动下载对应平台的安装包（macOS 为 Klaw.app.zip，Windows 为 Klaw-win-x64.zip）、安装并重启。从 v3.0 升级？请先手动安装一次 3.1 或更高版本。',
+      q5: '有 Windows 版本吗？', a5: '有。Klaw 3.2 也提供适用于 Windows 10/11（x64）的原生版本，外观与操作都和 macOS 版一致。从 Releases 下载 Klaw-win-x64.zip，解压后运行 Klaw.exe（需要 Microsoft Edge WebView2 Runtime，大多数 Windows 10/11 已自带）。'
     },
-    footer: { tagline: '为你的 Mac，添一份安静的仪式。', colExplore: '探索', colSource: '源码', releases: '发布版本', license: 'MIT 许可证', credits: '声音致谢', rights: '© 2027 Klaw · 代码 MIT · 声音 CC0 · Inter 与 Anuphan 字体采用 OFL', top: '回到顶部' }
+    footer: { tagline: '为你的键盘，添一份安静的仪式。', colExplore: '探索', colSource: '源码', releases: '发布版本', license: 'MIT 许可证', credits: '声音致谢', rights: '© 2027 Klaw · 代码 MIT · 声音 CC0 · Inter 与 Anuphan 字体采用 OFL', top: '回到顶部' }
   }
 };
