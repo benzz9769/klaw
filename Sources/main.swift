@@ -76,6 +76,7 @@ final class SoundEngine {
     private var ambiencePlayer: AVAudioPlayer?
     private var ambienceLoadedScene: String?
     private var callTimer: Timer?
+    private var callClearWork: DispatchWorkItem?
     private var lastMouseClickTime: CFTimeInterval = 0
     private var lastWheelTime: CFTimeInterval = 0
 
@@ -87,6 +88,7 @@ final class SoundEngine {
     var playSpecialKeys: Bool { didSet { UserDefaults.standard.set(playSpecialKeys, forKey: "playSpecialKeys") } }
     var playReleaseSounds: Bool { didSet { UserDefaults.standard.set(playReleaseSounds, forKey: "playReleaseSounds") } }
     var mouseSoundEnabled: Bool { didSet { UserDefaults.standard.set(mouseSoundEnabled, forKey: "mouseSoundEnabled") } }
+    var mouseVolume: Double { didSet { UserDefaults.standard.set(mouseVolume, forKey: "mouseVolume") } }
     var autoQuietInCalls: Bool { didSet { UserDefaults.standard.set(autoQuietInCalls, forKey: "autoQuietInCalls"); refreshCallState(); syncAmbience() } }
     var muted: Bool { didSet { UserDefaults.standard.set(muted, forKey: "muted"); syncAmbience() } }
     var ambienceScene: String { didSet { UserDefaults.standard.set(ambienceScene, forKey: "ambienceScene"); syncAmbience() } }
@@ -112,6 +114,7 @@ final class SoundEngine {
         playSpecialKeys = d.object(forKey: "playSpecialKeys") as? Bool ?? true
         playReleaseSounds = d.object(forKey: "playReleaseSounds") as? Bool ?? true
         mouseSoundEnabled = d.object(forKey: "mouseSoundEnabled") as? Bool ?? true
+        mouseVolume = d.object(forKey: "mouseVolume") as? Double ?? 1.0
         autoQuietInCalls = d.object(forKey: "autoQuietInCalls") as? Bool ?? true
         muted = d.object(forKey: "muted") as? Bool ?? false
         let savedScene = d.string(forKey: "ambienceScene") ?? "none"
@@ -263,31 +266,37 @@ final class SoundEngine {
 
     private func startCallTimer() {
         callTimer?.invalidate()
-        callTimer = Timer.scheduledTimer(withTimeInterval: 2.0, repeats: true) { [weak self] _ in self?.refreshCallState() }
+        // Poll quickly enough to mute soon after a call starts, without needing mic permission.
+        callTimer = Timer.scheduledTimer(withTimeInterval: 0.6, repeats: true) { [weak self] _ in self?.refreshCallState() }
         refreshCallState()
     }
 
-    /// Quiet during calls: the default input device is "running somewhere" when another app is using the microphone.
-    private static func detectCallActive() -> Bool {
-        var deviceID = AudioObjectID(kAudioObjectUnknown)
-        var size = UInt32(MemoryLayout<AudioObjectID>.size)
-        var addr = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyDefaultInputDevice, mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
-        let st1 = AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject), &addr, 0, nil, &size, &deviceID)
-        guard st1 == noErr, deviceID != kAudioObjectUnknown else { return false }
-        var running: UInt32 = 0
-        var rsize = UInt32(MemoryLayout<UInt32>.size)
-        var raddr = AudioObjectPropertyAddress(mSelector: kAudioDevicePropertyDeviceIsRunningSomewhere, mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
-        let st2 = AudioObjectGetPropertyData(deviceID, &raddr, 0, nil, &rsize, &running)
-        return st2 == noErr && running != 0
-    }
-
     func refreshCallState() {
-        let active = autoQuietInCalls ? Self.detectCallActive() : false
-        if active != callActive {
-            callActive = active
-            syncAmbience()
-            onStateChange?()
+        let detected = autoQuietInCalls ? CallQuietDetector.isCallActive() : false
+        if detected {
+            callClearWork?.cancel()
+            callClearWork = nil
+            if !callActive {
+                callActive = true
+                syncAmbience()
+                onStateChange?()
+            }
+            return
         }
+        // Hold quiet briefly so a short gap in the call does not unmute mid-sentence.
+        guard callActive, callClearWork == nil else { return }
+        let work = DispatchWorkItem { [weak self] in
+            guard let self = self else { return }
+            self.callClearWork = nil
+            let still = self.autoQuietInCalls ? CallQuietDetector.isCallActive() : false
+            if !still && self.callActive {
+                self.callActive = false
+                self.syncAmbience()
+                self.onStateChange?()
+            }
+        }
+        callClearWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.4, execute: work)
     }
 
     func syncAmbience() {
@@ -348,7 +357,7 @@ final class SoundEngine {
             } else {
                 buf = arr[0]
             }
-            DispatchQueue.main.async { self.schedule(buf: buf) }
+            DispatchQueue.main.async { self.schedule(buf: buf, volume: 1) }
         }
     }
 
@@ -375,11 +384,12 @@ final class SoundEngine {
             } else {
                 buf = arr[self.wheelCursor % arr.count]; self.wheelCursor += 1
             }
-            DispatchQueue.main.async { self.schedule(buf: buf) }
+            let mouseGain = Float(max(0, min(1, self.mouseVolume)))
+            DispatchQueue.main.async { self.schedule(buf: buf, volume: mouseGain) }
         }
     }
 
-    private func schedule(buf: AVAudioPCMBuffer) {
+    private func schedule(buf: AVAudioPCMBuffer, volume: Float = 1) {
         guard connectedFormat != nil, eqConnected else { return }
         if !engine.isRunning {
             do { try engine.start() } catch { print("Audio engine not running: \(error)"); return }
@@ -387,6 +397,7 @@ final class SoundEngine {
         let node = players[playerIndex % players.count]
         playerIndex += 1
         node.stop()
+        node.volume = max(0, min(1, volume))
         node.scheduleBuffer(buf, at: nil, options: .interrupts, completionHandler: nil)
         if !node.isPlaying { node.play() }
     }
@@ -576,6 +587,9 @@ final class Bridge: NSObject, WKScriptMessageHandler {
         engine.onStateChange = { [weak self] in
             self?.pushState()
         }
+        AppUpdater.shared.onChange = { [weak self] in
+            self?.pushState()
+        }
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
@@ -616,6 +630,7 @@ final class Bridge: NSObject, WKScriptMessageHandler {
                 else if key == "playSpecialKeys" { if let v = body["value"] as? Bool { engine.playSpecialKeys = v } }
                 else if key == "playReleaseSounds" { if let v = body["value"] as? Bool { engine.playReleaseSounds = v } }
                 else if key == "mouseSoundEnabled" { if let v = body["value"] as? Bool { engine.mouseSoundEnabled = v } }
+                else if key == "mouseVolume" { if let v = body["value"] as? Double { engine.mouseVolume = max(0, min(1, v)) } }
                 else if key == "autoQuietInCalls" { if let v = body["value"] as? Bool { engine.autoQuietInCalls = v } }
                 else if key == "muted" { if let v = body["value"] as? Bool { engine.muted = v } }
                 else if key == "ambienceScene" {
@@ -638,6 +653,12 @@ final class Bridge: NSObject, WKScriptMessageHandler {
             monitor.refreshPermissions(); monitor.restart(); pushState()
         case "requestPermission":
             monitor.requestPermissions(prompt: true); monitor.restart(); pushState()
+        case "checkUpdate":
+            AppUpdater.shared.check(userInitiated: true)
+        case "installUpdate":
+            AppUpdater.shared.installAvailableUpdate()
+        case "openRelease":
+            AppUpdater.shared.openReleasePage()
         default:
             break
         }
@@ -655,7 +676,12 @@ final class Bridge: NSObject, WKScriptMessageHandler {
             "playSpecialKeys": engine.playSpecialKeys,
             "playReleaseSounds": engine.playReleaseSounds,
             "mouseSoundEnabled": engine.mouseSoundEnabled,
+            "mouseVolume": engine.mouseVolume,
             "autoQuietInCalls": engine.autoQuietInCalls,
+            "appVersion": AppUpdater.shared.currentVersion,
+            "updatePhase": AppUpdater.shared.phase.rawValue,
+            "updateMessage": AppUpdater.shared.message,
+            "updateLatestVersion": AppUpdater.shared.latestVersion,
             "callQuietActive": engine.autoQuietInCalls && engine.callActive,
             "ambienceScene": engine.ambienceScene,
             "ambienceVolume": engine.ambienceVolume,
@@ -730,6 +756,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         bridge.monitor.requestPermissions(prompt: !AXIsProcessTrusted())
         bridge.monitor.start(promptForPermission: false)
         NSApp.activate(ignoringOtherApps: true)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+            AppUpdater.shared.check(userInitiated: false)
+        }
 
         // launch fade-in
         window.alphaValue = 0
@@ -862,6 +891,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         menu.addItem(login)
 
         menu.addItem(.separator())
+        let update = NSMenuItem(title: "ตรวจหาอัปเดต", action: #selector(menuCheckUpdate), keyEquivalent: "u")
+        update.target = self
+        menu.addItem(update)
+
+        menu.addItem(.separator())
         let quit = NSMenuItem(title: "ออกจาก Klaw", action: #selector(menuQuit), keyEquivalent: "q")
         quit.target = self
         menu.addItem(quit)
@@ -895,6 +929,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             print("Launch at login error: \(error)")
         }
         updateStatusMenu()
+    }
+    @objc func menuCheckUpdate() {
+        showMainWindow()
+        AppUpdater.shared.check(userInitiated: true)
+        bridge.pushState()
     }
     @objc func menuQuit() { NSApp.terminate(nil) }
 

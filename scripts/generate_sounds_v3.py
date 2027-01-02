@@ -377,7 +377,7 @@ def build_mouse():
         # small soft shell thock
         s = s + np.sin(TAU * (185 + i * 9) * t) * np.exp(-t / 0.024) * 0.18
         s = peaking(s, 340, 1.6, 0.7)
-        save(pack, "mouse_press_%d" % i, s, peak=0.7, trim=True, out_ms=10)
+        save(pack, "mouse_press_%d" % i, s, peak=0.89, trim=True, out_ms=10)
     for i in range(1, 3):
         n = int(0.042 * SR)
         t = np.arange(n) / SR
@@ -389,7 +389,7 @@ def build_mouse():
         out = np.zeros(int(0.06 * SR))
         add_at(out, tick, 0, 1.0)
         add_at(out, tick, int(0.018 * SR), 0.35)
-        save(pack, "mouse_wheel_%d" % i, out, peak=0.5, trim=True, out_ms=8)
+        save(pack, "mouse_wheel_%d" % i, out, peak=0.82, trim=True, out_ms=8)
 
 
 # ============================================================================= NATURE
