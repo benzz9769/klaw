@@ -94,44 +94,56 @@
   .launch{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:var(--bg)}
   .launch.hide{opacity:0;pointer-events:none;transition:opacity .4s ease}
   .launch-inner{display:flex;flex-direction:column;align-items:center;gap:8px}
-  .cut{position:absolute;inset:0;z-index:50;display:none;background:#050505;color:#F6E7C1;overflow:hidden}
+  .cut{position:absolute;inset:0;z-index:60;display:none;background:#050505;color:#F6E7C1;overflow:hidden}
   .cut.show{display:block}
   .cut-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}
-  .cut.flash .cut-flash{animation:whiteflash .28s ease}
+  .cut.ph-flash .cut-flash{animation:whiteflash .28s ease}
   @keyframes whiteflash{0%{opacity:1}100%{opacity:0}}
   .cut-vignette{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%, transparent 28%, rgba(0,0,0,.78) 100%);pointer-events:none}
   .cut-scan{position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(180deg, rgba(255,255,255,.08) 0 1px, transparent 1px 3px);mix-blend-mode:screen}
-  .banner{position:absolute;left:-110%;top:14%;width:120%;padding:10px 0;text-align:center;font-size:28px;font-weight:800;letter-spacing:.12em;color:#2A1A04;background:linear-gradient(180deg,#FFF3C4,#E0B15A 42%,#8A5A12 58%,#F6E2A2);box-shadow:0 0 0 3px #3A2208, 0 10px 30px rgba(0,0,0,.45);transform:skewX(-12deg);opacity:0;z-index:6}
-  .cut.banner .banner{animation:bannerin .55s cubic-bezier(.2,.9,.2,1) forwards}
+  .banner{position:absolute;left:-110%;top:16%;width:120%;padding:14px 0 12px;text-align:center;font-size:32px;font-weight:800;letter-spacing:.14em;color:#2A1A04;background:linear-gradient(180deg,#FFF6D2,#F0C56A 38%,#A56A16 52%,#FFE7A8);box-shadow:0 0 0 3px #3A2208, 0 0 24px rgba(224,177,90,.55), 0 12px 28px rgba(0,0,0,.5);transform:skewX(-14deg);opacity:0;z-index:6;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+  .cut.ph-banner .banner{animation:bannerin .55s cubic-bezier(.2,.9,.2,1) forwards}
   @keyframes bannerin{from{left:-110%;opacity:0}to{left:-8%;opacity:1}}
-  .cutin{position:absolute;left:0;right:0;top:28%;height:168px;background:linear-gradient(90deg,#1A0C08,#3A120C 40%,#120806);border-top:3px solid #E0B15A;border-bottom:3px solid #E0B15A;transform:translateX(-110%);opacity:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:18px}
-  .cut.cutin .cutin{animation:cutin .42s cubic-bezier(.16,1,.3,1) forwards}
+  .cutin{position:absolute;left:0;right:0;top:34%;height:188px;background:linear-gradient(90deg,#140806,#4A160E 42%,#120806);border-top:4px solid #E0B15A;border-bottom:4px solid #E0B15A;transform:translateX(-110%);opacity:0;z-index:5;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .cut.ph-cutin .cutin{animation:cutin .42s cubic-bezier(.16,1,.3,1) forwards}
   @keyframes cutin{to{transform:none;opacity:1}}
-  .cutin-face{width:150px;height:120px}
-  .aura{position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle, rgba(255,210,90,.45), transparent 68%);opacity:0;pointer-events:none}
-  .cut.cutin .aura{animation:auraburst .7s ease}
+  .cutin-face{width:280px;height:168px}
+  .cut.ph-cutin .tail{transform-box:fill-box;transform-origin:left center;animation:flutter .22s ease-in-out infinite alternate}
+  .cut.ph-cutin .tail.r{transform-origin:right center;animation-name:flutterR}
+  @keyframes flutter{from{transform:rotate(-8deg)}to{transform:rotate(14deg)}}
+  @keyframes flutterR{from{transform:rotate(8deg)}to{transform:rotate(-14deg)}}
+  .cut.ph-cutin .cap{transform-box:fill-box;transform-origin:center;animation:narrow .5s .12s ease forwards}
+  @keyframes narrow{to{transform:rotate(var(--tilt)) scaleY(.42) scaleX(1.15)}}
+  .aura{position:absolute;left:50%;top:42%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle, rgba(255,210,90,.55), transparent 68%);opacity:0;pointer-events:none;z-index:4}
+  .cut.ph-cutin .aura{animation:auraburst .7s ease}
   @keyframes auraburst{0%{opacity:0;transform:scale(.4)}40%{opacity:1}100%{opacity:.25;transform:scale(1.3)}}
   .caption{position:absolute;left:24px;right:24px;bottom:54px;text-align:center;font-size:28px;font-weight:800;color:#FFF6DE;text-shadow:0 2px 0 #3A1208, 0 8px 18px rgba(0,0,0,.8);z-index:7;opacity:0}
-  .cut.cutin .caption{opacity:1;animation:capshake .18s linear 3}
+  .cut.ph-cutin .caption{opacity:1;animation:capshake .18s linear 3}
   @keyframes capshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-  .solo-stage{position:absolute;inset:36px 16px 28px;opacity:0;z-index:4}
-  .cut.solo .solo-stage,.cut.climax .solo-stage,.cut.finish .solo-stage{opacity:1}
-  .cut.solo .cutin,.cut.climax .cutin,.cut.finish .cutin,.cut.solo .banner,.cut.climax .banner,.cut.finish .banner{opacity:0}
+  .solo-stage{position:absolute;inset:28px 8px 18px;opacity:0;z-index:4}
+  .fire{position:absolute;left:18%;right:18%;bottom:8%;height:90px;opacity:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 100%, rgba(255,120,40,.55), transparent 70%)}
+  .cut.ph-solo .fire,.cut.ph-climax .fire{opacity:.35}
+  .cut.ph-climax .fire{opacity:.8;animation:firepulse .28s ease-in-out infinite alternate}
+  @keyframes firepulse{to{transform:scaleY(1.18);opacity:1}}
+  .cut.ph-finish .solo-stage{animation:posebounce .45s ease}
+  @keyframes posebounce{40%{transform:translateY(-8px) scale(1.03)}}
+  .cut.ph-solo .solo-stage,.cut.ph-climax .solo-stage,.cut.ph-finish .solo-stage{opacity:1}
+  .cut.ph-solo .cutin,.cut.ph-climax .cutin,.cut.ph-finish .cutin,.cut.ph-solo .banner,.cut.ph-climax .banner,.cut.ph-finish .banner{opacity:0}
   .ranad-svg{width:100%;height:100%}
   .combo{position:absolute;right:22px;top:48px;font-size:22px;font-weight:800;color:#FFE08A;letter-spacing:.06em;text-shadow:0 2px 0 #5A2208;opacity:0;z-index:7}
-  .cut.solo .combo,.cut.climax .combo{opacity:1}
+  .cut.ph-solo .combo,.cut.ph-climax .combo{opacity:1}
   .combo.pop{animation:combopop .18s ease}
   @keyframes combopop{50%{transform:scale(1.18)}}
   .slash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:6}
-  .cut.climax .slash{opacity:1}
+  .cut.ph-climax .slash{opacity:1}
   .slash i{position:absolute;left:-20%;width:140%;height:8px;background:linear-gradient(90deg,transparent,#FFF6C8,#FF7A3A,transparent);transform:rotate(-18deg);animation:slash .35s ease}
   .slash i:nth-child(2){top:42%;transform:rotate(16deg);animation-delay:.08s}
   .slash i:nth-child(3){top:62%;transform:rotate(-8deg);animation-delay:.14s}
   @keyframes slash{from{transform:translateX(-30%) rotate(-18deg);opacity:0}to{transform:translateX(10%) rotate(-18deg);opacity:1}}
-  .cut.climax .solo-stage{animation:zoomin .45s ease forwards}
+  .cut.ph-climax .solo-stage{animation:zoomin .45s ease forwards}
   @keyframes zoomin{to{transform:scale(1.12)}}
   .stamp{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(1.6) rotate(-12deg);font-size:54px;font-weight:900;color:#FF4D3A;letter-spacing:.08em;text-shadow:0 0 0 #fff, 3px 3px 0 #3A0804;opacity:0;z-index:8}
-  .cut.finish .stamp{animation:stamp .38s cubic-bezier(.2,1.4,.3,1) forwards}
+  .cut.ph-finish .stamp{animation:stamp .38s cubic-bezier(.2,1.4,.3,1) forwards}
   @keyframes stamp{to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-12deg)}}
   .skip{position:absolute;right:16px;top:14px;z-index:9;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:12px}
   .cut.shake{animation:shake .16s linear}
@@ -140,9 +152,9 @@
   @keyframes spark{to{transform:translate(var(--dx),var(--dy));opacity:0}}
   .cut.reduce .banner,.cut.reduce .cutin,.cut.reduce .caption,.cut.reduce .stamp,.cut.reduce .solo-stage{animation:none !important;transition:none !important}
   .cut.reduce .cut-flash,.cut.reduce .slash,.cut.reduce .aura,.cut.reduce.shake{animation:none !important}
-  .cut.reduce.flash .cut-flash{opacity:0}
-  .cut.reduce.banner .banner,.cut.reduce.cutin .cutin,.cut.reduce.cutin .caption{opacity:1;left:0;transform:none}
-  .cut.reduce.finish .stamp{opacity:1;transform:translate(-50%,-50%)}
+  .cut.reduce.ph-flash .cut-flash{opacity:0}
+  .cut.reduce.ph-banner .banner,.cut.reduce.ph-cutin .cutin,.cut.reduce.ph-cutin .caption{opacity:1;left:0;transform:none}
+  .cut.reduce.ph-finish .stamp{opacity:1;transform:translate(-50%,-50%)}
   .note{position:absolute;font-size:14px;color:#E0B15A;animation:floatn .8s ease forwards}
   @keyframes floatn{to{transform:translateY(-28px);opacity:0}}
   .particle{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;animation:pop .55s ease forwards}
@@ -255,6 +267,7 @@
     <div class="cutin">
       <div class="cutin-face" id="cutinFace"></div>
     </div>
+    <div class="fire"></div>
     <div class="solo-stage" id="soloStage"></div>
     <div class="slash"><i></i><i></i><i></i></div>
     <div class="combo" id="comboLabel">0 HIT!</div>
@@ -453,53 +466,70 @@
 
   function showCut(on){ $('cutscene').classList.toggle('show', on); }
   function cutinSVG(){
-    return `<svg class="mascot-svg" viewBox="0 0 180 120" aria-hidden="true">
-      <path d="M28 78 L42 104 Q90 116 138 104 L152 78 L142 66 H38 Z" fill="#1B1E20"/>
-      <path d="M24 40 Q30 22 52 20 H128 Q150 22 156 40 L148 70 Q90 82 32 70 Z" fill="#2C3134"/>
-      <path d="M18 34 Q8 18 22 8" fill="none" stroke="#C4472F" stroke-width="7" stroke-linecap="round"/>
-      <path d="M162 34 Q176 16 158 6" fill="none" stroke="#C4472F" stroke-width="7" stroke-linecap="round"/>
-      <path d="M40 30 H140" stroke="#C4472F" stroke-width="8" stroke-linecap="round"/>
-      <path class="eye-slant" d="M58 48 L78 42 L76 58 L56 60 Z" fill="#F7F7F4"/>
-      <path class="eye-slant" d="M122 48 L102 42 L104 58 L124 60 Z" fill="#F7F7F4"/>
+    return `<svg class="mascot-svg" viewBox="0 0 320 168" aria-hidden="true">
+      <path class="tail" d="M46 58 C18 40 8 18 28 8" fill="none" stroke="#C4472F" stroke-width="10" stroke-linecap="round"/>
+      <path class="tail r" d="M274 58 C306 36 318 14 292 6" fill="none" stroke="#C4472F" stroke-width="10" stroke-linecap="round"/>
+      <path d="M62 118 L86 150 Q160 164 234 150 L258 118 L244 104 H76 Z" fill="#1B1E20"/>
+      <path d="M54 62 Q64 34 96 30 H224 Q256 34 266 62 L254 108 Q160 124 66 108 Z" fill="#2C3134"/>
+      <path d="M78 48 H242" stroke="#C4472F" stroke-width="12" stroke-linecap="round"/>
+      <rect class="cap" style="--tilt:-16deg" x="108" y="68" width="28" height="42" rx="14" fill="#F7F7F4"/>
+      <rect class="cap" style="--tilt:16deg" x="184" y="68" width="28" height="42" rx="14" fill="#F7F7F4"/>
     </svg>`;
+  }
+  function barGeom(i){
+    const t=i/20;
+    const x=70+i*24;
+    const curve=Math.sin(t*Math.PI);
+    const y=168-curve*28;
+    const w=18;
+    const h=46+curve*16-(i*0.35);
+    return {x,y,w,h,cx:x+w/2,cy:y+8};
   }
   function soloSVG(){
     let bars='';
     for(let i=0;i<21;i++){
-      const x=78+i*22;
-      const y=118-Math.sin((i/20)*Math.PI)*16;
-      const h=34+Math.sin((i/20)*Math.PI)*10;
-      bars += `<rect class="rbar" data-bar="${i+1}" x="${x}" y="${y}" width="16" height="${h}" rx="3" fill="#E0B15A" stroke="#8A5A12"/>`;
+      const g=barGeom(i);
+      bars += `<rect class="rbar" data-bar="${i+1}" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="4" fill="#E8C56A" stroke="#8A5A12" stroke-width="1.4"/>
+        <rect x="${g.x+3}" y="${g.y+4}" width="${g.w-6}" height="5" rx="2" fill="#FFF1C2" opacity=".55"/>`;
     }
     return `<svg class="ranad-svg" viewBox="0 0 640 360" aria-hidden="true">
-      <ellipse cx="320" cy="318" rx="210" ry="16" fill="rgba(0,0,0,.35)"/>
-      <path d="M46 210 C90 168 180 150 320 148 C460 150 550 168 594 210 C560 268 450 292 320 294 C190 292 80 268 46 210 Z" fill="#7A241C"/>
-      <path d="M62 208 C110 176 190 162 320 160 C450 162 530 176 578 208" fill="none" stroke="#E0B15A" stroke-width="5"/>
-      <path d="M70 236 C140 268 230 280 320 282 C410 280 500 268 570 236" fill="none" stroke="#C9A24A" stroke-width="3"/>
+      <ellipse cx="320" cy="332" rx="230" ry="14" fill="rgba(0,0,0,.4)"/>
+      <path d="M28 214 C78 150 190 128 320 126 C450 128 562 150 612 214 C574 292 456 322 320 324 C184 322 66 292 28 214 Z" fill="#6E1E18"/>
+      <path d="M48 210 C100 162 196 144 320 142 C444 144 540 162 592 210" fill="none" stroke="#F0C56A" stroke-width="6"/>
+      <path d="M58 248 C130 292 220 308 320 310 C420 308 510 292 582 248" fill="none" stroke="#C9A24A" stroke-width="4"/>
+      <path d="M86 188 C150 168 230 160 320 158 C410 160 490 168 554 188" fill="none" stroke="#3A100C" stroke-width="10" opacity=".35"/>
       ${bars}
-      <g id="malletL"><rect x="168" y="78" width="8" height="54" rx="3" fill="#C4A574" transform="rotate(-28 172 105)"/><circle cx="150" cy="78" r="9" fill="#F0D7A2"/></g>
-      <g id="malletR"><rect x="456" y="78" width="8" height="54" rx="3" fill="#C4A574" transform="rotate(28 460 105)"/><circle cx="482" cy="78" r="9" fill="#F0D7A2"/></g>
-      <g id="soloHero" transform="translate(250 28)">
-        <path d="M18 78 L30 108 Q70 118 110 108 L122 78 L114 68 H26 Z" fill="#1B1E20"/>
-        <path d="M14 42 Q20 24 40 22 H100 Q120 24 126 42 L120 72 Q70 82 20 72 Z" fill="#2C3134"/>
-        <path d="M8 36 Q-2 18 14 8" fill="none" stroke="#C4472F" stroke-width="6" stroke-linecap="round"/>
-        <path d="M132 36 Q146 16 128 6" fill="none" stroke="#C4472F" stroke-width="6" stroke-linecap="round"/>
-        <path d="M28 30 H112" stroke="#C4472F" stroke-width="7" stroke-linecap="round"/>
-        <path d="M46 46 L64 40 L62 56 L44 58 Z" fill="#F7F7F4"/>
-        <path d="M94 46 L76 40 L78 56 L96 58 Z" fill="#F7F7F4"/>
+      <g id="malletL"><rect x="-4" y="-6" width="8" height="70" rx="3" fill="#E2C08A" transform="rotate(-28)"/><circle cx="-20" cy="-8" r="12" fill="#FFF1C4" stroke="#8A5A12" stroke-width="1.5"/></g>
+      <g id="malletR"><rect x="-4" y="-6" width="8" height="70" rx="3" fill="#E2C08A" transform="rotate(28)"/><circle cx="20" cy="-8" r="12" fill="#FFF1C4" stroke="#8A5A12" stroke-width="1.5"/></g>
+      <g id="soloHero" transform="translate(236 8) scale(1.15)">
+        <path d="M8 86 Q-6 70 10 58" fill="none" stroke="#2C3134" stroke-width="8" stroke-linecap="round"/>
+        <path d="M132 86 Q148 70 122 58" fill="none" stroke="#2C3134" stroke-width="8" stroke-linecap="round"/>
+        <path d="M18 78 L30 112 Q70 124 110 112 L122 78 L114 66 H26 Z" fill="#1B1E20"/>
+        <path d="M14 40 Q20 20 42 18 H98 Q120 20 126 40 L118 74 Q70 86 22 74 Z" fill="#2C3134"/>
+        <path class="tail" d="M8 34 Q-8 12 12 2" fill="none" stroke="#C4472F" stroke-width="7" stroke-linecap="round"/>
+        <path class="tail r" d="M132 34 Q150 10 126 0" fill="none" stroke="#C4472F" stroke-width="7" stroke-linecap="round"/>
+        <path d="M28 28 H112" stroke="#C4472F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M44 46 L66 40 L64 58 L42 60 Z" fill="#F7F7F4"/>
+        <path d="M96 46 L74 40 L76 58 L98 60 Z" fill="#F7F7F4"/>
       </g>
     </svg>`;
   }
+  function swingMallet(bar){
+    const stage=$('soloStage');
+    const g=barGeom(visualBar(bar)-1);
+    const left=bar<=7;
+    const mallet=stage.querySelector(left?'#malletL':'#malletR');
+    if(!mallet) return;
+    mallet.setAttribute('transform', `translate(${g.cx} ${g.y-6})`);
+    if(!reduce) mallet.animate([{transform:`translate(${g.cx}px, ${g.y-18}px)`},{transform:`translate(${g.cx}px, ${g.y+8}px)`},{transform:`translate(${g.cx}px, ${g.y-6}px)`}], {duration: hardDur(bar), easing:'ease-out'});
+  }
+  function hardDur(bar){ return 110; }
   function visualBar(noteBar){ return Math.max(1, Math.min(21, noteBar + 3)); }
   function hitNote(bar, hard, combo){
     const stage=$('soloStage');
     const vb=visualBar(bar);
     stage.querySelectorAll('.rbar').forEach(el=>el.setAttribute('fill', Number(el.dataset.bar)===vb ? '#FFF1B0' : '#E0B15A'));
-    const left = bar <= 7;
-    const mallet = stage.querySelector(left ? '#malletL' : '#malletR');
-    if(mallet && !reduce){
-      mallet.animate([{transform:'translateY(0)'},{transform:'translateY(16px)'},{transform:'translateY(0)'}], {duration: hard?90:120, easing:'ease-out'});
-    }
+    swingMallet(bar);
     const label=$('comboLabel');
     label.textContent = combo + ' HIT!';
     label.classList.remove('pop'); void label.offsetWidth; label.classList.add('pop');
@@ -562,27 +592,36 @@
       const cut=$('cutscene');
       if(msg.phase==='start'){
         resetCut();
+        $('launch').classList.add('hide');
         cut.classList.toggle('reduce', reduce);
         showCut(true);
       }
-      if(msg.phase==='flash'){ cut.classList.add('flash'); }
-      if(msg.phase==='banner'){ cut.classList.remove('flash'); cut.classList.add('banner'); }
+      if(msg.phase==='flash'){ cut.classList.add('ph-flash'); }
+      if(msg.phase==='banner'){ cut.classList.remove('ph-flash'); cut.classList.add('ph-banner'); }
       if(msg.phase==='cutin'){
-        cut.classList.add('cutin');
+        cut.classList.add('ph-cutin');
         $('cutinFace').innerHTML=cutinSVG();
         $('cutCaption').textContent = msg.caption || 'เรียกข้างั้นเหรอ';
       }
       if(msg.phase==='solo'){
-        cut.classList.remove('cutin','banner');
-        cut.classList.add('solo');
+        cut.classList.remove('ph-cutin','ph-banner');
+        cut.classList.add('ph-solo');
         $('cutCaption').textContent='';
         $('soloStage').innerHTML=soloSVG();
+        swingMallet(4);
+        swingMallet(11);
       }
       if(msg.phase==='note'){ hitNote(msg.bar||1, !!msg.hard, msg.combo||0); }
-      if(msg.phase==='climax'){ cut.classList.add('climax'); if(!reduce){ cut.classList.add('flash'); setTimeout(()=>cut.classList.remove('flash'), 280); } }
+      if(msg.phase==='climax'){ cut.classList.add('ph-climax'); if(!reduce){ cut.classList.add('ph-flash'); setTimeout(()=>cut.classList.remove('ph-flash'), 280); } }
       if(msg.phase==='finish'){
-        cut.classList.remove('climax');
-        cut.classList.add('finish');
+        cut.classList.remove('ph-climax');
+        cut.classList.add('ph-finish');
+        const stage=$('soloStage');
+        const L=stage.querySelector('#malletL'), R=stage.querySelector('#malletR');
+        if(L) L.setAttribute('transform','translate(214 118) rotate(-50)');
+        if(R) R.setAttribute('transform','translate(426 118) rotate(50)');
+        if(!reduce && L) L.animate([{transform:'translate(214px,118px) rotate(-40deg)'},{transform:'translate(214px,118px) rotate(320deg)'}], {duration:480, easing:'ease-out'});
+        if(!reduce && R) R.animate([{transform:'translate(426px,118px) rotate(40deg)'},{transform:'translate(426px,118px) rotate(-320deg)'}], {duration:480, easing:'ease-out'});
         if(msg.combo) $('comboLabel').textContent = msg.combo + ' HIT!';
       }
       if(msg.phase==='end'){
