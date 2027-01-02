@@ -165,8 +165,10 @@ final class AppUpdater {
         PID=\(pid)
         SRC=\(shellQuote(staged.path))
         DEST=\(shellQuote(destination.path))
-        for _ in $(seq 1 80); do
-          if ! kill -0 "$PID" 2>/dev/null; then break; fi
+        i=0
+        while kill -0 "$PID" 2>/dev/null; do
+          i=$((i + 1))
+          if [ "$i" -ge 80 ]; then break; fi
           sleep 0.15
         done
         rm -rf "$DEST"
