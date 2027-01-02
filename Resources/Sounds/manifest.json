@@ -280,17 +280,6 @@
       "space_release.wav"
     ]
   },
-  "cutscene": {
-    "voice_take1": [
-      "voice_take1.wav"
-    ],
-    "voice_take2": [
-      "voice_take2.wav"
-    ],
-    "voice_take3": [
-      "voice_take3.wav"
-    ]
-  },
   "fue": {
     "backspace_press": [
       "backspace_press.wav"

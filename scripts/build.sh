@@ -22,7 +22,6 @@ swiftc \
   "$ROOT/Sources/main.swift" \
   "$ROOT/Sources/CallQuiet.swift" \
   "$ROOT/Sources/Updater.swift" \
-  "$ROOT/Sources/Cutscene.swift" \
   -o "$BIN/Klaw"
 
 echo "[2/4] copy resources"

@@ -64,30 +64,17 @@
     linear-gradient(180deg, rgba(62,50,40,.58), rgba(24,20,17,.74));}
   html[data-mode="light"] .mascot-card{background:radial-gradient(170px 140px at 28% 42%, rgba(255,255,255,.78), transparent 68%), linear-gradient(180deg,#F7F1E6,#EBE3D6)}
   .mascot-stage{position:relative;width:148px;height:176px;flex:0 0 148px}
-  .spotlight{position:absolute;left:50%;top:4px;width:132px;height:132px;margin-left:-66px;border-radius:50%;background:radial-gradient(circle, rgba(255,244,220,.24), transparent 70%);pointer-events:none}
-  .hero-glow{position:absolute;left:50%;bottom:22px;width:108px;height:40px;margin-left:-54px;border-radius:50%;filter:blur(10px);opacity:.55;pointer-events:none;background:rgba(196,165,116,.45)}
-  .hero-shadow{position:absolute;left:50%;bottom:10px;width:86px;height:14px;margin-left:-43px;border-radius:50%;background:radial-gradient(ellipse, rgba(0,0,0,.55), transparent 72%);pointer-events:none}
-  .hero-img{position:absolute;left:50%;bottom:2px;height:164px;width:auto;transform:translateX(-50%);transform-origin:50% 100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));pointer-events:none}
+  .hero-shadow{position:absolute;left:50%;bottom:16px;width:92px;height:14px;margin-left:-46px;border-radius:50%;background:radial-gradient(ellipse, rgba(0,0,0,.42), transparent 72%);pointer-events:none}
+  .hero-img{position:absolute;left:50%;bottom:18px;height:142px;width:auto;transform:translateX(-50%);transform-origin:50% 100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.35));pointer-events:none}
   .mascot-meta{display:flex;flex-direction:column;align-items:flex-start;gap:7px;z-index:2;min-width:0;flex:1;padding:4px 2px 2px 0}
   .mascot-meta h2{margin:0;font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.02em;line-height:1.08;text-align:left}
-  .mascot-stage.breathe .hero-img{animation:breathe 3.6s ease-in-out infinite}
-  .mascot-stage.tap .hero-img{animation:tapbounce .22s ease}
-  @keyframes breathe{0%,100%{transform:translateX(-50%) translateY(0) scale(1)}50%{transform:translateX(-50%) translateY(-3px) scale(1.018)}}
-  @keyframes tapbounce{40%{transform:translateX(-50%) translateY(3px) scale(.98)}}
-  .hero-prop{position:absolute;inset:0;pointer-events:none}
-  .hero-prop i{position:absolute;display:block}
-  .prop-marble{left:28px;bottom:16px;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#E7D7C4);box-shadow:78px 4px 0 #E7D7C4, 0 2px 4px rgba(0,0,0,.25)}
-  .prop-magnet{left:10px;top:78px;width:8px;height:16px;border-radius:3px;background:linear-gradient(180deg,#F0B7C8,#C45A78);box-shadow:118px 0 0 #C45A78}
-  .prop-bell{right:16px;top:92px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#D7F3F7);box-shadow:0 0 10px #D7F3F7}
-  .prop-ranad{left:22px;bottom:8px;width:104px;height:9px;border-radius:6px;background:linear-gradient(90deg,#A33B32,#E0B15A,#A33B32);box-shadow:0 2px 6px rgba(0,0,0,.28)}
-  .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .badge{display:none;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;color:#3A2A10;background:linear-gradient(180deg,#F6E2B0,#D4A24A);box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 4px 10px rgba(160,110,30,.22)}
+  .badge.show{display:inline-flex}
+  .mascot-stage.tap .hero-img{animation:tapdip .18s ease}
+  @keyframes tapdip{40%{transform:translateX(-50%) translateY(4px) scale(.985)}}
   .preview{height:24px;padding:0 12px;border-radius:999px;background:rgba(20,16,13,.55);color:#F6F0E6;font-size:11px;font-weight:700;border:1px solid rgba(255,236,214,.14);backdrop-filter:blur(8px)}
   html[data-mode="light"] .preview{background:rgba(255,252,247,.78);color:#3A2C1C;border-color:rgba(60,44,28,.12)}
   .keys-card{padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px;justify-content:center}
-  .pack-title{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .pack-title h2{margin:0;font-family:var(--serif);font-size:18px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
-  .badge{display:none;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;color:#3A2A10;background:linear-gradient(180deg,#F6E2B0,#D4A24A);box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 4px 10px rgba(160,110,30,.22)}
-  .badge.show{display:inline-flex}
   .kbd{display:flex;flex-direction:column;gap:5px;padding:10px 9px 9px;border-radius:16px;background:linear-gradient(180deg,#2A231E,#12100E);box-shadow:inset 0 1px 0 rgba(255,255,255,.10), 0 12px 22px rgba(0,0,0,.32);flex:1}
   html[data-mode="light"] .kbd{background:linear-gradient(180deg,#F3EDE3,#E4DACA)}
   .krow{display:flex;gap:4px}
@@ -138,77 +125,9 @@
   .launch{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:var(--bg)}
   .launch.hide{opacity:0;pointer-events:none;transition:opacity .4s ease}
   .launch-inner{display:flex;flex-direction:column;align-items:center;gap:8px}
-  .launch-inner img{height:148px;width:auto}
-  .cut{position:absolute;inset:0;z-index:60;display:none;background:#070605;color:#F6E7C1;overflow:hidden}
-  .cut.show{display:block}
-  .cut-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:8}
-  .cut.ph-flash .cut-flash,.cut.ph-transform .cut-flash{opacity:0;animation:whiteflash .42s ease}
-  @keyframes whiteflash{0%{opacity:1}100%{opacity:0}}
-  .cut-vignette{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%, transparent 28%, rgba(0,0,0,.78) 100%);pointer-events:none}
-  .cut-scan{position:absolute;inset:0;pointer-events:none;opacity:.18;background:repeating-linear-gradient(180deg, rgba(255,255,255,.08) 0 1px, transparent 1px 3px);mix-blend-mode:screen}
-  .banner{position:absolute;left:-110%;top:14%;width:120%;padding:12px 0 10px;text-align:center;font-size:30px;font-weight:800;letter-spacing:.14em;color:#2A1A04;background:linear-gradient(180deg,#FFF6D2,#F0C56A 38%,#A56A16 52%,#FFE7A8);box-shadow:0 0 0 3px #3A2208, 0 0 24px rgba(224,177,90,.55), 0 12px 28px rgba(0,0,0,.5);transform:skewX(-14deg);opacity:0;z-index:6;text-shadow:0 1px 0 rgba(255,255,255,.45)}
-  .cut.ph-banner .banner,.cut.ph-cutin .banner{opacity:1;left:-8%}
-  .cut.ph-banner:not(.ph-cutin) .banner{animation:bannerin .55s cubic-bezier(.2,.9,.2,1) forwards}
-  @keyframes bannerin{from{left:-110%;opacity:0}to{left:-8%;opacity:1}}
-  .cut-figure{position:absolute;left:50%;bottom:46px;height:278px;width:auto;transform:translateX(-50%);z-index:5;filter:drop-shadow(0 16px 18px rgba(0,0,0,.55));opacity:0;pointer-events:none}
-  .cut.ph-start .cut-figure,.cut.ph-flash .cut-figure,.cut.ph-banner .cut-figure,.cut.ph-cutin .cut-figure,.cut.ph-finish .cut-figure{opacity:1}
-  .cut.ph-flash .cut-figure{animation:spinmorph .42s ease}
-  @keyframes spinmorph{0%{transform:translateX(-50%) scale(1) rotate(0);filter:drop-shadow(0 16px 18px rgba(0,0,0,.55))}40%{transform:translateX(-50%) scale(1.1) rotate(14deg);filter:brightness(0) drop-shadow(0 0 28px #FFE08A)}100%{transform:translateX(-50%) scale(1.18) rotate(0);filter:brightness(2.4) drop-shadow(0 0 22px #FFE08A)}}
-  .cut.ph-banner .cut-figure{animation:stancein .42s cubic-bezier(.16,1,.3,1)}
-  .cut.ph-cutin .cut-figure{animation:stancein .42s cubic-bezier(.16,1,.3,1)}
-  @keyframes stancein{from{transform:translateX(-50%) scale(.72);filter:brightness(3)}to{transform:translateX(-50%) scale(1)}}
-  .aura{position:absolute;left:50%;top:46%;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;background:radial-gradient(circle, rgba(255,210,90,.55), transparent 68%);opacity:0;pointer-events:none;z-index:4}
-  .cut.ph-flash .aura,.cut.ph-banner .aura,.cut.ph-cutin .aura{animation:auraburst .7s ease}
-  @keyframes auraburst{0%{opacity:0;transform:scale(.4)}40%{opacity:1}100%{opacity:.28;transform:scale(1.25)}}
-  .caption{position:absolute;left:24px;right:24px;bottom:12px;text-align:center;font-size:24px;font-weight:800;color:#FFF6DE;text-shadow:0 2px 0 #3A1208, 0 8px 18px rgba(0,0,0,.8);z-index:7;opacity:0}
-  .cut.ph-cutin .caption{opacity:1;animation:capshake .18s linear 3}
-  @keyframes capshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-  .solo-stage{position:absolute;left:6px;right:6px;bottom:0;height:292px;opacity:0;z-index:3}
-  .solo-hero,.solo-after{position:absolute;left:50%;bottom:206px;height:196px;width:auto;transform:translateX(-50%);z-index:4;opacity:0;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
-  .solo-after{opacity:0}
-  .cut.ph-solo .solo-hero,.cut.ph-climax .solo-hero{opacity:1}
-  .cut.ph-solo .solo-stage,.cut.ph-climax .solo-stage{opacity:1}
-  .cut.ph-finish .solo-stage,.cut.ph-finish .solo-hero,.cut.ph-finish .solo-after{opacity:0}
-  .cut.ph-solo .banner,.cut.ph-climax .banner,.cut.ph-finish .banner,.cut.ph-solo .cut-figure,.cut.ph-climax .cut-figure{opacity:0}
-  .fire{position:absolute;left:18%;right:18%;bottom:8%;height:90px;opacity:0;pointer-events:none;z-index:3;background:radial-gradient(ellipse at 50% 100%, rgba(255,120,40,.55), transparent 70%)}
-  .cut.ph-solo .fire,.cut.ph-climax .fire{opacity:.35}
-  .cut.ph-climax .fire{opacity:.8;animation:firepulse .28s ease-in-out infinite alternate}
-  @keyframes firepulse{to{transform:scaleY(1.18);opacity:1}}
-  .ranad-svg{width:100%;height:100%}
-  .combo{position:absolute;right:22px;top:46px;font-size:22px;font-weight:800;color:#FFE08A;letter-spacing:.06em;text-shadow:0 2px 0 #5A2208;opacity:0;z-index:7}
-  .cut.ph-solo .combo,.cut.ph-climax .combo{opacity:1}
-  .combo.pop{animation:combopop .18s ease}
-  @keyframes combopop{50%{transform:scale(1.18)}}
-  .slash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:6}
-  .cut.ph-climax .slash{opacity:1}
-  .slash i{position:absolute;left:-20%;width:140%;height:8px;background:linear-gradient(90deg,transparent,#FFF6C8,#FF7A3A,transparent);transform:rotate(-18deg);animation:slash .35s ease}
-  .slash i:nth-child(2){top:42%;transform:rotate(16deg);animation-delay:.08s}
-  .slash i:nth-child(3){top:62%;transform:rotate(-8deg);animation-delay:.14s}
-  @keyframes slash{from{transform:translateX(-30%) rotate(-18deg);opacity:0}to{transform:translateX(10%) rotate(-18deg);opacity:1}}
-  .cut.ph-climax .solo-hero{animation:strikezoom .45s ease forwards}
-  @keyframes strikezoom{to{transform:translateX(-50%) scale(1.08)}}
-  .stamp{position:absolute;left:50%;top:16%;transform:translate(-50%,-50%) scale(1.6) rotate(-12deg);font-size:46px;font-weight:900;color:#FF4D3A;letter-spacing:.08em;text-shadow:0 0 0 #fff, 3px 3px 0 #3A0804;opacity:0;z-index:8}
-  .cut.ph-finish .stamp{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-12deg);animation:stamp .38s cubic-bezier(.2,1.4,.3,1) forwards}
-  @keyframes stamp{to{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-12deg)}}
-  .cut.ph-finish .cut-figure{bottom:18px;height:300px;animation:victoryin .4s cubic-bezier(.2,1.2,.3,1)}
-  @keyframes victoryin{from{transform:translateX(-50%) scale(.86)}to{transform:translateX(-50%) scale(1)}}
-  .skip{position:absolute;right:16px;top:14px;z-index:9;height:28px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-size:12px}
-  .cut.shake{animation:shake .16s linear}
-  @keyframes shake{25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
-  .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#FFE08A;pointer-events:none;animation:spark .4s ease forwards;z-index:6}
-  @keyframes spark{to{transform:translate(var(--dx),var(--dy));opacity:0}}
-  .cut.reduce .banner,.cut.reduce .caption,.cut.reduce .stamp,.cut.reduce .solo-stage,.cut.reduce .cut-figure,.cut.reduce .solo-hero{animation:none !important;transition:none !important}
-  .cut.reduce .cut-flash,.cut.reduce .slash,.cut.reduce .aura,.cut.reduce.shake{animation:none !important}
-  .cut.reduce.ph-flash .cut-flash{opacity:0}
-  .cut.reduce.ph-banner .banner,.cut.reduce.ph-cutin .caption{opacity:1;left:0;transform:none}
-  .cut.reduce.ph-cutin .banner{opacity:1;left:-8%}
-  .cut.reduce.ph-finish .stamp{opacity:1;transform:translate(-50%,-50%)}
-  .note{position:absolute;font-size:14px;color:#E0B15A;animation:floatn .8s ease forwards}
-  @keyframes floatn{to{transform:translateY(-28px);opacity:0}}
-  .particle{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;animation:pop .55s ease forwards}
-  @keyframes pop{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+  .launch-inner img{height:132px;width:auto}
   @media (prefers-reduced-motion:reduce){
-    .tab-ind,.launch,.particle,.note,.mascot-stage.breathe .hero-img{animation:none !important;transition:none !important}
+    .tab-ind,.launch,.mascot-stage.tap .hero-img{animation:none !important;transition:none !important}
   }
 </style>
 </head>
@@ -235,13 +154,9 @@
     <section class="page active" id="page-play">
       <div class="top">
         <div class="mascot-card" id="mascotCard">
-          <div class="mascot-stage breathe" id="mascotStage">
-            <div class="spotlight"></div>
-            <div class="hero-glow" id="heroGlow"></div>
+          <div class="mascot-stage" id="mascotStage">
             <div class="hero-shadow"></div>
             <img class="hero-img" id="heroImg" alt="" />
-            <div class="hero-prop" id="heroProp"></div>
-            <div class="fx" id="fx"></div>
           </div>
           <div class="mascot-meta">
             <h2 id="heroName">Walnut Tactile</h2>
@@ -295,9 +210,6 @@
           <div class="row"><span data-i18n="releaseSounds">เสียงปล่อยปุ่ม</span><input type="checkbox" id="toggleRelease" checked /></div>
           <div class="row"><span data-i18n="mouseEnabled">เสียงเมาส์</span><input type="checkbox" id="toggleMouse" checked /></div>
           <div class="row"><span data-i18n="autoQuiet">เงียบระหว่างสาย</span><input type="checkbox" id="toggleAutoQuiet" checked /></div>
-          <div class="row"><span data-i18n="cutscene">ฉากระนาดเอกครั้งแรก</span><input type="checkbox" id="toggleCutscene" checked /></div>
-          <div class="row"><span data-i18n="voiceLine">เสียงพูดในฉาก</span><input type="checkbox" id="toggleVoice" checked /></div>
-          <div class="row"><button class="chip" id="replayCut" data-i18n="replay">เล่นฉากระนาดอีกครั้ง</button></div>
           <h3 style="margin-top:10px" data-i18n="permissions">สิทธิ์</h3>
           <div class="row"><span>Accessibility</span><b id="axState">—</b></div>
           <div class="row"><button class="chip" id="openAxBtn">เปิด Accessibility</button><button class="chip" id="openImBtn">Input Monitoring</button><button class="chip" id="recheckBtn">ตรวจใหม่</button></div>
@@ -309,32 +221,14 @@
       </div>
     </section>
   </main>
-
-  <div class="cut" id="cutscene" aria-live="polite">
-    <div class="cut-flash"></div>
-    <div class="cut-vignette"></div>
-    <div class="cut-scan"></div>
-    <div class="banner" id="cutBanner">ท่าไม้ตาย! ระนาดเอก</div>
-    <div class="aura"></div>
-    <img class="cut-figure" id="cutFigure" alt="" />
-    <div class="fire"></div>
-    <div class="solo-stage" id="soloStage"></div>
-    <img class="solo-after" id="soloAfter" alt="" />
-    <img class="solo-hero" id="soloHero" alt="" />
-    <div class="slash"><i></i><i></i><i></i></div>
-    <div class="combo" id="comboLabel">0 HIT!</div>
-    <div class="stamp" id="cutStamp">จบเพลง!</div>
-    <button class="skip" id="skipCut">ข้าม · Esc</button>
-    <div class="caption" id="cutCaption"></div>
-  </div>
 </div>
 <script>
 (() => {
   const STR = {
-    th:{tabPlay:'เล่นเสียง',tabSounds:'เสียงทั้งหมด',tabSettings:'ตั้งค่า',preview:'ฟังตัวอย่าง',keyboardCol:'คีย์บอร์ด',mouseCol:'เมาส์',kbVol:'เสียงคีย์บอร์ด',msVol:'เสียงเมาส์',soundsTitle:'เสียงทั้งหมด',language:'ภาษา',look:'ธีมและเอฟเฟกต์',theme:'ธีมมืด',tone:'โทนเสียง',fxLevel:'ระดับเอฟเฟกต์',keysCount:'จำนวนครั้งที่กด',soundSection:'เสียงและการฟัง',globalListen:'ฟังคีย์ทั่วเครื่อง',repeatHold:'เล่นซ้ำเมื่อกดค้าง',specialKeys:'เสียงปุ่มพิเศษ',releaseSounds:'เสียงปล่อยปุ่ม',mouseEnabled:'เสียงเมาส์',autoQuiet:'เงียบระหว่างสาย',cutscene:'ฉากระนาดเอกครั้งแรก',voiceLine:'เสียงพูดในฉาก',replay:'เล่นฉากระนาดอีกครั้ง',permissions:'สิทธิ์',updateSection:'อัปเดต'},
-    en:{tabPlay:'Play',tabSounds:'Sounds',tabSettings:'Settings',preview:'Preview',keyboardCol:'Keyboard',mouseCol:'Mouse',kbVol:'Keyboard volume',msVol:'Mouse volume',soundsTitle:'All sounds',language:'Language',look:'Theme and effects',theme:'Dark theme',tone:'Tone',fxLevel:'Effect level',keysCount:'Key presses',soundSection:'Sound and listening',globalListen:'Listen system-wide',repeatHold:'Repeat while held',specialKeys:'Modifier sounds',releaseSounds:'Release sounds',mouseEnabled:'Mouse sounds',autoQuiet:'Quiet during calls',cutscene:'Ranad cutscene on first pick',voiceLine:'Cutscene voice',replay:'Replay ranad scene',permissions:'Permissions',updateSection:'Updates'},
-    ja:{tabPlay:'再生',tabSounds:'サウンド',tabSettings:'設定',preview:'試聴',keyboardCol:'キーボード',mouseCol:'マウス',kbVol:'キーボード音量',msVol:'マウス音量',soundsTitle:'すべての音',language:'言語',look:'テーマと効果',theme:'ダークテーマ',tone:'音色',fxLevel:'効果の強さ',keysCount:'キー入力',soundSection:'サウンド',globalListen:'全体で聴く',repeatHold:'長押し連打',specialKeys:'修飾キー',releaseSounds:'リリース音',mouseEnabled:'マウス音',autoQuiet:'通話中は静か',cutscene:'初回のラナート演出',voiceLine:'演出の声',replay:'演出をもう一度',permissions:'権限',updateSection:'更新'},
-    zh:{tabPlay:'播放',tabSounds:'声音',tabSettings:'设置',preview:'试听',keyboardCol:'键盘',mouseCol:'鼠标',kbVol:'键盘音量',msVol:'鼠标音量',soundsTitle:'全部声音',language:'语言',look:'主题与效果',theme:'深色主题',tone:'音色',fxLevel:'效果强度',keysCount:'按键次数',soundSection:'声音',globalListen:'全局监听',repeatHold:'按住连发',specialKeys:'修饰键',releaseSounds:'松键声音',mouseEnabled:'鼠标声音',autoQuiet:'通话时静音',cutscene:'首次选择ระนาดเอก时播放过场',voiceLine:'过场语音',replay:'重播ระนาด过场',permissions:'权限',updateSection:'更新'}
+    th:{tabPlay:'เล่นเสียง',tabSounds:'เสียงทั้งหมด',tabSettings:'ตั้งค่า',preview:'ฟังตัวอย่าง',keyboardCol:'คีย์บอร์ด',mouseCol:'เมาส์',kbVol:'เสียงคีย์บอร์ด',msVol:'เสียงเมาส์',soundsTitle:'เสียงทั้งหมด',language:'ภาษา',look:'ธีมและเอฟเฟกต์',theme:'ธีมมืด',tone:'โทนเสียง',fxLevel:'ระดับเอฟเฟกต์',keysCount:'จำนวนครั้งที่กด',soundSection:'เสียงและการฟัง',globalListen:'ฟังคีย์ทั่วเครื่อง',repeatHold:'เล่นซ้ำเมื่อกดค้าง',specialKeys:'เสียงปุ่มพิเศษ',releaseSounds:'เสียงปล่อยปุ่ม',mouseEnabled:'เสียงเมาส์',autoQuiet:'เงียบระหว่างสาย',permissions:'สิทธิ์',updateSection:'อัปเดต'},
+    en:{tabPlay:'Play',tabSounds:'Sounds',tabSettings:'Settings',preview:'Preview',keyboardCol:'Keyboard',mouseCol:'Mouse',kbVol:'Keyboard volume',msVol:'Mouse volume',soundsTitle:'All sounds',language:'Language',look:'Theme and effects',theme:'Dark theme',tone:'Tone',fxLevel:'Effect level',keysCount:'Key presses',soundSection:'Sound and listening',globalListen:'Listen system-wide',repeatHold:'Repeat while held',specialKeys:'Modifier sounds',releaseSounds:'Release sounds',mouseEnabled:'Mouse sounds',autoQuiet:'Quiet during calls',permissions:'Permissions',updateSection:'Updates'},
+    ja:{tabPlay:'再生',tabSounds:'サウンド',tabSettings:'設定',preview:'試聴',keyboardCol:'キーボード',mouseCol:'マウス',kbVol:'キーボード音量',msVol:'マウス音量',soundsTitle:'すべての音',language:'言語',look:'テーマと効果',theme:'ダークテーマ',tone:'音色',fxLevel:'効果の強さ',keysCount:'キー入力',soundSection:'サウンド',globalListen:'全体で聴く',repeatHold:'長押し連打',specialKeys:'修飾キー',releaseSounds:'リリース音',mouseEnabled:'マウス音',autoQuiet:'通話中は静か',permissions:'権限',updateSection:'更新'},
+    zh:{tabPlay:'播放',tabSounds:'声音',tabSettings:'设置',preview:'试听',keyboardCol:'键盘',mouseCol:'鼠标',kbVol:'键盘音量',msVol:'鼠标音量',soundsTitle:'全部声音',language:'语言',look:'主题与效果',theme:'深色主题',tone:'音色',fxLevel:'效果强度',keysCount:'按键次数',soundSection:'声音',globalListen:'全局监听',repeatHold:'按住连发',specialKeys:'修饰键',releaseSounds:'松键声音',mouseEnabled:'鼠标声音',autoQuiet:'通话时静音',permissions:'权限',updateSection:'更新'}
   };
   const PACKS = [
     ['creamy_thock','Creamy Thock','keyboard','#C4A574','ครีมมี่'],['cherry_blue','Cherry Blue','keyboard','#4C8DDB','คลิกฟ้า'],['brown_tactile','MX Brown Tactile','keyboard','#A56B45','แทกไทล์'],['topre_depth','Topre Deep','keyboard','#6E5AD6','ทุ้มลึก'],['silent_cream','Silent ASMR','keyboard','#7AA394','เงียบนุ่ม'],
@@ -347,24 +241,12 @@
     ['arcade_pulse','Arcade Pulse','mouse','#E09A62','อิเล็กทรอนิกส์ย้อนยุค',1],['kalimba_tap','Kalimba Tap','mouse','#E0C15A','เครื่องดนตรี'],['marimba_pop','Marimba Pop','mouse','#D9844A','ไม้กลม'],['glass_harp_bells','Glass Harp Bells','mouse','#9ED0E0','กระดิ่งแก้ว',1]
   ].map(([id,name,category,color,sub,premium])=>({id,name,category,color,sub,premium:!!premium}));
 
-  const FX = {
-    creamy_thock:'cream', cherry_blue:'spark', brown_tactile:'ring', topre_depth:'ripple', silent_cream:'moon',
-    matcha_linear:'leaf', sakura_clicky:'petal', sumi_ink:'ink', take_bamboo:'bamboo', washi_origami:'paper',
-    ame_rain:'rain', kawa_stream:'bubble', kaze_wind:'wind', yuki_snow:'snow', koto:'string', shamisen:'slash',
-    fue:'ribbon', taiko:'boom', suzu:'bell', walnut_tactile:'dust', ivory_marbly:'marble', aluminium_clack:'metal',
-    gasket_velvet:'soft', hall_effect:'magnet', upright_piano:'note', nylon_guitar:'wave', ranad_ek:'gold',
-    kumo_click:'cloud', optical_snap:'laser', mechanical_crisp:'blink', heavy_alloy:'alloy', night_stealth:'mist',
-    arcade_pulse:'pixel', kalimba_tap:'drop', marimba_pop:'dot', glass_harp_bells:'crystal'
-  };
-  const PROPS = {ivory_marbly:'marble', hall_effect:'magnet', glass_harp_bells:'bell', ranad_ek:'ranad'};
-  const FX_COLOR = {gold:'#E0B15A', laser:'#7FE7FF', petal:'#F0B7C7', rain:'#8EC8E0', snow:'#E7F1FF', leaf:'#B7D48A', bell:'#D7F3F7', metal:'#D5DEE6', magnet:'#E08AAA'};
-
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const send = msg => { try { webkit.messageHandlers.klaw.postMessage(msg); } catch(e){} };
   const state = {tab:'play', lang: localStorage.getItem('klaw.lang')||'th', mode: localStorage.getItem('klaw.v3.themeMode')||'dark', pack:'walnut_tactile', mouse:'optical_snap', volume:.72, mouseVolume:.85, tone:0, effect:.8, packs:PACKS, kbCat:'premium', msCat:'gaming', query:'', libCat:'all'};
   const hi = window.devicePixelRatio > 1.4;
-  let listenUntil = 0, tapTimer = 0, strikeFlip = false;
+  let tapTimer = 0;
 
   function t(k){ return (STR[state.lang]||STR.en)[k] || STR.en[k] || k; }
   function pack(id){ return state.packs.find(p=>p.id===id) || PACKS.find(p=>p.id===id) || PACKS[0]; }
@@ -376,23 +258,13 @@
     el.src = asset(name);
     el.onerror = () => { el.onerror = null; el.src = 'Mascot/' + name + (hi ? '@2x' : '') + '.png'; };
   }
-
-  function setHero(pose){
-    setImg($('heroImg'), pose);
-  }
+  function setHero(){ setImg($('heroImg'), 'keycap'); }
   function tapHero(){
-    if(Date.now() < listenUntil) return;
-    setHero('A_tap');
+    if(reduce || state.effect<=0.02) return;
     const stage = $('mascotStage');
     stage.classList.remove('tap'); void stage.offsetWidth; stage.classList.add('tap');
     clearTimeout(tapTimer);
-    tapTimer = setTimeout(()=>{ if(Date.now() >= listenUntil) setHero('A_idle'); stage.classList.remove('tap'); }, 180);
-  }
-  function listenHero(ms){
-    listenUntil = Date.now() + ms;
-    setHero('A_listen');
-    clearTimeout(tapTimer);
-    tapTimer = setTimeout(()=>{ listenUntil = 0; setHero('A_idle'); }, ms);
+    tapTimer = setTimeout(()=> stage.classList.remove('tap'), 180);
   }
 
   function morph(el, mutate){
@@ -437,12 +309,10 @@
     if(p.category==='mouse'){
       state.mouse = p.id;
       send({type:'setPack', id:p.id, preview:true, user:true});
-      listenHero(900);
     } else {
       const prev = $('mascotCard');
       morph(prev, ()=>{ state.pack = p.id; paint(); });
       send({type:'setPack', id:p.id, preview:true, user:true});
-      listenHero(1400);
     }
     paint();
   }
@@ -460,23 +330,13 @@
     if(state.msCat==='instrument') return all.filter(p=>['kalimba_tap','marimba_pop','glass_harp_bells'].includes(p.id));
     return all;
   }
-  function propMarkup(id){
-    const prop = PROPS[id];
-    if(prop==='marble') return '<i class="prop-marble"></i>';
-    if(prop==='magnet') return '<i class="prop-magnet"></i>';
-    if(prop==='bell') return '<i class="prop-bell"></i>';
-    if(prop==='ranad') return '<i class="prop-ranad"></i>';
-    return '';
-  }
   function paint(){
     const p = pack(state.pack);
     $('heroName').textContent = p.name;
     const tier = $('heroTier');
     tier.textContent = p.premium ? 'Premium' : '';
     tier.classList.toggle('show', !!p.premium);
-    $('heroGlow').style.background = p.color;
-    $('heroProp').innerHTML = propMarkup(p.id);
-    if(!$('heroImg').getAttribute('src')) setHero('A_idle');
+    if(!$('heroImg').getAttribute('src')) setHero();
     $('kbCards').innerHTML = ''; filteredKb().forEach(x=>$('kbCards').appendChild(card(x, x.id===state.pack)));
     $('msCards').innerHTML = ''; filteredMs().forEach(x=>$('msCards').appendChild(card(x, x.id===state.mouse)));
     const q = state.query.trim().toLowerCase();
@@ -510,34 +370,19 @@
       const mod = ['fn','ctrl','opt','cmd'].includes(label);
       const k=document.createElement('button'); k.className='keycap'+(label==='Space'?' space':label==='Esc'?' esc':wide?' wide':mod?' mod':''); k.textContent=label==='Space'?'space':label;
       const kind = label==='Space'?'space':(label==='Shift'||mod)?'modifier':(/^[A-Z]$/.test(label)?'letter':'punct');
-      k.onpointerdown=e=>{e.preventDefault(); k.classList.add('pressed'); send({type:'play', kind, label, action:'press'}); burst(FX[state.pack]||'spark'); tapHero();};
+      k.onpointerdown=e=>{e.preventDefault(); k.classList.add('pressed'); send({type:'play', kind, label, action:'press'}); tapHero();};
       k.onpointerup=()=>{k.classList.remove('pressed'); send({type:'play', kind, label, action:'release'});};
       row.appendChild(k);
     });
     $('kbd').appendChild(row);
   });
 
-  function burst(kind, side){
-    if(reduce || state.effect<=0.02) return;
-    const fx=$('fx');
-    const n = Math.min(8, Math.round(3 + state.effect*5));
-    const color = FX_COLOR[kind] || pack(state.pack).color || '#E7F6F2';
-    for(let i=0;i<n;i++){
-      const d=document.createElement('i'); d.className='particle';
-      d.style.left = (side==='left'?28:side==='right'?112:74)+'px'; d.style.top='92px';
-      d.style.background = color;
-      d.style.setProperty('--dx', ((Math.random()-.5)*80)+'px');
-      d.style.setProperty('--dy', (-16-Math.random()*46)+'px');
-      fx.appendChild(d); setTimeout(()=>d.remove(), 560);
-    }
-  }
-
   function fill(el, pct){ el.style.setProperty('--pct', pct+'%'); }
   $('volume').oninput=()=>{ state.volume=+$('volume').value/100; fill($('volume'), +$('volume').value); $('volPct').textContent=$('volume').value+'%'; send({type:'setSetting', key:'volume', value:state.volume}); };
   $('mouseVol').oninput=()=>{ state.mouseVolume=+$('mouseVol').value/100; fill($('mouseVol'), +$('mouseVol').value); $('mouseVolPct').textContent=$('mouseVol').value+'%'; send({type:'setSetting', key:'mouseVolume', value:state.mouseVolume}); };
   $('tone').oninput=()=>{ state.tone=+$('tone').value/100; $('tonePct').textContent=$('tone').value; send({type:'setSetting', key:'tone', value:state.tone}); };
   $('fxLevel').oninput=()=>{ state.effect=+$('fxLevel').value/100; $('fxPct').textContent=$('fxLevel').value+'%'; send({type:'setSetting', key:'effectLevel', value:state.effect}); };
-  $('previewBtn').onclick=()=>{ listenHero(1500); send({type:'preview'}); };
+  $('previewBtn').onclick=()=>send({type:'preview'});
   $('muteBtn').onclick=()=>send({type:'setSetting', key:'muted', value:!$('muteBtn').classList.contains('on')});
   const ambScenes=['none','rain','stream','wind'];
   let ambScene='none';
@@ -556,108 +401,16 @@
     document.querySelectorAll('[data-i18n]').forEach(el=> el.textContent=t(el.dataset.i18n));
     paint(); placeTabInd();
   });
-  const toggles=[['toggleGlobal','globalListenEnabled'],['toggleRepeat','playRepeatOnHold'],['toggleSpecial','playSpecialKeys'],['toggleRelease','playReleaseSounds'],['toggleMouse','mouseSoundEnabled'],['toggleAutoQuiet','autoQuietInCalls'],['toggleCutscene','ranadCutsceneEnabled'],['toggleVoice','ranadVoiceEnabled']];
+  const toggles=[['toggleGlobal','globalListenEnabled'],['toggleRepeat','playRepeatOnHold'],['toggleSpecial','playSpecialKeys'],['toggleRelease','playReleaseSounds'],['toggleMouse','mouseSoundEnabled'],['toggleAutoQuiet','autoQuietInCalls']];
   toggles.forEach(([id,key])=>$(id).onchange=()=>send({type:'setSetting', key, value:$(id).checked}));
-  $('replayCut').onclick=()=>send({type:'replayCutscene'});
-  $('skipCut').onclick=()=>send({type:'skipCutscene'});
   $('openAxBtn').onclick=()=>send({type:'openAccessibility'});
   $('openImBtn').onclick=()=>send({type:'openInputMonitoring'});
   $('recheckBtn').onclick=()=>send({type:'recheck'});
   $('checkUpdateBtn').onclick=()=>send({type:'checkUpdate'});
   $('installUpdateBtn').onclick=()=>send({type:'installUpdate'});
   $('openReleaseBtn').onclick=()=>send({type:'openRelease'});
-  addEventListener('keydown', e=>{ if(e.key==='Escape' && $('cutscene').classList.contains('show')){ e.preventDefault(); send({type:'skipCutscene'}); }});
   addEventListener('resize', placeTabInd);
 
-  function showCut(on){ $('cutscene').classList.toggle('show', on); }
-  function barGeom(i){
-    const t=i/20;
-    const x=70+i*24;
-    const curve=Math.sin(t*Math.PI);
-    const y=198-curve*28;
-    const w=18;
-    const h=42+curve*14-(i*0.3);
-    return {x,y,w,h,cx:x+w/2,cy:y+8};
-  }
-  function soloSVG(){
-    let bars='';
-    for(let i=0;i<21;i++){
-      const g=barGeom(i);
-      bars += `<rect class="rbar" data-bar="${i+1}" x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="4" fill="#E8C56A" stroke="#8A5A12" stroke-width="1.4"/>
-        <rect x="${g.x+3}" y="${g.y+4}" width="${g.w-6}" height="5" rx="2" fill="#FFF1C2" opacity=".55"/>`;
-    }
-    return `<svg class="ranad-svg" viewBox="18 112 604 246" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      <ellipse cx="320" cy="332" rx="230" ry="14" fill="rgba(0,0,0,.4)"/>
-      <path d="M28 244 C78 180 190 158 320 156 C450 158 562 180 612 244 C574 312 456 338 320 340 C184 338 66 312 28 244 Z" fill="#6E1E18"/>
-      <path d="M48 240 C100 192 196 174 320 172 C444 174 540 192 592 240" fill="none" stroke="#F0C56A" stroke-width="6"/>
-      <path d="M58 274 C130 312 220 326 320 328 C420 326 510 312 582 274" fill="none" stroke="#C9A24A" stroke-width="4"/>
-      ${bars}
-      <g id="malletL"><rect x="-4" y="-6" width="8" height="70" rx="3" fill="#E2C08A" transform="rotate(-28)"/><circle cx="-20" cy="-8" r="12" fill="#FFF1C4" stroke="#8A5A12" stroke-width="1.5"/></g>
-      <g id="malletR"><rect x="-4" y="-6" width="8" height="70" rx="3" fill="#E2C08A" transform="rotate(28)"/><circle cx="20" cy="-8" r="12" fill="#FFF1C4" stroke="#8A5A12" stroke-width="1.5"/></g>
-    </svg>`;
-  }
-  function swingMallet(bar){
-    const stage=$('soloStage');
-    const g=barGeom(visualBar(bar)-1);
-    const left=bar<=7;
-    const mallet=stage.querySelector(left?'#malletL':'#malletR');
-    if(!mallet) return;
-    mallet.setAttribute('transform', `translate(${g.cx} ${g.y-6})`);
-    if(!reduce) mallet.animate([{transform:`translate(${g.cx}px, ${g.y-18}px)`},{transform:`translate(${g.cx}px, ${g.y+8}px)`},{transform:`translate(${g.cx}px, ${g.y-6}px)`}], {duration: hardDur(bar), easing:'ease-out'});
-  }
-  function hardDur(bar){ return 110; }
-  function visualBar(noteBar){ return Math.max(1, Math.min(21, noteBar + 3)); }
-  function strikePose(hard){
-    const hero = $('soloHero');
-    const after = $('soloAfter');
-    strikeFlip = !strikeFlip;
-    setImg(hero, 'B_strike');
-    const mirror = strikeFlip ? -1 : 1;
-    const shift = strikeFlip ? 18 : -10;
-    hero.style.transform = `translateX(calc(-50% + ${shift}px)) scaleX(${mirror})`;
-    if(!reduce){
-      setImg(after, 'B_strike');
-      after.style.opacity = '.35';
-      after.style.transform = `translateX(calc(-50% + ${shift - 16*mirror}px)) scaleX(${mirror})`;
-      after.animate([{opacity:.4},{opacity:0}], {duration: 180, easing:'ease-out'}).onfinish = ()=>{ after.style.opacity = '0'; };
-      hero.animate([{transform:`translateX(calc(-50% + ${shift}px)) scaleX(${mirror}) translateY(-8px)`},{transform:`translateX(calc(-50% + ${shift}px)) scaleX(${mirror})`}], {duration: hard?140:110, easing:'ease-out'});
-    }
-  }
-  function hitNote(bar, hard, combo){
-    const stage=$('soloStage');
-    const vb=visualBar(bar);
-    stage.querySelectorAll('.rbar').forEach(el=>el.setAttribute('fill', Number(el.dataset.bar)===vb ? '#FFF1B0' : '#E0B15A'));
-    swingMallet(bar);
-    strikePose(hard);
-    const label=$('comboLabel');
-    label.textContent = combo + ' HIT!';
-    label.classList.remove('pop'); void label.offsetWidth; label.classList.add('pop');
-    if(reduce) return;
-    const rect=stage.querySelector(`.rbar[data-bar="${vb}"]`);
-    if(rect){
-      const box=rect.getBoundingClientRect();
-      const host=$('cutscene').getBoundingClientRect();
-      for(let i=0;i< (hard?7:4); i++){
-        const s=document.createElement('i'); s.className='spark';
-        s.style.left=(box.left-host.left+6)+'px'; s.style.top=(box.top-host.top)+'px';
-        s.style.setProperty('--dx', ((Math.random()-.5)*46)+'px');
-        s.style.setProperty('--dy', (-12-Math.random()*36)+'px');
-        $('cutscene').appendChild(s); setTimeout(()=>s.remove(), 420);
-      }
-    }
-    if(hard){ $('cutscene').classList.remove('shake'); void $('cutscene').offsetWidth; $('cutscene').classList.add('shake'); }
-  }
-  function resetCut(){
-    const cut=$('cutscene');
-    cut.className='cut';
-    $('cutCaption').textContent='';
-    $('comboLabel').textContent='0 HIT!';
-    $('soloStage').innerHTML='';
-    $('cutFigure').removeAttribute('src');
-    $('soloHero').style.opacity = '';
-    $('soloAfter').style.opacity = '0';
-    strikeFlip = false;
-  }
   window.klaw = { receive(msg){
     if(!msg) return;
     if(msg.type==='state'){
@@ -683,67 +436,18 @@
       $('toggleGlobal').checked=!!msg.globalListenEnabled; $('toggleRepeat').checked=!!msg.playRepeatOnHold;
       $('toggleSpecial').checked=!!msg.playSpecialKeys; $('toggleRelease').checked=!!msg.playReleaseSounds;
       $('toggleMouse').checked=!!msg.mouseSoundEnabled; $('toggleAutoQuiet').checked=!!msg.autoQuietInCalls;
-      $('toggleCutscene').checked=!!msg.ranadCutsceneEnabled; $('toggleVoice').checked=!!msg.ranadVoiceEnabled;
       $('muteBtn').classList.toggle('on', !!msg.muted);
       if(typeof msg.ambienceScene==='string'){ ambScene = msg.ambienceScene; $('ambBtn').classList.toggle('on', ambScene!=='none'); }
       paint();
     } else if(msg.type==='pulse'){
       $('statTotal').textContent=String(msg.totalKeyCount||0);
-      if(msg.kind==='mouse') burst(FX[state.mouse]||'cloud', msg.label==='Right'?'right':'left');
-      else if(msg.action!=='release'){ burst(FX[state.pack]||'spark'); tapHero(); }
-    } else if(msg.type==='cutscene'){
-      const cut=$('cutscene');
-      if(msg.phase==='start'){
-        resetCut();
-        $('launch').classList.add('hide');
-        cut.classList.toggle('reduce', reduce);
-        cut.classList.add('ph-start');
-        setImg($('cutFigure'), 'A_idle');
-        showCut(true);
-      }
-      if(msg.phase==='flash'){ cut.classList.add('ph-flash','ph-transform'); }
-      if(msg.phase==='banner'){
-        cut.classList.remove('ph-flash','ph-transform');
-        cut.classList.add('ph-banner');
-        setImg($('cutFigure'), 'B_stance');
-      }
-      if(msg.phase==='cutin'){
-        cut.classList.add('ph-cutin');
-        setImg($('cutFigure'), 'B_stance');
-        $('cutCaption').textContent = msg.caption || 'เรียกข้างั้นเหรอ';
-      }
-      if(msg.phase==='solo'){
-        cut.classList.remove('ph-cutin','ph-banner','ph-start');
-        cut.classList.add('ph-solo');
-        $('cutCaption').textContent='';
-        $('soloStage').innerHTML=soloSVG();
-        setImg($('soloHero'), 'B_strike');
-        swingMallet(4);
-        swingMallet(11);
-      }
-      if(msg.phase==='note'){ hitNote(msg.bar||1, !!msg.hard, msg.combo||0); }
-      if(msg.phase==='climax'){ cut.classList.add('ph-climax'); if(!reduce){ cut.classList.add('ph-flash'); setTimeout(()=>cut.classList.remove('ph-flash'), 280); } }
-      if(msg.phase==='finish'){
-        cut.classList.remove('ph-climax','ph-solo');
-        cut.classList.add('ph-finish');
-        setImg($('cutFigure'), 'B_victory');
-        if(msg.combo) $('comboLabel').textContent = msg.combo + ' HIT!';
-      }
-      if(msg.phase==='end'){
-        const stage=$('mascotStage');
-        showCut(false);
-        resetCut();
-        setHero('A_idle');
-        if(stage && !reduce){
-          stage.animate([{transform:'scale(1.12)', filter:'brightness(1.6)'},{transform:'none', filter:'none'}], {duration:460, easing:'cubic-bezier(.22,1,.36,1)'});
-        }
-      }
+      if(msg.kind!=='mouse' && msg.action!=='release') tapHero();
     }
   }};
 
   $('launchMascot').innerHTML = '<img alt="" /><div class="wordmark">Klaw</div>';
-  setImg($('launchMascot').querySelector('img'), 'A_idle');
-  setHero('A_idle');
+  setImg($('launchMascot').querySelector('img'), 'keycap');
+  setHero();
   chips($('kbChips'), [['premium','พรีเมียม'],['keyboard','เครื่องกล'],['nature','เสียงเดิม'],['instrument','เครื่องดนตรี']], state.kbCat, id=>state.kbCat=id);
   chips($('msChips'), [['gaming','เกมมิ่ง'],['mouse','ทั้งหมด'],['instrument','เครื่องดนตรี']], state.msCat, id=>state.msCat=id);
   chips($('libChips'), [['all','ทั้งหมด'],['keyboard','คีย์บอร์ด'],['mouse','เมาส์']], state.libCat, id=>state.libCat=id);
