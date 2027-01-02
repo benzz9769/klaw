@@ -29,6 +29,7 @@
       autoQuiet: 'Auto-quiet in calls', autoQuietSub: 'When another app uses the microphone', mouseSounds: 'Mouse sounds', mouseSub: 'Clicks and scroll wheel', launchLogin: 'Launch at login', launchSub: 'Lives quietly in your menu bar',
       language: 'Language', appearance: 'Appearance', light: 'Washi light', dark: 'Sumi dark'
     },
+    categories: { title: 'เสียงที่ใช่ สำหรับจังหวะของคุณ', keyboard: 'เสียงคีย์บอร์ด', keyboardSub: 'หลากหลายสไตล์', nature: 'เสียงธรรมชาติ', natureSub: 'ผ่อนคลายทุกช่วงเวลา', music: 'เสียงดนตรี', musicSub: 'เติมเต็มบรรยากาศ', private: 'ไม่เก็บข้อมูลการพิมพ์' },
     stats: { voices: 'voices to explore', ambience: 'ambience loops', langs: 'app languages', offline: 'on-device & offline' },
     story: { eyebrow: 'Three quiet upgrades', macAria: 'Interactive 3D MacBook Pro 14-inch M5 turning to show Klaw’s sound library, tune studio and quiet settings.', p1: 'Sound', p2: 'Tune', p3: 'Quiet' },
     f1: {
@@ -78,8 +79,8 @@
     nav: { skip: 'ข้ามไปยังเนื้อหา', primary: 'เมนูหลัก', story: 'เรื่องราว', sounds: 'เสียง', install: 'วิธีติดตั้ง', download: 'ดาวน์โหลด', home: 'Klaw หน้าหลัก', langAria: 'เลือกภาษา' },
     hero: {
       badgeNew: '3D แบบโต้ตอบ', badgeVer: 'v3.2.0',
-      titleA: 'พิธีเล็ก ๆ', titleB: 'ในทุกการกดปุ่ม',
-      lead: 'รู้จักมาสคอตคีย์แคปที่เปลี่ยนการพิมพ์ให้เป็นความสงบ 36 เสียง ทั้งสัมผัสธรรมชาติและเสียงดนตรี อยู่ในที่เงียบ ๆ แห่งเดียวสำหรับการพิมพ์ของคุณ',
+      titleA: 'ให้ทุกการพิมพ์', titleB: 'เป็นช่วงเวลาแห่งความสงบ',
+      lead: 'เสียงคีย์บอร์ด เมาส์ และธรรมชาติ ที่ออกแบบมาเพื่อ Mac ของคุณ',
       dl: 'ดาวน์โหลดเลย', more: 'ดูว่าอัปเดตอะไรบ้าง',
       m1: 'ฟรีตลอดไป', m2: 'macOS 14 ขึ้นไป', m3: 'Apple silicon', m4: 'ทำงานในเครื่อง 100%',
       scroll: 'เลื่อนเพื่อหมุน MacBook',
