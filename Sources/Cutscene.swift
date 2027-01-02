@@ -15,8 +15,9 @@ final class CutscenePlayer {
     static let defaultTake = "take2"
     static let takes = ["take1", "take2", "take3"]
 
-    /// Voice starts after the banner. Take 2 is about 3.1 s, so the solo waits until 4.9 s.
-    static let soloStart = 4.9
+    /// The keycap holds, then transforms. Voice starts after the banner.
+    /// Take 2 is about 3.1 s, so the solo waits until 5.8 s.
+    static let soloStart = 5.8
 
     func chooseTake(replay: Bool) -> String {
         if !replay { return Self.defaultTake }
@@ -31,9 +32,9 @@ final class CutscenePlayer {
         let take = chooseTake(replay: replay)
         emit(["type": "cutscene", "phase": "start", "take": take, "voice": voiceEnabled])
 
-        schedule(0.00) { [weak self] in self?.emit(["type": "cutscene", "phase": "flash"]) }
-        schedule(0.22) { [weak self] in self?.emit(["type": "cutscene", "phase": "banner"]) }
-        schedule(1.45) { [weak self] in
+        schedule(0.85) { [weak self] in self?.emit(["type": "cutscene", "phase": "flash"]) }
+        schedule(1.20) { [weak self] in self?.emit(["type": "cutscene", "phase": "banner"]) }
+        schedule(2.40) { [weak self] in
             self?.emit(["type": "cutscene", "phase": "cutin", "caption": "เรียกข้างั้นเหรอ"])
             if voiceEnabled { playVoice(take) }
         }

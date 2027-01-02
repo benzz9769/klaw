@@ -89,6 +89,19 @@ VSCO 2 CE ขอให้ให้เครดิต Versilian Studios / Sam Gos
 
 หากต้องการแทนที่เทคใดเทคหนึ่ง ให้วางไฟล์ WAV 48 kHz mono 16-bit ที่ `Resources/Sounds/cutscene/voice_take1.wav`, `voice_take2.wav` หรือ `voice_take3.wav` ความดังเป้าหมายประมาณ -16 LUFS และพีคไม่เกิน -1 dBFS
 
+## ภาพมาสคอตและแบบหน้าจอ (v3.2 redesign)
+
+ภาพด้านล่างเป็น generated artwork commissioned by the repo owner และเผยแพร่ภายใต้สัญญาอนุญาต MIT ของคลังนี้
+
+| ไฟล์ | ใช้ทำอะไร |
+|---|---|
+| `assets/redesign/A_idle.jpg`, `A_listen.jpg`, `A_tap.jpg` | ท่าปกติของมาสคอตคีย์แคป ตัดพื้นหลังแล้วส่งออกที่ `Resources/Mascot/` |
+| `assets/redesign/B_stance.jpg`, `B_strike.jpg`, `B_victory.jpg` | ท่าฮีโร่ตอนแปลงร่างในฉากระนาดเอก ตัดพื้นหลังแล้วส่งออกที่ `Resources/Mascot/` |
+| `assets/redesign/concept_A_sheet.jpg`, `concept_B_sheet.jpg`, `dashboard_A_chosen.jpg` | แบบอ้างอิงทิศทางภาพ ไม่ได้ใช้เป็นหน้าจอจริง |
+| `assets/redesign/old_v31_screenshot.png` | ภาพหน้าจอ v3.1 ที่ใช้อ้างอิงโทนอุ่นของแดชบอร์ด |
+
+สคริปต์ตัดพื้นหลัง: `scripts/prepare_mascot_v32.py` ตาแคปซูลสีขาวถูกคงความทึบไว้ ไม่ได้ถูกเจาะเป็นพื้นหลัง
+
 ## หมายเหตุทางเทคนิค
 
 - ชุดเดิมเป็น WAV 48 kHz mono 16-bit ชุดใหม่ใน v3.2 เป็น ALAC ในไฟล์ `.caf` เสียงพูดเป็น WAV เพื่อให้เจ้าของแทนที่ไฟล์ได้โดยตรง
