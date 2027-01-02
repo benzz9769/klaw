@@ -1,0 +1,104 @@
+name: Build Windows app
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Existing release tag to attach Klaw-win-x64.zip to (optional, e.g. v3.2.0)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish self-contained single-file exe
+        shell: pwsh
+        run: |
+          dotnet publish windows/Klaw/Klaw.csproj -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=none -p:EnableWindowsTargeting=true -o dist/win/Klaw-win-x64
+          $exe = "dist/win/Klaw-win-x64/Klaw.exe"
+          if (-not (Test-Path $exe)) { throw "Klaw.exe was not produced" }
+          $wavs = (Get-ChildItem "dist/win/Klaw-win-x64/Resources/Sounds" -Recurse -Filter *.wav).Count
+          "Klaw.exe: {0:N1} MB, bundled wav files: {1}, total files: {2}" -f ((Get-Item $exe).Length / 1MB), $wavs, (Get-ChildItem "dist/win/Klaw-win-x64" -Recurse -File).Count
+          if ($wavs -lt 759) { throw "Expected 759 bundled wav files, found $wavs" }
+
+      - name: Offline self-test (assets, WAV decode, mixer/EQ, call-quiet, updater)
+        shell: pwsh
+        run: |
+          $exe = "dist/win/Klaw-win-x64/Klaw.exe"
+          $report = "$PWD\selftest.txt"
+          $p = Start-Process -FilePath $exe -ArgumentList @('--selftest', $report) -Wait -PassThru
+          if (Test-Path $report) { Get-Content $report } else { throw "selftest did not write a report" }
+          if ($p.ExitCode -ne 0 -or -not (Select-String -Path $report -Pattern 'SELFTEST OK' -Quiet)) { throw "selftest failed (exit $($p.ExitCode))" }
+
+      - name: GUI smoke test (WebView2 UI, shim, input hooks, preview trigger)
+        id: smoke
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          $exe = "dist/win/Klaw-win-x64/Klaw.exe"
+          $report = "$PWD\smoke.txt"
+          $p = Start-Process -FilePath $exe -ArgumentList @('--smoke', $report, '12') -PassThru
+          if (-not $p.WaitForExit(70000)) { try { $p.Kill() } catch {}; "SMOKE TIMEOUT" | Out-File -FilePath $report -Encoding utf8 }
+          if (Test-Path $report) { Get-Content $report } else { "no smoke report written" | Out-File -FilePath $report -Encoding utf8 }
+          if (-not (Select-String -Path $report -Pattern 'SMOKE OK' -Quiet)) { throw "GUI smoke test failed" }
+
+      - name: Package Klaw-win-x64.zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/win/Klaw-win-x64/* -DestinationPath dist/Klaw-win-x64.zip -CompressionLevel Optimal
+          $zip = Get-Item dist/Klaw-win-x64.zip
+          "Klaw-win-x64.zip: {0:N1} MB" -f ($zip.Length / 1MB)
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $z = [System.IO.Compression.ZipFile]::OpenRead($zip.FullName)
+          $hasExe = [bool]($z.Entries | Where-Object { $_.FullName -eq 'Klaw.exe' })
+          $entries = $z.Entries.Count
+          $z.Dispose()
+          if (-not $hasExe) { throw "Klaw.exe missing from archive root" }
+          "Archive entries: $entries"
+
+      - name: Upload Windows zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Klaw-win-x64
+          path: dist/Klaw-win-x64.zip
+          if-no-files-found: error
+
+      - name: Upload Windows test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-test-reports
+          path: |
+            selftest.txt
+            smoke.txt
+          if-no-files-found: ignore
+
+      - name: Attach zip to GitHub Release
+        if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ github.event.release.tag_name }}"
+          if (-not $tag) { $tag = "${{ github.event.inputs.release_tag }}" }
+          if (-not $tag) { throw "No release tag provided" }
+          gh release upload "$tag" dist/Klaw-win-x64.zip --clobber
+          "Uploaded Klaw-win-x64.zip to release $tag"

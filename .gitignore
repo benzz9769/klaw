@@ -4,3 +4,8 @@ Build/
 dist/Klaw.app
 *.swiftmodule
 *.swiftsourceinfo
+windows/**/bin/
+windows/**/obj/
+dist/win/
+selftest.txt
+smoke.txt
